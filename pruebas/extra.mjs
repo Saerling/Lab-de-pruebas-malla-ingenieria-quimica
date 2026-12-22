@@ -20,10 +20,10 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
     await p.evaluate(() => quickSet('PE', 'pending')); await p.evaluate(() => andenHoja('TG')); await espera(p, 800); await foto('23-hoja-creditos'); await p.keyboard.press('Escape'); await espera(p, 400);
   });
   await paso('auto', async () => {
-    await p.locator('#ad-gear').click(); await espera(p, 600); await p.locator('#ad-modo [data-m="auto"]').click(); await espera(p, 900);
-    await p.emulateMedia({ colorScheme: 'dark' }); await espera(p, 900); const a = await p.evaluate(() => document.documentElement.dataset.theme);
-    await p.emulateMedia({ colorScheme: 'light' }); await espera(p, 900); const b = await p.evaluate(() => document.documentElement.dataset.theme);
-    nota(a === 'dark' && b === 'light', `${n}: Automático sigue al sistema (${a}, ${b})`); await p.keyboard.press('Escape'); await espera(p, 400);
+    await p.locator('#ad-gear').click(); await espera(p, 600); await p.locator('#ad-modo [data-m="auto"]').click(); enPaso(n + '-extra', 'auto: espera'); await espera(p, 900);
+    enPaso(n + '-extra', 'auto: sistema de noche'); await p.emulateMedia({ colorScheme: 'dark' }); enPaso(n + '-extra', 'auto: leer noche'); await espera(p, 900); const a = await p.evaluate(() => document.documentElement.dataset.theme);
+    enPaso(n + '-extra', 'auto: sistema de día'); await p.emulateMedia({ colorScheme: 'light' }); enPaso(n + '-extra', 'auto: leer día'); await espera(p, 900); const b = await p.evaluate(() => document.documentElement.dataset.theme);
+    nota(a === 'dark' && b === 'light', `${n}: Automático sigue al sistema (${a}, ${b})`); enPaso(n + '-extra', 'auto: Escape'); await p.keyboard.press('Escape'); await espera(p, 400);
   });
   await paso('ventanas', async () => {
     await p.evaluate(() => openFeedback()); await espera(p, 700); await foto('24-comentarios'); await p.evaluate(() => closeFeedback()); await espera(p, 500);

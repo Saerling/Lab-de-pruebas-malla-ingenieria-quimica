@@ -13,9 +13,9 @@ const log = [], fallas = [];
 const vivos = new Map(); globalThis.vigila = async (n, p) => { const c = await p.context().newCDPSession(p); await c.send('Debugger.enable'); vivos.set(n, { c, t: '' }); }; globalThis.enPaso = (n, t) => { if (vivos.has(n)) vivos.get(n).t = t; };
 const guardian = setTimeout(async () => {
   console.log(log.join('\n'));
-  for (const [n, v] of vivos) { const pila = new Promise(r => { v.c.once('Debugger.paused', e => r(e.callFrames.map(f => `${f.functionName || '(anónima)'}:${f.location.lineNumber + 1}`).join(' < '))); setTimeout(() => r('(nada corriendo)'), 3000); }); v.c.send('Debugger.pause').catch(() => {}); console.log(`PEGADO ${n} en ${v.t}: ${await pila}`); }
+  for (const [n, v] of vivos) { const pila = new Promise(r => { v.c.once('Debugger.paused', e => r(e.callFrames.map(f => `${f.functionName || '(anónima)'}:${f.location.lineNumber + 1}`).join(' < '))); setTimeout(() => r('(nada corriendo)'), 3000); }); v.c.send('Debugger.pause').catch(() => {}); console.log(`PEGADO ${n} en ${v.t}: ${await pila}`); console.log('   ', JSON.stringify(await Promise.race([v.c.send('Runtime.evaluate', { expression: "[document.visibilityState, document.documentElement.dataset.theme, !!document.querySelector(':active-view-transition'), document.getAnimations().length].join()", returnByValue: true }).then(r => r.result.value, e => String(e).slice(0, 90)), new Promise(r => setTimeout(() => r('no responde'), 2000))]))); }
   fs.writeFileSync(`${dir}/registro.txt`, log.join('\n') + '\nFALLA la prueba se quedó pegada\n'); process.exit(1);
-}, 150000);
+}, 95000);
 const nota = (ok, t) => { log.push((ok ? 'ok    ' : 'FALLA ') + t); if (!ok) fallas.push(t); };
 // Avance de prueba: el mismo formato que ya tiene guardado quien usa la página
 const AVANCE = {
