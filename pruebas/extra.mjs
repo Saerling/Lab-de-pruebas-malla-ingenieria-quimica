@@ -43,7 +43,7 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
     await espera(q, 500); nota(!await q.evaluate(() => document.documentElement.classList.contains('ad-recorrido')), `${n}: el recorrido termina`);
     await q.reload(); await espera(q, 2500); nota(!await q.evaluate(() => document.documentElement.classList.contains('ad-recorrido')), `${n}: el recorrido no se repite`); await q.screenshot({ path: `${dir}/${n}-37-sistemas.png` });
     await q.evaluate(() => { localStorage.setItem('mallas_doble', JSON.stringify({ p: 'quimica', s: 'sistemas' })); localStorage.setItem('mallas_programa', 'quimica'); });
-    await q.clock.install({ time: new Date('2027-02-10T06:20:00-05:00') }); await q.evaluate(() => localStorage.setItem('horario_iq_v1', JSON.stringify([{ key: 'b', codigo: '1000017', nombre: 'Fundamentos de electricidad y magnetismo', grupo: '4', slots: [{ d: 'MIE', s: 660, e: 780, salon: '404-105' }] }])));
+    await q.clock.install({ time: new Date('2027-02-10T06:20:00-05:00') }); await q.goto(url); await q.clock.runFor(1000); await q.evaluate(() => localStorage.setItem('horario_iq_v1', JSON.stringify([{ key: 'b', codigo: '1000017', nombre: 'Fundamentos de electricidad y magnetismo', grupo: '4', slots: [{ d: 'MIE', s: 660, e: 780, salon: '404-105' }] }])));
     await q.goto(url); await q.clock.runFor(3000); await espera(q, 800); nota(await q.locator('#ad-clase.on').count() === 1, `${n}: en semestre muestra la próxima clase`);
     const w = await q.evaluate(() => document.documentElement.scrollWidth - innerWidth); nota(w <= 1, `${n}: doble titulación cabe en el ancho (${w})`); await q.screenshot({ path: `${dir}/${n}-38-doble.png` });
   });

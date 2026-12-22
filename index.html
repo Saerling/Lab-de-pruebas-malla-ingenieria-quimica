@@ -1980,7 +1980,7 @@ html header > h1 { order: 1 !important; flex: none !important; display: inline-f
 html header > h1 .ad-logo { width: 32px; height: 32px; border-radius: 10px; background: var(--text); color: var(--bg); flex: none; }
 .nof-pill { font: 500 12px/1 var(--ui) !important; letter-spacing: 0 !important; text-transform: none !important; padding: 6px 10px !important; border-radius: 999px !important; background: var(--chip) !important; color: var(--text-dim) !important; border: 0 !important; -webkit-text-fill-color: currentColor; }
 html header > .prog-chip { order: 2; margin: 0; height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--chip); color: var(--text); font: 500 14px/1 var(--ui); display: inline-flex; align-items: center; gap: 8px; box-shadow: none; backdrop-filter: none; }
-html header > .prog-chip:hover { background: var(--chip-2); transform: none; }
+#prog-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } html header > .prog-chip:hover { background: var(--chip-2); transform: none; }
 .prog-chip .prog-dot { width: 8px; height: 8px; border-radius: 3px; background: var(--ac); box-shadow: none; animation: none; }
 html header > .dt-switch { order: 3; margin: 0; padding: 4px; border: 0; background: var(--chip); height: 40px; align-items: center; }
 html .dt-switch button { height: 32px; padding: 0 12px; font: 500 13px/1 var(--ui); }
@@ -2074,7 +2074,7 @@ html .materia .m-cred { position: relative; display: flex; align-items: center; 
 .materia .m-cred::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--off); flex: none; }
 .materia.status-ready .m-cred::before { background: var(--live); } .materia.status-locked-partial .m-cred::before { background: var(--late); } .materia.status-failed .m-cred::before { background: var(--alert); }
 html .materia.status-ready { background: var(--surface); border-color: color-mix(in srgb, var(--text) 26%, transparent); animation: none; }
-html .materia.status-locked-partial { background: var(--surface); border-color: var(--border); } html .materia:is(.status-locked-total, .status-locked-partial) { opacity: 1 !important; border-style: solid; filter: none; }
+html .materia.status-locked-partial { background: var(--surface); border-color: var(--border); } html .materia:is(.status-locked-total, .status-locked-partial) { opacity: 1 !important; border-style: solid; filter: none !important; } html .materia.status-locked-total > * { opacity: 1; }
 html .materia.status-locked-total { background: transparent; } html .materia.status-locked-total .m-name { color: var(--text-dim); } html .materia.status-locked-total .m-name::before { opacity: .6; }
 html .materia.status-failed { background: var(--danger-soft); border-color: color-mix(in srgb, var(--alert) 50%, transparent); }
 html .materia.approved { background: var(--ok) !important; border-color: transparent !important; color: var(--ok-on); animation: none; } html .materia.approved:hover { background: color-mix(in srgb, var(--ok) 92%, var(--bg)) !important; }
@@ -2091,6 +2091,11 @@ html .materia:is(.rel-req, .rel-open)::after { font: 500 12px/1 var(--ui) !impor
 html .malla-wrapper.has-focus .materia:not(.is-focus):not(.rel-req):not(.rel-open) { opacity: .32; filter: none; } html .malla-wrapper.finding .materia:not(.find) { opacity: .28; }
 html .lk.lk-in .lk-track { stroke: var(--late); } html .lk.lk-out .lk-track { stroke: var(--text); } html .lk .lk-end { animation: none; }
 html .focus-chip { border-radius: 24px; background: var(--mate); border: 1px solid var(--mate-line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow-lg); font: 500 14px/1 var(--ui); }
+
+/* doble titulación */
+html .dt-bar { justify-content: flex-start; margin: 12px 0 0; font: 400 14px/1.4 var(--ui); } html .dt-bar-b { min-height: 40px; border: 0; background: var(--chip); font-weight: 500; } html .dt-bar-b:hover { transform: none; background: var(--chip-2); }
+html .materia:is(.dt-com, .dt-com-ok) { box-shadow: none; } html .dt-tag, html .dt-com-ok .dt-tag { margin-top: 8px; padding: 4px 10px; border: 0; background: var(--chip); color: inherit; font: 400 13px/1.2 var(--ui); } html .approved .dt-tag { background: color-mix(in srgb, var(--ok-on) 14%, transparent); } html .malla-wrapper.dt-solo .materia.dt-com { transform: none; box-shadow: none; border-color: var(--ac); }
+html :is(.dt-btn, .dt-row) { border: 0; } html .dt-btn { min-height: 40px; border-radius: 20px; font: 500 15px/1.2 var(--ui); } html .dt-switch button small { font-size: 12px; opacity: .8; }
 
 /* --- Menú de una materia y avisos --- */
 html .materia-menu { min-width: 230px; padding: 8px; border-radius: 20px; background: var(--sheet); border: 1px solid var(--mate-line); box-shadow: var(--shadow-lg); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -2197,7 +2202,7 @@ html .ad-clase { display: none; } html .ad-clase.on { display: inline-flex; alig
 @media (max-width: 760px) {
   html body { padding: 0 16px calc(92px + var(--abajo)); }
   html header { position: static !important; margin: 0 -16px !important; padding: 14px 72px 0 16px !important; min-height: 60px; } header::before { content: none !important; }
-  html header > h1 { font-size: 32px !important; } html header > .prog-chip { order: 3; max-width: 100%; margin-right: auto; } html header > .dt-switch { order: 4; } html header > h1 { flex: 1 0 100% !important; }
+  html header > h1 { font-size: 32px !important; } html header > .prog-chip { order: 3; max-width: calc(100vw - 100px); margin-right: auto; } html header > .dt-switch { order: 4; } html header > h1 { flex: 1 0 100% !important; }
   .ad-acts { position: static; margin: 0; } #ad-tema { display: none; }
   #ad-gear { position: fixed; top: 12px; right: 12px; z-index: 810; background: var(--mate); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--mate-line); }
   #ad-lupa { position: fixed; right: 12px; bottom: calc(12px + var(--abajo)); width: 52px; height: 52px; z-index: 810; background: var(--mate); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--mate-line), 0 8px 24px rgba(0,0,0,.22); }
@@ -7049,7 +7054,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
       '<div class="ad-chips"><span>' + m.c + (m.c === 1 ? ' crédito' : ' créditos') + '</span><span>' + siaEsc(m.cat === 'Libre' ? 'Libre elección' : m.cat) + '</span>' + (sia ? '<span>' + siaEsc(sia) + '</span>' : '') + '<span>' + (reqs.length ? 'Necesita ' + reqs.length : extra.length ? 'Pide créditos' : 'Sin requisitos') + '</span><span>' + (abre.length ? 'Abre ' + abre.length : 'No abre otras') + '</span></div>' +
       '<div class="ad-mapa" tabindex="0" role="group" aria-label="Mapa de conexiones"><div class="ad-mapa-in"><svg aria-hidden="true"></svg>' + Object.keys(cols).map(Number).sort(function (a, b) { return a - b; }).map(function (n) { return '<div class="ad-col"><small>' + (n === 0 ? 'Nivelación' : 'Semestre ' + n) + '</small>' + cols[n].join('') + '</div>'; }).join('') + '</div></div>' +
       (extra.length ? '<p class="ad-extra">Además necesitas ' + extra.map(function (r) { return '<b>' + siaEsc(reqNombre(r, m)) + '</b> (llevas ' + (/^CRED/.test(r) ? st.totalApp : st.disc) + ')'; }).join(' y ') + '.</p>' : '') +
-      '<div class="ad-acc">' + (pri ? '<button type="button" class="ad-btn pri" data-a="' + pri[0] + '">' + pri[1] + '</button>' : '') + (sia ? '<button type="button" class="ad-btn" data-a="cupos">Ver grupos y cupos</button>' : '') + (libre ? '<button type="button" class="ad-btn" data-a="libre">' + (libreMalla[id] ? 'Cambiar la materia' : 'Elegir la materia') + '</button>' : '') + (!ctrl && s.k !== 'mal' && s.k !== 'ap' ? '<button type="button" class="ad-btn" data-a="mal">La reprobé</button>' : '') + (!ctrl && s.k === 'mal' ? '<button type="button" class="ad-btn" data-a="pendiente">Dejarla pendiente</button>' : '') + '</div>';
+      '<div class="ad-acc">' + (pri ? '<button type="button" class="ad-btn pri" data-a="' + pri[0] + '">' + pri[1] + '</button>' : '') + (sia ? '<button type="button" class="ad-btn" data-a="cupos">Ver grupos y cupos</button>' : '') + (libre ? '<button type="button" class="ad-btn" data-a="libre">' + (libreMalla[id] ? 'Cambiar la materia' : 'Elegir la materia') + '</button>' : '') + (!ctrl && s.k === 'lista' ? '<button type="button" class="ad-btn" data-a="mal">La reprobé</button>' : '') + (!ctrl && s.k === 'mal' ? '<button type="button" class="ad-btn" data-a="pendiente">Dejarla pendiente</button>' : '') + '</div>';
     hoja._id = id; arrastrar(hoja, hoja.querySelector('.ad-asa'), 'y'); arrastrar(hoja, hoja.querySelector('.ad-hoja-cab'), 'y'); return true;
   }
   function trazar() {
@@ -7147,6 +7152,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   function ubicar() {
     var q = document.querySelector(PASOS[paso][0]); if (!q) return; var r = q.getBoundingClientRect(), f = rec.querySelector('.ad-foco'), c = rec.querySelector('.ad-paso'), g = 8;
     f.style.left = r.left - g + 'px'; f.style.top = r.top - g + 'px'; f.style.width = r.width + 2 * g + 'px'; f.style.height = r.height + 2 * g + 'px'; f.style.borderRadius = r.height < 64 ? (r.height / 2 + g) + 'px' : '24px';
+    var ancho = c.offsetWidth; c.style.left = Math.min(innerWidth - ancho / 2 - 12, Math.max(ancho / 2 + 12, r.left + Math.min(r.width, ancho) / 2)) + 'px';
     var alto = c.offsetHeight, abajo = r.bottom + 22; c.style.top = (abajo + alto < innerHeight - 12 ? abajo : Math.max(12, r.top - alto - 22)) + 'px';
   }
   // Quien llega por primera vez ve el recorrido en vez de las novedades (así no se juntan varios avisos)
