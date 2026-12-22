@@ -1,0 +1,4 @@
+panel dark 0,0
+pc dark 0,0
+pc light 0,0
+cel light 0,0
