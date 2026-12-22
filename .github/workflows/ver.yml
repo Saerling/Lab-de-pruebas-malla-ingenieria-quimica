@@ -1,0 +1,11 @@
+name: Ver muestra
+on: { push: { branches: [prueba-muestra] } }
+permissions: { contents: write }
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --silent playwright-core@1.56.1 && node ver.mjs | tee ver.txt && mv ver.txt ver/
+      - run: git add -f ver && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm ver && git push -q origin HEAD:prueba-muestra
