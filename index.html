@@ -6917,7 +6917,8 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     var q = m === 'auto' ? (mq.matches ? 'light' : 'dark') : m;
     if (q !== H.getAttribute('data-theme')) tema0(ev);
   }
-  mq.addEventListener && mq.addEventListener('change', function () { if (modo() === 'auto') ponerModo('auto'); });
+  // si cambia el sistema nadie tocó nada: cambia sin onda (una transición de vista empezada aquí congelaba Chrome a veces)
+  mq.addEventListener && mq.addEventListener('change', function () { if (modo() !== 'auto') return; var t = mq.matches ? 'light' : 'dark'; applyTheme(t); guardar('theme_iq', t); });
   $('ad-tema').onclick = function (e) { vibra('elegir'); ponerModo(H.getAttribute('data-theme') === 'light' ? 'dark' : 'light', e); };
   new MutationObserver(function () { pintarBarra(); if (panel) pintarAjustes(); }).observe(H, { attributes: true, attributeFilter: ['data-theme', 'data-nord'] });
 
