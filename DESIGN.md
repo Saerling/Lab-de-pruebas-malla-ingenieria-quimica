@@ -63,3 +63,12 @@ Indicadores de carga de [thinking-orbs](https://github.com/Jakubantalik/thinking
 - **KPIs** (blocks.so): materias aprobadas, disponibles ahora, créditos disciplinares y PAPA, con NumberFlow.
 - **Tablas** (coss ui): encabezado fijo con vidrio, mayúsculas pequeñas, filas que se resaltan.
 - **Text Shimmer** en los textos de carga, **Border Beam** en la carrera actual de la portada y **Text Effect** (palabra por palabra) en el subtítulo de la portada.
+
+## v17 · Andén web
+Capa al final de `index.html` (`#anden-web` y `#anden-web-js`); la app (`html[data-app]`) no la usa.
+- Color: Noche negro puro, Día crema, Automático según el equipo. Nord y los demás colores son opcionales.
+- Letra: títulos en Instrument Serif, lo demás en Geist. Sin mayúsculas espaciadas ni emojis como íconos.
+- Tocar aprueba; mantener presionado o clic derecho muestra qué necesita y qué abre, con sus líneas solo ahí.
+- Lo secundario vive en Ajustes. En celular la barra va abajo y la lupa aparte.
+- El cambio de tema nace del toque. Si cambia el equipo, sin onda: una transición de vista empezada en ese aviso congelaba Chrome.
+- Pruebas y capturas: `.github/workflows/capturas.yml`, imágenes en la rama `capturas`.
