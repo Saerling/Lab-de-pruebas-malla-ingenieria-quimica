@@ -4,7 +4,8 @@
 // Sirve el index.html local con la dirección publicada del lab, para que el servidor del SIA responda igual que en la real.
 import { chromium } from 'playwright-core';
 import fs from 'fs';
-const dir = process.argv[2], url = 'https://saerling.github.io/Lab-de-pruebas-malla-ingenieria-quimica/';
+import extra from './extra.mjs';
+const dir = process.argv[2], html = process.argv[3] || 'index.html', url = 'https://saerling.github.io/Lab-de-pruebas-malla-ingenieria-quimica/';
 fs.mkdirSync(dir, { recursive: true });
 const b = await chromium.launch({ channel: 'chrome' });
 const log = [], fallas = [];
@@ -24,13 +25,13 @@ await Promise.all(Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].m
   const n = `${d}-${tema === 'dark' ? 'noche' : 'dia'}`;
   const ctx = await b.newContext({ ...opt, locale: 'es-CO', timezoneId: 'America/Bogota' });
   await ctx.route(/googletagmanager|google-analytics/, r => r.abort());
-  await ctx.route(url + '**', r => r.fulfill({ path: 'index.html', contentType: 'text/html; charset=utf-8' }));
-  const p = await ctx.newPage();
-  p.on('pageerror', e => nota(false, `${n}: error de la página: ${e.message}`));
+  await ctx.route(url + '**', r => r.fulfill({ path: html, contentType: 'text/html; charset=utf-8' }));
+  const p = await ctx.newPage(); p.setDefaultTimeout(6000);
+  p.on('pageerror', e => nota(false, `${n}: error de la página: ${e.message} ${(e.stack || '').split('\n')[1] || ''}`));
   p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|Failed to load resource/.test(m.text())) nota(false, `${n}: consola: ${m.text().slice(0, 200)}`); });
   const foto = async t => { const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (w > 1) nota(false, `${n}-${t}: se sale ${w}px de ancho`); await p.screenshot({ path: `${dir}/${n}-${t}.png` }); };
   const paso = async (t, f) => { try { await f(); } catch (e) { nota(false, `${n}-${t}: ${String(e.message).split('\n')[0]}`); } };
-  await p.goto(url); await p.evaluate(t => localStorage.setItem('theme_iq', t), tema); await p.reload(); await espera(p, 1800);
+  await p.addInitScript(t => { if (!localStorage.getItem('theme_iq')) localStorage.setItem('theme_iq', t); }, tema); await p.goto(url); await espera(p, 1800);
   await foto('01-portada');
   await p.evaluate(a => { for (const k in a) localStorage.setItem(k, a[k]); }, AVANCE);
   await p.goto(url); await espera(p, 2600);
@@ -58,9 +59,8 @@ await Promise.all(Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].m
   });
   const malo = await p.evaluate(a => Object.keys(a).filter(k => { const x = localStorage.getItem(k); if (x === a[k]) return false; try { return JSON.stringify(JSON.parse(x)) !== JSON.stringify(JSON.parse(a[k])); } catch (e) { return true; } }), AVANCE);
   nota(!malo.length, `${n}: el avance guardado sigue igual ${malo.join(', ')}`);
-  if (fs.existsSync('pruebas/extra.mjs')) await (await import(process.cwd() + '/pruebas/extra.mjs')).default({ p, n, nota, foto, espera, paso, url });
   await ctx.close();
-})));
+})).concat(html !== 'index.html' ? [] : Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].map(tema => extra({ b, opt, n: `${d}-${tema === 'dark' ? 'noche' : 'dia'}`, tema, nota, espera, url, dir, AVANCE })))));
 await b.close();
 fs.writeFileSync(`${dir}/registro.txt`, log.join('\n') + '\n');
 console.log(log.join('\n')); console.log(fallas.length ? `\n${fallas.length} fallas` : '\nTodo bien');

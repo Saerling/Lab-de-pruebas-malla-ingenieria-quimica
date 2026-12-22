@@ -16,8 +16,9 @@ jobs:
       - run: npm i --no-save --silent playwright-core@1.56.1
       - name: Probar y capturar
         run: |
-          if grep -q 'id="anden-web"' index.html; then C=despues; else C=antes; fi
-          node pruebas/capturas.mjs "salida/$C"
+          node pruebas/capturas.mjs salida/despues &
+          if git log -1 --format=%B | grep -q '\[antes\]'; then git fetch -q --depth 1 origin a43203b && git show a43203b:index.html > antes.html && node pruebas/capturas.mjs salida/antes antes.html > /dev/null; fi
+          wait
       - name: Guardar en la rama «capturas»
         if: always()
         run: |
