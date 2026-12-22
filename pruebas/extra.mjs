@@ -53,6 +53,13 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
       document.getElementById('fx-css').value = '.materia { border-width: 5px; } :root { --bg: #123456; }'; m.querySelector('[data-act="css"]').click(); const b = getComputedStyle(document.querySelector('.materia')).borderTopWidth, g = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); document.getElementById('fx-css').value = ''; m.querySelector('[data-act="css"]').click(); fxClose(); return { a, f, b, g }; });
     nota(x.a > 18 && /Mono/.test(x.f) && x.b === '5px' && x.g === '#123456', `${n}: Personalizar manda (tamaño, fuente y CSS propio) ${JSON.stringify(x)}`);
   });
+  await paso('auditor2', async () => {
+    const g = await p.evaluate(() => { document.getElementById('fx-css').value = '[data-theme="dark"] { --bg: #123456; } [data-theme="light"] { --bg: #123456; }'; const m = document.getElementById('fx-modal'); m.querySelector('[data-act="css"]').click(); const v = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); document.getElementById('fx-css').value = ''; m.querySelector('[data-act="css"]').click(); fxClose(); return v; });
+    nota(g === '#123456', `${n}: el CSS propio por tema manda (${g})`); await espera(p, 500);
+    await p.evaluate(() => scrollTo(0, 0)); await p.evaluate(() => { document.activeElement.blur(); document.getElementById('ad-lupa').click(); }); await espera(p, 300); await p.evaluate(() => document.activeElement.blur()); await p.keyboard.press('Escape'); await espera(p, 300);
+    nota(!await p.locator('#fx-cmd.on').count(), `${n}: Escape cierra la búsqueda aunque el foco no esté en el campo`);
+    await p.locator('#ad-gear').click(); await espera(p, 600); await p.evaluate(() => fxGoMateria({ id: 'TQ' })); await espera(p, 700); nota(!await p.locator('.ad-velo.on').count(), `${n}: ir a una materia cierra Ajustes`); await espera(p, 1700);
+  });
   if (opt.isMobile) await paso('dedo', async () => { // pulsación larga con toques de verdad, y el primer toque después
     await p.evaluate(() => { switchTab('malla'); scrollTo(0, document.querySelector('#grid').getBoundingClientRect().top + scrollY - 100); document.querySelector('#grid').scrollLeft = 0; }); await espera(p, 500);
     const r = await p.locator('.materia[data-id="LTB"] .m-name').boundingBox(), cdp = await ctx.newCDPSession(p), pt = { x: r.x + 40, y: r.y + 8 };
@@ -71,6 +78,8 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
     await q.goto(url); await q.evaluate(t => localStorage.setItem('theme_iq', t), tema); await q.reload(); await espera(q, 1500); nota(await q.evaluate(() => document.documentElement.classList.contains('landing')), `${n}: la portada sigue ahí si no eliges carrera`);
     await q.screenshot({ path: `${dir}/${n}-30-portada.png` }); await q.locator('.ld-card[data-k="sistemas"]').click(); await espera(q, 4500);
     nota(await q.evaluate(() => document.documentElement.classList.contains('ad-recorrido')) && !await q.locator('.modal-overlay.active').count(), `${n}: la primera visita abre el recorrido y no las novedades`);
+    await espera(q, 900); const aro = await q.evaluate(() => { const f = document.querySelector('.ad-foco').getBoundingClientRect(), m = document.querySelector('#grid .materia').getBoundingClientRect(); return [m.left - f.left, m.top - f.top, f.right - m.right, f.bottom - m.bottom].map(Math.round); });
+    nota(aro.every(v => Math.abs(v - 8) <= 2), `${n}: el aro del recorrido rodea la materia (${aro})`);
     for (let i = 1; i <= 6; i++) { await espera(q, 650); await q.screenshot({ path: `${dir}/${n}-3${i}-paso${i}.png` }); await q.locator('[data-p="sigue"]').click(); }
     await espera(q, 500); nota(!await q.evaluate(() => document.documentElement.classList.contains('ad-recorrido')), `${n}: el recorrido termina`);
     await q.reload(); await espera(q, 2500); nota(!await q.evaluate(() => document.documentElement.classList.contains('ad-recorrido')), `${n}: el recorrido no se repite`); await q.screenshot({ path: `${dir}/${n}-37-sistemas.png` });

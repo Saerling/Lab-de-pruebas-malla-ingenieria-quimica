@@ -2087,7 +2087,7 @@ html .dots-btn { z-index: 2; top: 2px; right: 2px; width: 36px; height: 44px; bo
 .ad-tinta-i { position: absolute; inset: -1px; border-radius: inherit; background: var(--ok); pointer-events: none; }
 html .materia.ad-tinta { background: var(--surface) !important; } .materia.ad-tinta > :is(.m-name, .m-cred, .m-libre) { z-index: 1; color: inherit !important; }
 /* resaltados: buscar, requisitos y lo que abre */
-html .materia:is(.find, .rel-open) { border-color: var(--text) !important; box-shadow: none; opacity: 1; } html .materia.rel-req { border-color: var(--late) !important; box-shadow: none; opacity: 1; } html .materia.is-focus { border-color: var(--text) !important; } html .materia .m-name:focus-visible { outline: none; } html .materia:has(.m-name:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; } html .materia.rel-val { border-style: dashed; }
+html .materia:is(.find, .rel-open) { border-color: var(--text) !important; box-shadow: none; opacity: 1; } html .materia.rel-req { border-color: var(--late) !important; box-shadow: none; opacity: 1; } html .materia.is-focus { border-color: var(--text) !important; } html .materia .m-name:focus-visible { outline: none; box-shadow: none !important; border-radius: 0; } html .materia:has(.m-name:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; } html .materia.rel-val { border-style: dashed; }
 html .materia.find-1 { box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 28%, transparent); } html .materia:is(.find, .rel-open, .rel-req) { overflow: visible; }
 html .materia:is(.rel-req, .rel-open)::after { font: 500 .75rem/1 var(--ui) !important; letter-spacing: 0 !important; text-transform: none !important; padding: 4px 9px !important; border-radius: 999px; }
 html .malla-wrapper.has-focus .materia:not(.is-focus):not(.rel-req):not(.rel-open) { opacity: .32; filter: none; } html .malla-wrapper.finding .materia:not(.find) { opacity: .28; }
@@ -2096,7 +2096,7 @@ html .focus-chip { border-radius: 24px; background: var(--mate); border: 1px sol
 
 /* doble titulación */
 html .dt-bar { justify-content: flex-start; margin: 12px 0 0; font: 400 .875rem/1.4 var(--ui); } html .dt-bar-b { min-height: 40px; border: 0; background: var(--chip); font-weight: 500; } html .dt-bar-b:hover { transform: none; background: var(--chip-2); }
-html .materia:is(.dt-com, .dt-com-ok) { box-shadow: none; } html .dt-tag, html .dt-com-ok .dt-tag { margin-top: 8px; padding: 4px 10px; border: 0; background: var(--chip); color: inherit; font: 400 .8125rem/1.2 var(--ui); } html .approved .dt-tag { background: color-mix(in srgb, var(--ok-on) 14%, transparent); } html .malla-wrapper.dt-solo .materia.dt-com { transform: none; box-shadow: none; border-color: var(--ac); }
+html .materia:is(.dt-com, .dt-com-ok) { box-shadow: none; } html .dt-tag, html .dt-com-ok .dt-tag { margin-top: 8px; padding: 4px 10px; border: 0; background: var(--chip); color: inherit; font: 400 .8125rem/1.2 var(--ui); } html .approved .dt-tag { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok-on) 45%, transparent); } html .malla-wrapper.dt-solo .materia.dt-com { transform: none; box-shadow: none; border-color: var(--ac); }
 html :is(.dt-btn, .dt-row) { border: 0; } html .dt-btn { min-height: 40px; border-radius: 20px; font: 500 .9375rem/1.2 var(--ui); } html .dt-switch button small { font-size: .75rem; opacity: .8; }
 
 /* --- Menú de una materia y avisos --- */
@@ -6039,7 +6039,7 @@ infoLinksRender();
         if (S.font && FONTS[S.font]) css += `body,button,input,select,textarea{font-family:${FONTS[S.font]}!important}html:root{--ui:${FONTS[S.font]}}`;
         if (S.glass) css += `.modal-overlay .modal-content{background:color-mix(in srgb, var(--surface) ${S.glass}%, transparent)!important;backdrop-filter:blur(${Math.round((100 - S.glass) / 2 + 8)}px) saturate(1.3);-webkit-backdrop-filter:blur(${Math.round((100 - S.glass) / 2 + 8)}px) saturate(1.3)}`;
         css += S.css || '';
-        if (S.css && !H.hasAttribute('data-app')) css += `\nhtml:root{${S.css.replace(/(^|[{},;]|\*\/)(\s*)(?::root|html)(?![\w-])/g, '$1$2&')}}`;   // el CSS propio gana también a la capa «Andén»
+        if (S.css && !H.hasAttribute('data-app')) css += `\nhtml:root{${S.css.replace(/(^|[{},;]|\*\/)(\s*)(?::root|html)(?![\w-])/g, '$1$2&').replace(/(^|[{},;]|\*\/)(\s*)(?=\[data-(?:theme|nord)\b)/g, '$1$2&')}}`;   // el CSS propio gana también a la capa «Andén»
         userStyle.textContent = css;
         H.classList.toggle('ad-color', S.preset !== 'Blanco y negro'); H.classList.toggle('ad-radio', !!S.radius); H.classList.toggle('ad-letra', !!S.font);
         H.toggleAttribute('data-nord', S.preset === 'Nord');
@@ -6899,6 +6899,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   if (window.ResizeObserver) new ResizeObserver(function () { if (!celular()) H.style.setProperty('--cab', hd.offsetHeight + 'px'); }).observe(hd);
   // Ir a una materia desde la búsqueda: la centra y la señala un momento (la búsqueda de la barra ya no existe). «/» abre la paleta
   window.fxGoMateria = function (m) {
+    abiertos.slice().forEach(function (v) { cerrar(v); });
     switchTab('malla');
     setTimeout(function () { var c = document.querySelector('#grid .materia[data-id="' + CSS.escape(m.id) + '"]'); if (!c) return; c.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'center', inline: 'center' }); c.classList.add('find', 'find-1'); setTimeout(function () { c.classList.remove('find', 'find-1'); }, 2200); }, 80);
   };
@@ -7028,7 +7029,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     if (v._vuelve && v._vuelve.isConnected && v._vuelve.focus) v._vuelve.focus({ preventScroll: true });
   }
   addEventListener('keydown', function (e) {
-    if ($('fx-cmd').classList.contains('on')) return;                // la paleta va encima y se cierra sola
+    if ($('fx-cmd').classList.contains('on')) { if (e.key === 'Escape') { e.stopPropagation(); fxCmd(false); } return; }                // la paleta va encima y se cierra sola
     if (H.classList.contains('ad-recorrido')) { if (e.key === 'Escape') { e.stopPropagation(); finRecorrido(); } else if (e.key === 'ArrowRight') avanza(1); else if (e.key === 'ArrowLeft') avanza(-1); if (e.key === 'Tab') trampa(e, $('ad-rec')); return; }
     var v = abiertos[abiertos.length - 1]; if (!v) return;
     if (e.key === 'Escape') { e.stopPropagation(); cerrar(v); } else if (e.key === 'Tab') trampa(e, v);
@@ -7167,7 +7168,8 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     if (!q.closest('header') || !celular()) { var r = q.getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top - innerHeight * .28), behavior: 'instant' }); if (q.closest('#grid')) grid.scrollLeft = 0; }
     $('ad-rec-t').innerHTML = p[1]; rec.querySelector('p').textContent = p[2]; rec.querySelectorAll('.ad-puntos i').forEach(function (x, i) { x.classList.toggle('on', i === paso); });
     rec.querySelector('[data-p="sigue"]').textContent = paso === PASOS.length - 1 ? 'Empezar' : 'Siguiente'; rec.querySelector('[data-p="saltar"]').style.visibility = paso === PASOS.length - 1 ? 'hidden' : '';
-    ubicar(); rec.querySelector('[data-p="sigue"]').focus({ preventScroll: true });
+    ubicar(); [300, 750, 1400].forEach(function (t) { setTimeout(function () { if (H.classList.contains('ad-recorrido')) ubicar(); }, t); });   // la entrada de la malla todavía mueve las tarjetas
+    rec.querySelector('[data-p="sigue"]').focus({ preventScroll: true });
   }
   function ubicar() {
     var q = document.querySelector(PASOS[paso][0]); if (!q) return; var r = q.getBoundingClientRect(), f = rec.querySelector('.ad-foco'), c = rec.querySelector('.ad-paso'), g = 8;
