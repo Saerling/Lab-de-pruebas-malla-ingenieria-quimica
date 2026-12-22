@@ -1534,7 +1534,7 @@ html.ld-desde-app .kpi, html.landing .kpi { animation: none; }
     }
     // Portada: primera visita sin carrera elegida (quien ya tiene avance en Química entra directo)
     var guardada = null, q0 = null, avance = false;
-    try { guardada = localStorage.getItem('mallas_programa'); q0 = new URLSearchParams(location.search).get('carrera'); avance = ['malla_iq_visual_v7', 'calc_iq_history_v7'].some(function (k) { var v = localStorage.getItem(k); return v && v !== '{}' && v !== '[]'; }); } catch (e) {}
+    try { guardada = localStorage.getItem('mallas_programa'); q0 = new URLSearchParams(location.search).get('carrera'); avance = Object.keys(JSON.parse(localStorage.getItem('malla_iq_visual_v7') || '{}') || {}).length > 0 || (JSON.parse(localStorage.getItem('calc_iq_history_v7') || '[]') || []).some(function (s) { return (s.materias || []).some(function (m) { return m.materiaId || m.nombre || m.nota; }); }); } catch (e) {}
     if (!guardada && !q0 && avance) { try { localStorage.setItem('mallas_programa', 'quimica'); } catch (e) {} guardada = 'quimica'; }
     P.primera = !guardada && !q0;
     if (P.primera) document.documentElement.classList.add('landing');
@@ -2034,6 +2034,8 @@ html :is(#nivelacion-toggle, #libre-solo-prog) { appearance: none; -webkit-appea
 html :is(#nivelacion-toggle, #libre-solo-prog)::after, .ad-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 11px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: transform .4s var(--resorte), width .16s ease; }
 html :is(#nivelacion-toggle, #libre-solo-prog):checked { background: var(--live); } html :is(#nivelacion-toggle, #libre-solo-prog):checked::after { transform: translateX(20px); }
 
+html.fxo-spot :is(.materia, .kpi, .agrupacion-card, .stat-box, .hor-g, .respaldo)::before { background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--ac) 9%, transparent), transparent 70%); }
+
 /* --- Malla: resumen --- */
 html .kpi-row { gap: 12px; margin-bottom: 12px; }
 html .kpi { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
@@ -2068,11 +2070,11 @@ html .materia .m-name { font: 500 15px/1.28 var(--ui); letter-spacing: -.012em; 
 .materia .m-name::before { content: ''; display: inline-block; width: 8px; height: 8px; margin: 0 8px 1px 0; vertical-align: middle; border-radius: 2px; background: var(--k); }
 .materia[data-cat="Disciplinar"] .m-name::before { width: 4px; height: 12px; margin-bottom: 2px; border-radius: 2px; } .materia[data-cat="Libre"] .m-name::before { transform: rotate(45deg) scale(.92); } .materia[data-cat="Nivelación"] .m-name::before { background: none; box-shadow: inset 0 0 0 2px var(--k); border-radius: 50%; }
 .materia .icon-indicator { display: none; }
-html .materia .m-cred { position: relative; display: flex; align-items: center; gap: 7px; font: 400 13px/1.3 var(--ui); color: var(--text-dim); } .materia .m-cred br { display: none; } html .materia .m-cred small { font: inherit; }
+html .materia .m-cred { position: relative; display: flex; align-items: center; gap: 7px; font: 400 13px/1.3 var(--ui); color: var(--text-dim); } .materia .m-cred { flex-wrap: wrap; } .materia .m-cred br { display: none; } html .materia .m-cred small { font: inherit; }
 .materia .m-cred::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--off); flex: none; }
 .materia.status-ready .m-cred::before { background: var(--live); } .materia.status-locked-partial .m-cred::before { background: var(--late); } .materia.status-failed .m-cred::before { background: var(--alert); }
 html .materia.status-ready { background: var(--surface); border-color: color-mix(in srgb, var(--text) 26%, transparent); animation: none; }
-html .materia.status-locked-partial { background: var(--surface); border-color: var(--border); } html .materia:is(.status-locked-total, .status-locked-partial) { opacity: 1; border-style: solid; }
+html .materia.status-locked-partial { background: var(--surface); border-color: var(--border); } html .materia:is(.status-locked-total, .status-locked-partial) { opacity: 1 !important; border-style: solid; filter: none; }
 html .materia.status-locked-total { background: transparent; } html .materia.status-locked-total .m-name { color: var(--text-dim); } html .materia.status-locked-total .m-name::before { opacity: .6; }
 html .materia.status-failed { background: var(--danger-soft); border-color: color-mix(in srgb, var(--alert) 50%, transparent); }
 html .materia.approved { background: var(--ok) !important; border-color: transparent !important; color: var(--ok-on); animation: none; } html .materia.approved:hover { background: color-mix(in srgb, var(--ok) 92%, var(--bg)) !important; }
@@ -2105,7 +2107,7 @@ html .modal-overlay .modal-content { background: var(--sheet); border: 1px solid
 html .modal-header { background: var(--sheet) !important; border-bottom: 0; } html .modal-header :is(h2, h3) { font-size: 30px; line-height: 1.1; color: var(--text); } :is(.modal-header, .fb-body h2, .nv-sec, .t-chip) .ei { display: none; }
 html .close-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--chip); color: var(--text); font-size: 22px; padding: 0; } html .close-btn:hover { background: var(--chip-2); color: var(--text); transform: none; }
 html .state-btn { min-height: 48px; border-radius: 24px; border: 0 !important; background: var(--chip) !important; color: var(--text) !important; font: 500 16px/1 var(--ui); } html .state-btn.active { background: var(--text) !important; color: var(--bg) !important; }
-html .calc-lock-msg, html .cupos-box { background: var(--sheet-2); border: 0; color: var(--text); border-radius: 16px; } html .cupos-box h3 { color: var(--text); font: 500 16px/1.3 var(--ui); }
+html .calc-lock-msg, html .cupos-box { background: var(--sheet-2); border: 0; color: var(--text); border-radius: 16px; } html .cupos-box h3 .ei { display: none; } html .cupos-box h3 { color: var(--text); font: 500 16px/1.3 var(--ui); }
 html .modal-content .cupos-box { background: none; padding: 0; } html .grupo-item { background: var(--sheet-2); border: 0; border-radius: 16px; padding: 14px; } html .grupo-item:hover { transform: none; }
 html #fx-cmd { background: var(--overlay); backdrop-filter: none; -webkit-backdrop-filter: none; } html .fx-cmd-box { border-radius: 28px; background: var(--sheet); border: 1px solid var(--mate-line); box-shadow: var(--shadow-lg); } html .fx-cmd-in { padding: 16px 20px; } html .fx-cmd-in input { font: 400 17px/1.3 var(--ui); } html .fx-cmd-g { font: 500 13px/1 var(--ui); color: var(--text-dim); padding: 14px 14px 8px; } html .fx-cmd-i { min-height: 46px; border-radius: 12px; font: 400 15px/1.3 var(--ui); } html .fx-cmd-i.on { background: var(--chip); color: var(--text); }
 .fx-tabs { border-radius: 999px !important; } .fx-tabs .fx-ink { border-radius: 999px !important; }
@@ -2118,11 +2120,11 @@ html .materia-row { background: none; padding: 0; border-radius: 0; animation: n
 html .btn-add-mat { min-height: 40px; padding: 0 18px; border: 0; background: var(--chip); color: var(--text); font-size: 15px; } html .btn-add-mat:hover { background: var(--chip-2); color: var(--text); } html .btn-add-sem { min-height: 48px; padding: 0; background: var(--primary); color: var(--on-primary); font-size: 16px; }
 
 /* --- Programa y libre elección --- */
-html #agrupaciones-view > .leyenda { justify-content: flex-start; background: none !important; margin-bottom: 14px !important; } #agrupaciones-view > .leyenda .leyenda-item { text-transform: none; }
+html #agrupaciones-view > .leyenda { max-width: none !important; justify-content: flex-start; background: none !important; margin-bottom: 14px !important; } #agrupaciones-view > .leyenda .leyenda-item { text-transform: none; }
 html #agrupaciones-view .color-box { width: 9px; height: 9px; border: 0; border-radius: 3px; } #agrupaciones-view .leyenda-item:nth-child(3) .color-box { background: var(--text) !important; border-radius: 50%; }
 html .agr-header { display: flex; align-items: center; gap: 9px; text-align: left; padding: 16px 18px 10px; background: none !important; color: var(--text); font: 500 17px/1.25 var(--ui); letter-spacing: -.015em; text-transform: none; } html .agr-header::before { content: ''; width: 9px; height: 9px; margin: 0; border-radius: 3px; background: var(--F); flex: none; box-shadow: none; } html .agr-header.disciplinar::before { width: 4px; height: 14px; background: var(--D); } html .agr-header.libre::before { background: var(--L); transform: rotate(45deg); }
 html :is(.agr-table, #libre-body table) { font-size: 15px; } html :is(.agr-table, #libre-body) th { background: var(--surface); font: 400 13px/1.3 var(--ui); color: var(--text-dim); border-bottom: 1px solid var(--border); padding: 8px 12px; backdrop-filter: none; } html :is(.agr-table, #libre-body) td { padding: 11px 12px; border-bottom: 1px solid var(--border); } html .agr-table :is(td, th):first-child { padding-left: 18px; color: var(--text-dim); }
-html .agr-table tr.obligatoria { background: none; font-weight: 400; } html .agr-table tr:hover { background: var(--chip); } html .agr-table tr:hover td { background: none; } html .agr-table tr:hover td:nth-child(2) { padding-left: 12px; } html .agr-table tr.obligatoria td:nth-child(2)::before { background: var(--text); } .ico-sia { display: none; }
+html .agr-table tr.obligatoria { background: none; font-weight: 400; } html .agr-table tr:hover { background: var(--chip) !important; } html .agr-table tr:hover td { background: none !important; } html .agr-table tr:hover td:nth-child(2) { padding-left: 12px; } html .agr-table tr.obligatoria td:nth-child(2)::before { background: var(--text); } .ico-sia { display: none; }
 html .agr-footer { background: none; border-top: 0; text-align: left; font: 400 14px/1.4 var(--ui); padding: 14px 18px 16px; color: var(--text-dim); } .agr-footer :is(.req-txt, .obl-txt, .opt-txt) { color: inherit; }
 html .gr-chip { min-height: 48px; padding: 8px 20px; border: 0; background: var(--chip); color: var(--text); font-size: 15px; line-height: 1.35; margin-left: 0 !important; } #libre-view > .gr-chip { width: 100%; max-width: 1200px; margin: 0 auto 14px !important; text-align: left; border-radius: 20px !important; } html .gr-chip:hover { background: var(--chip-2); }
 html .libre-toolbar { padding: 8px 18px 16px; border-bottom-color: var(--border); } html .libre-toolbar button { min-height: 44px; background: var(--chip); color: var(--text); border: 0; padding: 0 18px; font-size: 15px; } html .libre-toolbar label { font: 400 15px/1.3 var(--ui); min-height: 44px; gap: 10px; }
@@ -2200,7 +2202,7 @@ html .ad-clase { display: none; } html .ad-clase.on { display: inline-flex; alig
   #ad-gear { position: fixed; top: 12px; right: 12px; z-index: 810; background: var(--mate); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--mate-line); }
   #ad-lupa { position: fixed; right: 12px; bottom: calc(12px + var(--abajo)); width: 52px; height: 52px; z-index: 810; background: var(--mate); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--mate-line), 0 8px 24px rgba(0,0,0,.22); }
   html header > .tabs { position: fixed; left: 12px; right: 72px; bottom: calc(12px + var(--abajo)); z-index: 810; width: auto; max-width: none; height: 52px; padding: 6px; margin: 0 !important; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: var(--mate); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--mate-line), 0 8px 24px rgba(0,0,0,.22); }
-  html .tab-ink { width: 44px !important; height: 26px !important; margin-left: calc((100% - 12px) / 12 - 22px); } html .tab-btn.active { color: var(--text); } html .tab-btn.active .ad-ic { color: var(--bg); }
+  html .tab-ink { width: 44px !important; height: 26px !important; margin-left: calc((100% - 12px) / 12 - 22px); } html .tab-btn.active { color: var(--text) !important; } html .tab-btn.active .ad-ic { color: var(--bg); }
   html .tab-btn { height: 40px; padding: 3px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; font: 500 10.5px/1 var(--ui); letter-spacing: -.02em; position: relative; } .tab-btn .ad-ic { display: block; width: 20px; height: 20px; } html .tab-btn::before { inset: -6px 0; }
   /* al bajar, el título se pliega en una barra de vidrio mate */
   .ad-barra { position: fixed; inset: 0 0 auto; height: 72px; z-index: 805; display: grid; place-items: center; background: var(--mate); border-bottom: 1px solid var(--mate-line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); font: 400 24px/1 var(--serif); color: var(--text); opacity: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .3s var(--e-out); pointer-events: none; } html.ad-bajo .ad-barra { opacity: 1; transform: none; }
@@ -5876,7 +5878,7 @@ infoLinksRender();
         modo = $mode(); if (PROG.doble) DT = { p: PROG.doble.p, s: PROG.doble.s }; else if (!modoDoble()) DT = { p: null, s: null };
         pintar(); setTimeout(pintarDoble, 0); ld.classList.remove('out'); root.classList.add('landing'); root.classList.toggle('ld-desde-app', !!desdeApp);
         ld.scrollTop = 0; marcar();
-        var on = grid.querySelector('.ld-card.on') || grid.querySelector('.ld-card'); if (on) setTimeout(function () { on.focus({ preventScroll: true }); }, 50);
+        var on = grid.querySelector('.ld-card.on'); if (on) setTimeout(function () { on.focus({ preventScroll: true }); }, 50);
         if (window.gtag && desdeApp) gtag('event', 'abrir_portada');
     };
     window.closeLanding = function () {
@@ -7148,7 +7150,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     var alto = c.offsetHeight, abajo = r.bottom + 22; c.style.top = (abajo + alto < innerHeight - 12 ? abajo : Math.max(12, r.top - alto - 22)) + 'px';
   }
   // Quien llega por primera vez ve el recorrido en vez de las novedades (así no se juntan varios avisos)
-  var nuevo = !leer(K_REC) && !Object.keys(visualState).length && !semestres.length;
+  var nuevo = !leer(K_REC) && !Object.keys(visualState).length && !semestres.some(function (x) { return (x.materias || []).some(function (m) { return m.materiaId || m.nombre || m.nota; }); });
   window.andenEstreno = function () { if (!nuevo) return false; nuevo = false; recorrido(); return true; };
   window.andenRecorrido = recorrido;
   window.ttShow = function () {};                                  // ese aviso ahora es un paso del recorrido
