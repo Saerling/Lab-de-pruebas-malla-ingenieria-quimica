@@ -16,9 +16,8 @@ jobs:
       - run: npm i --no-save --silent playwright-core@1.56.1
       - name: Probar y capturar
         run: |
-          (python3 -m http.server 8123 >/dev/null 2>&1 &) ; sleep 1
           if grep -q 'id="anden-web"' index.html; then C=despues; else C=antes; fi
-          node pruebas/capturas.mjs http://127.0.0.1:8123/index.html "salida/$C"
+          node pruebas/capturas.mjs "salida/$C"
       - name: Guardar en la rama «capturas»
         if: always()
         run: |

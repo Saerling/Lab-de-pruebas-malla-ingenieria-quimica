@@ -1,9 +1,10 @@
 // Recorre la página en computador y celular, en Noche y Día, guarda una captura de cada pantalla
 // y revisa errores, desbordes de ancho y que el avance guardado no se pierda.
-// Uso: node pruebas/capturas.mjs <url> <carpeta>
+// Uso: node pruebas/capturas.mjs <carpeta>
+// Sirve el index.html local con la dirección publicada del lab, para que el servidor del SIA responda igual que en la real.
 import { chromium } from 'playwright-core';
 import fs from 'fs';
-const [url, dir] = process.argv.slice(2);
+const dir = process.argv[2], url = 'https://saerling.github.io/Lab-de-pruebas-malla-ingenieria-quimica/';
 fs.mkdirSync(dir, { recursive: true });
 const b = await chromium.launch({ channel: 'chrome' });
 const log = [], fallas = [];
@@ -23,6 +24,7 @@ await Promise.all(Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].m
   const n = `${d}-${tema === 'dark' ? 'noche' : 'dia'}`;
   const ctx = await b.newContext({ ...opt, locale: 'es-CO', timezoneId: 'America/Bogota' });
   await ctx.route(/googletagmanager|google-analytics/, r => r.abort());
+  await ctx.route(url + '**', r => r.fulfill({ path: 'index.html', contentType: 'text/html; charset=utf-8' }));
   const p = await ctx.newPage();
   p.on('pageerror', e => nota(false, `${n}: error de la página: ${e.message}`));
   p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|Failed to load resource/.test(m.text())) nota(false, `${n}: consola: ${m.text().slice(0, 200)}`); });
