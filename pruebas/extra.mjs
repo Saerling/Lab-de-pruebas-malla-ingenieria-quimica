@@ -32,7 +32,7 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
     await p.evaluate(() => MallaPlan.toggle()); await espera(p, 800); await p.evaluate(() => scrollTo(0, 420)); await espera(p, 300); await foto('27-planificar'); await p.evaluate(() => { MallaPlan.toggle(); scrollTo(0, 0); });
   });
   await paso('buscar', async () => {
-    await p.evaluate(() => { switchTab('malla'); scrollTo(0, 0); }); await p.locator('#ad-lupa').click(); await p.keyboard.type('termodinamica quimica'); await espera(p, 200); await p.keyboard.press('Enter'); await espera(p, 900); await foto('28-ir-a-materia');
+    await p.evaluate(() => { switchTab('malla'); scrollTo(0, 0); }); await p.locator('#ad-lupa').click(); await espera(p, 250); await p.keyboard.type('termodinamica quimica'); await espera(p, 200); await p.keyboard.press('Enter'); await espera(p, 900); await foto('28-ir-a-materia');
     nota(await p.locator('.materia[data-id="TQ"].find').count() === 1 && !await p.locator('#grid.finding').count(), `${n}: buscar lleva a la materia y no apaga la malla`); await espera(p, 2000);
     nota(!await p.locator('.materia.find').count(), `${n}: el resalte de la búsqueda se quita solo`);
   });

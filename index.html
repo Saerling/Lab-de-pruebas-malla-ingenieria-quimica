@@ -1931,7 +1931,7 @@ html:root {
   --overlay: rgba(0,0,0,.6); --glass: #161618; --sheet: #161618; --sheet-2: #212124; --mate: rgba(28,28,31,.84); --mate-line: rgba(255,255,255,.12);
   --head-bg: transparent; --head-text: var(--text-dim); --arena: #d8c8a2;
 }
-html:root[data-theme="light"] {
+html[data-theme="light"] {
   --bg: #f4f2ec; --surface: #fbfaf7; --surface-2: #eeece5; --border: #e2dfd5; --line: #cfcbc0;
   --text: #151714; --text-dim: #57574f; --faint: #67665e; --chip: #e9e6dd; --chip-2: #dedad0;
   --success: #1f7a35; --warning: #8f5b0e; --danger: #c02b31; --danger-soft: rgba(192,43,49,.08); --warning-soft: rgba(242,163,61,.14);
@@ -1942,9 +1942,9 @@ html:root[data-theme="light"] {
   --arena: #85652f;
 }
 /* Nord, opcional: se elige en Ajustes o en Personalizar */
-html:root[data-nord][data-theme="dark"] { --bg: #2e3440; --surface: #3b4252; --surface-2: #434c5e; --border: rgba(236,239,244,.1); --line: rgba(236,239,244,.2); --text: #eceff4; --text-dim: #c3cad7; --faint: #aab3c3;
+html:where([data-nord])[data-theme="dark"] { --bg: #2e3440; --surface: #3b4252; --surface-2: #434c5e; --border: rgba(236,239,244,.1); --line: rgba(236,239,244,.2); --text: #eceff4; --text-dim: #c3cad7; --faint: #aab3c3;
   --sheet: #373e4d; --sheet-2: #434c5e; --glass: #373e4d; --mate: rgba(59,66,82,.9); --off: #7b869b; --F: #81a1c1; --D: #d8868e; --L: #ebcb8b; --N: #8fbcbb; --live: #a3be8c; --alert: #d8868e; --danger: #e59aa1; --success: #a3be8c; --overlay: rgba(25,29,37,.62); }
-html:root[data-nord][data-theme="light"] { --bg: #eceff4; --surface: #f8f9fb; --surface-2: #e2e6ed; --border: #d5dbe5; --line: #bdc6d4; --text: #2e3440; --text-dim: #4c566a; --faint: #5a6478; --chip: #dfe4ec; --chip-2: #d3dae5;
+html:where([data-nord])[data-theme="light"] { --bg: #eceff4; --surface: #f8f9fb; --surface-2: #e2e6ed; --border: #d5dbe5; --line: #bdc6d4; --text: #2e3440; --text-dim: #4c566a; --faint: #5a6478; --chip: #dfe4ec; --chip-2: #d3dae5;
   --sheet: #f8f9fb; --sheet-2: #e5e9f0; --glass: #f8f9fb; --mate: rgba(248,249,251,.88); --F: #4b6f98; --L: #9a7420; --N: #3f7f7d; }
 html:root { --ok: var(--primary); --ok-on: var(--on-primary); --ac: var(--primary);
   --ui: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; --mono: var(--ui);
@@ -2197,6 +2197,8 @@ html .ad-mini { position: relative; z-index: 1; display: block; width: 100%; tex
 /* tu próxima clase */
 html .ad-clase { display: none; } html .ad-clase.on { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border: 0; border-radius: 16px; background: var(--chip); color: var(--text); font: 500 .875rem/1 var(--ui); max-width: 100%; } .ad-clase > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ad-clase small { font: 400 .875rem/1 var(--ui); color: var(--text-dim); } .ad-clase .ad-ic { width: 17px; height: 17px; flex: none; }
 
+@media (max-width: 1380px) { html .malla-toolbar { grid-template-columns: 1fr auto; } html .malla-toolbar .leyenda { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; } }
+@media (max-width: 600px) { html .malla-toolbar { grid-template-columns: minmax(0, 1fr); } html .malla-toolbar .leyenda { grid-row: auto; } }
 /* --- Computador angosto: las pestañas bajan a su propia línea --- */
 @media (min-width: 761px) and (max-width: 1180px) { html header > .tabs { order: 9; margin: 0 !important; flex: 1 0 100%; display: flex; } html .tab-btn { flex: 1; padding: 0 6px; } }
 @media (min-width: 761px) and (max-width: 1480px) { html.doble header > .tabs { order: 9; margin: 0 !important; flex: 1 0 100%; display: flex; } html.doble .tab-btn { flex: 1; } }
@@ -6027,7 +6029,7 @@ infoLinksRender();
         let css = '';
         const vars = (p, sel) => {
             if (!p) return;
-            const on = lum(p) > (H.hasAttribute('data-app') ? .45 : .18) ? '#0b1020' : '#ffffff';   // el que más contraste da
+            const l = lum(p), on = (H.hasAttribute('data-app') ? l > .45 : (l + .05) / (lum('#0b1020') + .05) > 1.05 / (l + .05)) ? '#0b1020' : '#ffffff';   // el que más contraste da
             css += `${sel}{--primary:${p};--primary-soft:color-mix(in srgb, ${p} 15%, transparent);--on-primary:${on};--ring:0 0 0 4px color-mix(in srgb, ${p} 25%, transparent);--head-text:${p};--glow-a:color-mix(in srgb, ${p} 34%, transparent);}`;
         };
         vars(S.p1, ':root,[data-theme="dark"]'); vars(S.p2, '[data-theme="light"]');
