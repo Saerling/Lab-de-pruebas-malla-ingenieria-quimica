@@ -12,14 +12,14 @@ const nota = (ok, t) => { log.push((ok ? 'ok    ' : 'FALLA ') + t); if (!ok) fal
 const AVANCE = {
   mallas_programa: 'quimica', malla_iq_novedades_visto: '5.0',
   malla_iq_visual_v7: JSON.stringify({ PQ: 'approved', LTB: 'approved', OHI: 'approved', PAQ: 'approved', AL: 'approved', CI: 'approved', FM: 'failed', LPAQ: 'approved', BIO: 'approved', L1: 'approved' }),
-  calc_iq_history_v7: JSON.stringify([{ id: 1, materias: [{ materiaId: 'CD', nombre: 'Cálculo Diferencial', nota: 4.1, creds: 4 }, { materiaId: 'IIQ'', nombre: 'Intro. Ing. Química', nota: 4.6, creds: 3 }] }, { id: 2, materias: [{ materiaId: 'ED', nombre: 'Ecuaciones Diferenciales', nota: 3.8, creds: 4 }] }]),
+  calc_iq_history_v7: JSON.stringify([{ id: 1, materias: [{ materiaId: 'CD', nombre: 'Cálculo Diferencial', nota: 4.1, creds: 4 }, { materiaId: 'IIQ', nombre: 'Intro. Ing. Química', nota: 4.6, creds: 3 }] }, { id: 2, materias: [{ materiaId: 'ED', nombre: 'Ecuaciones Diferenciales', nota: 3.8, creds: 4 }] }]),
   horario_iq_v1: JSON.stringify([
     { key: 'a', codigo: '2015714', nombre: 'Fluidos', grupo: '1', slots: [{ d: 'MAR', s: 420, e: 540, salon: '453-201' }, { d: 'JUE', s: 420, e: 540, salon: '453-201' }] },
     { key: 'b', codigo: '1000017', nombre: 'Fundamentos de electricidad y magnetismo', grupo: '4', slots: [{ d: 'LUN', s: 660, e: 780, salon: '404-105' }, { d: 'MIE', s: 660, e: 780, salon: '404-105' }] }])
 };
 const disp = { pc: { viewport: { width: 1440, height: 900 } }, cel: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } };
 const espera = (p, ms) => p.waitForTimeout(ms);
-for (const [d, opt] of Object.entries(disp)) for (const tema of ['dark', 'light']) {
+await Promise.all(Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].map(async tema => {   // las cuatro combinaciones a la vez
   const n = `${d}-${tema === 'dark' ? 'noche' : 'dia'}`;
   const ctx = await b.newContext({ ...opt, locale: 'es-CO', timezoneId: 'America/Bogota' });
   await ctx.route(/googletagmanager|google-analytics/, r => r.abort());
@@ -58,7 +58,7 @@ for (const [d, opt] of Object.entries(disp)) for (const tema of ['dark', 'light'
   nota(!malo.length, `${n}: el avance guardado sigue igual ${malo.join(', ')}`);
   if (fs.existsSync('pruebas/extra.mjs')) await (await import(process.cwd() + '/pruebas/extra.mjs')).default({ p, n, nota, foto, espera, paso, url });
   await ctx.close();
-}
+})));
 await b.close();
 fs.writeFileSync(`${dir}/registro.txt`, log.join('\n') + '\n');
 console.log(log.join('\n')); console.log(fallas.length ? `\n${fallas.length} fallas` : '\nTodo bien');
