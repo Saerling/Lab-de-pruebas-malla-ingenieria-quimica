@@ -1,0 +1,30 @@
+name: Capturas
+# Abre la página en Chrome (computador y celular, Noche y Día), la prueba y guarda las capturas en la rama «capturas».
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'pruebas/**', '.github/workflows/capturas.yml']
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: capturas, cancel-in-progress: true }
+jobs:
+  capturas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --silent playwright-core@1.56.1
+      - name: Probar y capturar
+        run: |
+          (python3 -m http.server 8123 >/dev/null 2>&1 &) ; sleep 1
+          if grep -q 'id="anden-web"' index.html; then C=despues; else C=antes; fi
+          node pruebas/capturas.mjs http://127.0.0.1:8123/index.html "salida/$C"
+      - name: Guardar en la rama «capturas»
+        if: always()
+        run: |
+          R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b capturas "$R" vieja 2>/dev/null || mkdir vieja
+          for c in antes despues; do [ -d "salida/$c" ] && rm -rf "vieja/$c" && cp -r "salida/$c" "vieja/$c"; done
+          cd vieja && rm -rf .git && git init -q -b capturas && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Capturas de ${GITHUB_SHA::7}"
+          git push -qf "$R" capturas
