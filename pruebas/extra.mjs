@@ -31,6 +31,38 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
     await p.evaluate(() => openCuposModal('2015714')); await espera(p, 5000); await foto('26-cupos'); await p.evaluate(() => closeCuposModal()); await espera(p, 400);
     await p.evaluate(() => MallaPlan.toggle()); await espera(p, 800); await p.evaluate(() => scrollTo(0, 420)); await espera(p, 300); await foto('27-planificar'); await p.evaluate(() => { MallaPlan.toggle(); scrollTo(0, 0); });
   });
+  await paso('buscar', async () => {
+    await p.evaluate(() => { switchTab('malla'); scrollTo(0, 0); }); await p.locator('#ad-lupa').click(); await p.keyboard.type('termodinamica quimica'); await espera(p, 200); await p.keyboard.press('Enter'); await espera(p, 900); await foto('28-ir-a-materia');
+    nota(await p.locator('.materia[data-id="TQ"].find').count() === 1 && !await p.locator('#grid.finding').count(), `${n}: buscar lleva a la materia y no apaga la malla`); await espera(p, 2000);
+    nota(!await p.locator('.materia.find').count(), `${n}: el resalte de la búsqueda se quita solo`);
+  });
+  await paso('escape', async () => {
+    await p.evaluate(() => scrollTo(0, 0)); await p.locator('#ad-gear').click(); await espera(p, 600); await p.evaluate(() => document.getElementById('ad-lupa').click()); await espera(p, 200); await p.keyboard.press('Escape'); await espera(p, 200);
+    nota(await p.locator('#ad-ajustes.on').count() === 1 && !await p.locator('#fx-cmd.on').count(), `${n}: Escape cierra primero la paleta`); await p.keyboard.press('Escape'); await espera(p, 120); await p.locator('#ad-gear').click({ force: true }); await espera(p, 700);
+    nota(await p.evaluate(() => { const r = document.querySelector('.ad-panel').getBoundingClientRect(); return r.right <= innerWidth + 1 && r.left < innerWidth - 200; }), `${n}: reabrir Ajustes enseguida funciona`); await p.keyboard.press('Escape'); await espera(p, 400);
+  });
+  await paso('contraste', async () => { // letra sobre «aprobada» en los dos modos y todos los colores
+    const malos = await p.evaluate(() => { const lum = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x = c.startsWith('color(') ? +x : x / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }, out = [], t0 = document.documentElement.dataset.theme;
+      for (const t of ['dark', 'light']) { document.documentElement.dataset.theme = t; for (const x of fxPaletas()) { fxPaleta(x[0]); const c = document.querySelector('.materia.approved'); c.style.transition = 'none'; for (const q of ['.m-name', '.m-cred']) { const A = lum(getComputedStyle(c.querySelector(q)).color), B = lum(getComputedStyle(c).backgroundColor), k = (Math.max(A, B) + .05) / (Math.min(A, B) + .05); if (k < 4.5) out.push(`${t} ${x[0]} ${q} ${k.toFixed(1)}`); } } }
+      document.documentElement.dataset.theme = t0; fxPaleta('Blanco y negro'); return out; });
+    nota(!malos.length, `${n}: aprobada se lee con todos los colores ${malos.join(', ')}`);
+  });
+  await paso('personalizar', async () => {
+    const x = await p.evaluate(() => { fxOpen(); const m = document.getElementById('fx-modal'); m.querySelector('[data-r="scale"]').value = 125; m.querySelector('[data-r="scale"]').dispatchEvent(new Event('input', { bubbles: true })); const a = parseFloat(getComputedStyle(document.querySelector('.materia .m-name')).fontSize); m.querySelector('[data-r="scale"]').value = 100; m.querySelector('[data-r="scale"]').dispatchEvent(new Event('input', { bubbles: true }));
+      m.querySelector('[data-k="font"] [data-v="mono"]').click(); const f = getComputedStyle(document.querySelector('.materia .m-name')).fontFamily; m.querySelector('[data-k="font"] [data-v=""]').click();
+      document.getElementById('fx-css').value = '.materia { border-width: 5px; } :root { --bg: #123456; }'; m.querySelector('[data-act="css"]').click(); const b = getComputedStyle(document.querySelector('.materia')).borderTopWidth, g = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); document.getElementById('fx-css').value = ''; m.querySelector('[data-act="css"]').click(); fxClose(); return { a, f, b, g }; });
+    nota(x.a > 18 && /Mono/.test(x.f) && x.b === '5px' && x.g === '#123456', `${n}: Personalizar manda (tamaño, fuente y CSS propio) ${JSON.stringify(x)}`);
+  });
+  if (opt.isMobile) await paso('dedo', async () => { // pulsación larga con toques de verdad, y el primer toque después
+    await p.evaluate(() => { switchTab('malla'); scrollTo(0, document.querySelector('#grid').getBoundingClientRect().top + scrollY - 100); document.querySelector('#grid').scrollLeft = 0; }); await espera(p, 500);
+    const r = await p.locator('.materia[data-id="LTB"] .m-name').boundingBox(), cdp = await ctx.newCDPSession(p), pt = { x: r.x + 40, y: r.y + 8 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [pt] }); await espera(p, 750); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await espera(p, 700);
+    nota(await p.locator('#ad-hoja.on').count() === 1, `${n}: la pulsación larga con el dedo abre la tarjeta`); await p.locator('#ad-hoja [data-a="cerrar"]').tap(); await espera(p, 500); nota(!await p.locator('#ad-hoja.on').count(), `${n}: el primer toque después sí cuenta`);
+    await p.locator('.materia[data-id="LTB"] .m-cred').tap(); await espera(p, 700); nota(await p.evaluate(() => getCombinedState('LTB')) !== 'approved' && !await p.locator('#grid.has-focus').count(), `${n}: tocar con el dedo desmarca y no apaga la malla`); await p.evaluate(() => quickSet('LTB', 'approved'));
+  });
+  await paso('anchos', async () => {
+    for (const w of opt.isMobile ? [320, 360] : [768, 1024, 1280]) { await p.setViewportSize({ width: w, height: 800 }); await p.evaluate(() => { switchTab('malla'); scrollTo(0, 0); }); await espera(p, 500); await foto(`40-ancho-${w}`); }
+  });
   await ctx.close(); await primera;
   // Primera visita, en un navegador limpio
   async function primeraVisita() {
