@@ -10,17 +10,18 @@ concurrency: { group: capturas, cancel-in-progress: true }
 jobs:
   capturas:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
+    strategy: { fail-fast: false, matrix: { vuelta: [1, 2, 3] } }   # tres veces, para cazar lo que falla a ratos; solo la primera guarda
     steps:
       - uses: actions/checkout@v4
       - run: npm i --no-save --silent playwright-core@1.56.1
       - name: Probar y capturar
         run: |
-          node pruebas/capturas.mjs salida/despues &
+          node pruebas/capturas.mjs salida/despues & P=$!
           if git log -1 --format=%B | grep -q '\[antes\]'; then git fetch -q --depth 1 origin a43203b && git show a43203b:index.html > antes.html && node pruebas/capturas.mjs salida/antes antes.html > /dev/null; fi
-          wait
+          wait $P
       - name: Guardar en la rama «capturas»
-        if: always()
+        if: always() && matrix.vuelta == 1
         run: |
           R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git clone -q --depth 1 -b capturas "$R" vieja 2>/dev/null || mkdir vieja

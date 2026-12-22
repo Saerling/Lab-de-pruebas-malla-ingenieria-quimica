@@ -9,6 +9,13 @@ const dir = process.argv[2], html = process.argv[3] || 'index.html', url = 'http
 fs.mkdirSync(dir, { recursive: true });
 const b = await chromium.launch({ channel: 'chrome' });
 const log = [], fallas = [];
+// Guardián: si algo se queda pegado, dice en qué paso y qué estaba corriendo la página, y termina.
+const vivos = new Map(); globalThis.vigila = async (n, p) => { const c = await p.context().newCDPSession(p); await c.send('Debugger.enable'); vivos.set(n, { c, t: '' }); }; globalThis.enPaso = (n, t) => { if (vivos.has(n)) vivos.get(n).t = t; };
+const guardian = setTimeout(async () => {
+  console.log(log.join('\n'));
+  for (const [n, v] of vivos) { const pila = new Promise(r => { v.c.once('Debugger.paused', e => r(e.callFrames.map(f => `${f.functionName || '(anónima)'}:${f.location.lineNumber + 1}`).join(' < '))); setTimeout(() => r('(nada corriendo)'), 3000); }); v.c.send('Debugger.pause').catch(() => {}); console.log(`PEGADO ${n} en ${v.t}: ${await pila}`); }
+  fs.writeFileSync(`${dir}/registro.txt`, log.join('\n') + '\nFALLA la prueba se quedó pegada\n'); process.exit(1);
+}, 150000);
 const nota = (ok, t) => { log.push((ok ? 'ok    ' : 'FALLA ') + t); if (!ok) fallas.push(t); };
 // Avance de prueba: el mismo formato que ya tiene guardado quien usa la página
 const AVANCE = {
@@ -26,11 +33,11 @@ await Promise.all(Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].m
   const ctx = await b.newContext({ ...opt, locale: 'es-CO', timezoneId: 'America/Bogota' });
   await ctx.route(/googletagmanager|google-analytics/, r => r.abort());
   await ctx.route(url + '**', r => r.fulfill({ path: html, contentType: 'text/html; charset=utf-8' }));
-  const p = await ctx.newPage(); p.setDefaultTimeout(6000);
+  const p = await ctx.newPage(); p.setDefaultTimeout(6000); await vigila(n, p);
   p.on('pageerror', e => nota(false, `${n}: error de la página: ${e.message} ${(e.stack || '').split('\n')[1] || ''}`));
   p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|Failed to load resource/.test(m.text())) nota(false, `${n}: consola: ${m.text().slice(0, 200)}`); });
-  const foto = async t => { const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (w > 1) nota(false, `${n}-${t}: se sale ${w}px de ancho`); await p.screenshot({ path: `${dir}/${n}-${t}.png` }); };
-  const paso = async (t, f) => { try { await f(); } catch (e) { nota(false, `${n}-${t}: ${String(e.message).split('\n')[0]}`); } };
+  const foto = async t => { enPaso(n, t); const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (w > 1) nota(false, `${n}-${t}: se sale ${w}px de ancho`); await p.screenshot({ path: `${dir}/${n}-${t}.png` }); };
+  const paso = async (t, f) => { enPaso(n, t); try { await f(); } catch (e) { nota(false, `${n}-${t}: ${String(e.message).split('\n')[0]}`); } };
   await p.addInitScript(t => { if (!localStorage.getItem('theme_iq')) localStorage.setItem('theme_iq', t); }, tema); await p.goto(url); await espera(p, 1800);
   await foto('01-portada');
   await p.evaluate(a => { for (const k in a) localStorage.setItem(k, a[k]); }, AVANCE);
@@ -61,6 +68,6 @@ await Promise.all(Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].m
   nota(!malo.length, `${n}: el avance guardado sigue igual ${malo.join(', ')}`);
   await ctx.close();
 })).concat(html !== 'index.html' ? [] : Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].map(tema => extra({ b, opt, n: `${d}-${tema === 'dark' ? 'noche' : 'dia'}`, tema, nota, espera, url, dir, AVANCE })))));
-await b.close();
+clearTimeout(guardian); await b.close();
 fs.writeFileSync(`${dir}/registro.txt`, log.join('\n') + '\n');
 console.log(log.join('\n')); console.log(fallas.length ? `\n${fallas.length} fallas` : '\nTodo bien');

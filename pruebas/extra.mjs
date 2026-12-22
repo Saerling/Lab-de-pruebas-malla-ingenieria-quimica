@@ -1,9 +1,9 @@
 // Casos aparte de la capa nueva: primera visita, recorrido, Nord, Automático, próxima clase y doble titulación.
 export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE }) {
-  const paso = async (t, f) => { try { await f(); } catch (e) { nota(false, `${n}-${t}: ${String(e.message).split('\n').slice(0, 9).join(' | ').slice(0, 500)}`); } };
+  const paso = async (t, f) => { enPaso(n + '-' + (t === 'primera' ? 'primera' : 'extra'), t); try { await f(); } catch (e) { nota(false, `${n}-${t}: ${String(e.message).split('\n').slice(0, 9).join(' | ').slice(0, 500)}`); } };
   const contexto = async () => { const c = await b.newContext({ ...opt, locale: 'es-CO', timezoneId: 'America/Bogota' }); await c.route(/googletagmanager|google-analytics/, r => r.abort()); await c.route(url + '**', r => r.fulfill({ path: 'index.html', contentType: 'text/html; charset=utf-8' })); return c; };
   const primera = primeraVisita();
-  const ctx = await contexto(), p = await ctx.newPage(); p.setDefaultTimeout(6000);
+  const ctx = await contexto(), p = await ctx.newPage(); p.setDefaultTimeout(6000); await vigila(n + '-extra', p);
   p.on('pageerror', e => nota(false, `${n}: error: ${e.message}`));
   const foto = async t => { const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (w > 1) nota(false, `${n}-${t}: se sale ${w}px`); await p.screenshot({ path: `${dir}/${n}-${t}.png` }); };
   await p.addInitScript(a => { for (const k in a) if (!localStorage.getItem(k)) localStorage.setItem(k, a[k]); }, { ...AVANCE, theme_iq: tema, malla_iq_fb_tip: '1' });
@@ -66,7 +66,7 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
   await ctx.close(); await primera;
   // Primera visita, en un navegador limpio
   async function primeraVisita() {
-  const c2 = await contexto(), q = await c2.newPage(); q.setDefaultTimeout(6000); q.on('pageerror', e => nota(false, `${n}: primera visita: ${e.message}`));
+  const c2 = await contexto(), q = await c2.newPage(); q.setDefaultTimeout(6000); await vigila(n + '-primera', q); q.on('pageerror', e => nota(false, `${n}: primera visita: ${e.message}`));
   await paso('primera', async () => {
     await q.goto(url); await q.evaluate(t => localStorage.setItem('theme_iq', t), tema); await q.reload(); await espera(q, 1500); nota(await q.evaluate(() => document.documentElement.classList.contains('landing')), `${n}: la portada sigue ahí si no eliges carrera`);
     await q.screenshot({ path: `${dir}/${n}-30-portada.png` }); await q.locator('.ld-card[data-k="sistemas"]').click(); await espera(q, 4500);
