@@ -81,4 +81,5 @@ Misma capa, con el diseño aprobado para todas las apps. Si algo de arriba lo co
 - Letra: Instrument Serif en títulos, planes y cifras; Geist en filas; Geist Mono 12 en mayúsculas solo en etiquetas.
 - Qué abre qué: lo corto crece desde donde tocaste; lo largo llena la pantalla del celular. Nada sube desde abajo.
 - Barra del celular: solo la elegida lleva su nombre.
-- Consumo: sin motor de orbes (los puntos en órbita son CSS), Inter solo se baja si la eliges, nada en bucle. Se mide con `.github/workflows/consumo.yml`.
+- Consumo: sin motor de orbes (los puntos en órbita son CSS), Inter solo se baja si la eliges, la medición de visitas espera a que la página esté quieta y nada queda en bucle. Se mide con `.github/workflows/consumo.yml`.
+- Se edita `fuente/index.html`; `node pruebas/armar.cjs` lo comprime en `index.html`, que es lo publicado.
