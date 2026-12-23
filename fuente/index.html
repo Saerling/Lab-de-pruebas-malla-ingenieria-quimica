@@ -6412,7 +6412,7 @@ infoLinksRender();
         let g = '', i = 0;
         cl.innerHTML = cItems.map(x => (x.g !== g ? `<div class="fx-cmd-g">${g = x.g}</div>` : '') + `<button class="fx-cmd-i ${i === cSel ? 'on' : ''}" data-i="${i++}"><span class="ic">${x.ic}</span><span>${esc(x.t)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</button>`).join('');
     }
-    function cmdRun(i) { const x = cItems[i]; if (!x) return; cmdToggle(false); ga('fx_comando', { grupo: x.g }); setTimeout(x.run, 30); }
+    function cmdRun(i) { const x = cItems[i]; if (!x) return; cmdToggle(false); ga('fx_comando', { grupo: x.g }); if (window.andenEntrar) andenEntrar(); setTimeout(x.run, 30); }
     function cmdToggle(v) {
         if (v == null) v = !cmd.classList.contains('on');
         if (v && !on('cmdk')) return;
@@ -6976,7 +6976,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     por.addEventListener('pointerdown', function (e) { pasa = false; porY = 0; pin = { y: e.clientY, t: e.timeStamp }; por.setPointerCapture(e.pointerId); });
     por.addEventListener('pointermove', function (e) { if (!pin) return; porY = Math.max(0, pin.y - e.clientY); if (porY > 6) { pasa = true; por.style.transform = 'translateY(' + -porY + 'px)'; por.style.setProperty('--sube', Math.min(1, porY / innerHeight * 1.6)); } });
     ['pointerup', 'pointercancel'].forEach(function (n) { por.addEventListener(n, function (e) { if (!pin) return; var v = porY / Math.max(1, e.timeStamp - pin.t); pin = null; if (porY > innerHeight * .2 || v > .6 && porY > 24) { por && (por.style.transform = ''); entrar(true); } else if (por && porY) { var y = porY; porY = 0; por.style.transform = ''; por.style.setProperty('--sube', 0); mover(por, [{ transform: 'translateY(' + -y + 'px)' }, { transform: 'none' }], 460); } }); });
-    document.querySelectorAll('header, .view-section, footer, .site-footer').forEach(function (x) { x.inert = true; });
+    [].forEach.call(document.body.children, function (x) { if (x !== por && x.id !== 'fx-cmd' && !/^(SCRIPT|STYLE|LINK)$/.test(x.tagName)) x.inert = true; });
     addEventListener('keydown', function (e) { if (por && !$('fx-cmd').classList.contains('on') && !e.ctrlKey && !e.metaKey && !e.altKey && /^(Enter| |Escape|ArrowDown|PageDown|ArrowUp)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); entrar(); } }, true);
   }
 
