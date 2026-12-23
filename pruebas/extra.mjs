@@ -1,7 +1,7 @@
 // Casos aparte de la capa nueva: primera visita, recorrido, Nord, Automático, próxima clase y doble titulación.
 export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE }) {
   const paso = async (t, f) => { enPaso(n + '-' + (t === 'primera' ? 'primera' : 'extra'), t); try { await f(); } catch (e) { nota(false, `${n}-${t}: ${String(e.message).split('\n').slice(0, 9).join(' | ').slice(0, 500)}`); } };
-  const contexto = async () => { const c = await b.newContext({ ...opt, locale: 'es-CO', timezoneId: 'America/Bogota' }); await c.route(/googletagmanager|google-analytics/, r => r.abort()); await c.route(url + '**', r => r.fulfill({ path: 'index.html', contentType: 'text/html; charset=utf-8' })); return c; };
+  const contexto = async () => { const c = await b.newContext({ ...opt, locale: 'es-CO', timezoneId: 'America/Bogota' }); await c.route(/googletagmanager|google-analytics/, r => r.abort()); await c.route(url + '**', r => { const x = r.request().url().match(/\/fuentes\/([\w-]+\.woff2)$/); return x ? r.fulfill({ path: 'fuentes/' + x[1], contentType: 'font/woff2' }) : r.fulfill({ path: 'index.html', contentType: 'text/html; charset=utf-8' }); }); return c; };
   const primera = primeraVisita();
   const ctx = await contexto(), p = await ctx.newPage(); p.setDefaultTimeout(6000); await vigila(n + '-extra', p);
   p.on('pageerror', e => nota(false, `${n}: error: ${e.message}`));

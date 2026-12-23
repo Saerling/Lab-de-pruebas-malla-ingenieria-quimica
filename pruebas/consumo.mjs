@@ -9,7 +9,7 @@ const med = a => [...a].sort((x, y) => x - y)[a.length >> 1], r = {};
 const b = await chromium.launch({ channel: 'chrome' });
 for (const arg of process.argv.slice(2)) {
   const [n, f] = arg.split('='), cuerpo = fs.readFileSync(f), gz = zlib.gzipSync(cuerpo, { level: 6 }); r[n] = { html_kb: Math.round(cuerpo.length / 1024), html_comprimido_kb: Math.round(gz.length / 1024) };
-  const srv = http.createServer((q, s) => { if (q.url !== '/') { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip' }); s.end(gz); }); await new Promise(o => srv.listen(0, o)); const local = `http://localhost:${srv.address().port}/`;
+  const srv = http.createServer((q, s) => { if (/^\/fuentes\/[\w-]+\.woff2$/.test(q.url)) { s.writeHead(200, { 'content-type': 'font/woff2' }); s.end(fs.readFileSync('.' + q.url)); return; } if (q.url !== '/') { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip' }); s.end(gz); }); await new Promise(o => srv.listen(0, o)); const local = `http://localhost:${srv.address().port}/`;
   for (const [d, [opt, lento]] of Object.entries(disp)) {
     const v = { bajado_kb: [], peticiones: [], se_ve_ms: [], lista_ms: [], trabajo_al_abrir_ms: [], memoria_mb: [], nodos: [], reposo_ms_por_s: [], reposo_pintadas: [], bajar_ms_por_s: [] };
     for (let i = 0; i < 3; i++) {

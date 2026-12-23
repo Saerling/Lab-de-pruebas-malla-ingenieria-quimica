@@ -32,7 +32,7 @@ await Promise.all(Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].m
   const n = `${d}-${tema === 'dark' ? 'noche' : 'dia'}`;
   const ctx = await b.newContext({ ...opt, locale: 'es-CO', timezoneId: 'America/Bogota' });
   await ctx.route(/googletagmanager|google-analytics/, r => r.abort());
-  await ctx.route(url + '**', r => r.fulfill({ path: html, contentType: 'text/html; charset=utf-8' }));
+  await ctx.route(url + '**', r => { const x = r.request().url().match(/\/fuentes\/([\w-]+\.woff2)$/); return x ? r.fulfill({ path: 'fuentes/' + x[1], contentType: 'font/woff2' }) : r.fulfill({ path: html, contentType: 'text/html; charset=utf-8' }); });
   const p = await ctx.newPage(); p.setDefaultTimeout(6000); await vigila(n, p);
   p.on('pageerror', e => nota(false, `${n}: error de la página: ${e.message} ${(e.stack || '').split('\n')[1] || ''}`));
   p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|Failed to load resource/.test(m.text())) nota(false, `${n}: consola: ${m.text().slice(0, 200)}`); });

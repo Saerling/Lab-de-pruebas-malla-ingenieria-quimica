@@ -82,4 +82,5 @@ Misma capa, con el diseño aprobado para todas las apps. Si algo de arriba lo co
 - Qué abre qué: lo corto crece desde donde tocaste; lo largo llena la pantalla del celular. Nada sube desde abajo.
 - Barra del celular: solo la elegida lleva su nombre.
 - Consumo: sin motor de orbes (los puntos en órbita son CSS), Inter solo se baja si la eliges, la medición de visitas espera a que la página esté quieta y nada queda en bucle. Se mide con `.github/workflows/consumo.yml`.
+- Las letras van en `fuentes/` (Geist, Geist Mono e Instrument Serif, licencia OFL), recortadas al español: 55 KB y ninguna petición a Google.
 - Se edita `fuente/index.html`; `node pruebas/armar.cjs` lo comprime en `index.html`, que es lo publicado.
