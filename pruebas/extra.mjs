@@ -6,13 +6,20 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
   const ctx = await contexto(), p = await ctx.newPage(); p.setDefaultTimeout(6000); await vigila(n + '-extra', p);
   p.on('pageerror', e => nota(false, `${n}: error: ${e.message}`));
   const foto = async t => { const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (w > 1) nota(false, `${n}-${t}: se sale ${w}px`); await p.screenshot({ path: `${dir}/${n}-${t}.png` }); };
-  await p.addInitScript(a => { for (const k in a) if (!localStorage.getItem(k)) localStorage.setItem(k, a[k]); }, { ...AVANCE, theme_iq: tema, malla_iq_fb_tip: '1' });
+  await p.addInitScript(a => { for (const k in a) if (!localStorage.getItem(k)) localStorage.setItem(k, a[k]); }, { ...AVANCE, theme_iq: tema, malla_iq_fb_tip: '1', mallas_portada: JSON.stringify({ p: '1,7%', c: '3 de 180 créditos' }) });
+  await p.goto(url); await espera(p, 1500);
+  await paso('portada', async () => { // solo al abrir: se ve, se va deslizando y no vuelve al recargar
+    nota(await p.locator('#ad-portada').isVisible(), `${n}: la portada sale al abrir`); await foto('00-portada');
+    const { width: w, height: h } = p.viewportSize(); await p.mouse.move(w / 2, h * .8); await p.mouse.down(); await p.mouse.move(w / 2, h * .55, { steps: 6 }); await foto('00-portada-subiendo'); await p.mouse.move(w / 2, h * .3, { steps: 6 }); await p.mouse.up(); await espera(p, 900);
+    nota(!await p.locator('#ad-portada').count() && await p.evaluate(() => getComputedStyle(document.body).overflowY !== 'hidden'), `${n}: deslizando empieza la malla`);
+    await p.reload(); await espera(p, 900); nota(!await p.locator('#ad-portada').count(), `${n}: la portada no se repite al recargar`);
+  });
   await p.goto(url); await espera(p, 2200);
   await paso('nord', async () => {
     await p.evaluate(() => fxPaleta('Nord')); await espera(p, 500); await p.evaluate(() => scrollTo(0, 0)); await foto('20-nord');
-    nota(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) !== '#000', `${n}: Nord cambia el fondo`); await p.evaluate(() => fxPaleta('Blanco y negro'));
+    nota(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) !== '#000', `${n}: Nord cambia el fondo`); await p.evaluate(() => fxPaleta('Luz verde'));
   });
-  await paso('color', async () => { await p.evaluate(() => fxPaleta('Esmeralda')); await espera(p, 400); await foto('21-esmeralda'); await p.evaluate(() => fxPaleta('Blanco y negro')); });
+  await paso('color', async () => { await p.evaluate(() => fxPaleta('Esmeralda')); await espera(p, 400); await foto('21-esmeralda'); await p.evaluate(() => fxPaleta('Luz verde')); });
   await paso('hoja', async () => { // recorrer las conexiones y aprobar desde la tarjeta
     await p.evaluate(() => andenHoja('CD')); await espera(p, 900); await foto('22-hoja-muchas');
     await p.locator('#ad-hoja .ad-mini[data-id="PE"]').click(); await espera(p, 500); nota((await p.locator('#ad-hoja h2').textContent()) === 'Probabilidad y Est.', `${n}: tocar otra materia en la tarjeta la abre`);
@@ -44,7 +51,7 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
   await paso('contraste', async () => { // letra sobre «aprobada» en los dos modos y todos los colores
     const malos = await p.evaluate(() => { const lum = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x = c.startsWith('color(') ? +x : x / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }, out = [], t0 = document.documentElement.dataset.theme;
       for (const t of ['dark', 'light']) { document.documentElement.dataset.theme = t; for (const x of fxPaletas()) { fxPaleta(x[0]); const c = document.querySelector('.materia.approved'); c.style.transition = 'none'; for (const q of ['.m-name', '.m-cred']) { const A = lum(getComputedStyle(c.querySelector(q)).color), B = lum(getComputedStyle(c).backgroundColor), k = (Math.max(A, B) + .05) / (Math.min(A, B) + .05); if (k < 4.5) out.push(`${t} ${x[0]} ${q} ${k.toFixed(1)}`); } } }
-      document.documentElement.dataset.theme = t0; fxPaleta('Blanco y negro'); return out; });
+      document.documentElement.dataset.theme = t0; fxPaleta('Luz verde'); return out; });
     nota(!malos.length, `${n}: aprobada se lee con todos los colores ${malos.join(', ')}`);
   });
   await paso('personalizar', async () => {

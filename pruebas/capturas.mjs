@@ -38,7 +38,7 @@ await Promise.all(Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].m
   p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|Failed to load resource/.test(m.text())) nota(false, `${n}: consola: ${m.text().slice(0, 200)}`); });
   const foto = async t => { enPaso(n, t); const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (w > 1) nota(false, `${n}-${t}: se sale ${w}px de ancho`); await p.screenshot({ path: `${dir}/${n}-${t}.png` }); };
   const paso = async (t, f) => { enPaso(n, t); try { await f(); } catch (e) { nota(false, `${n}-${t}: ${String(e.message).split('\n')[0]}`); } };
-  await p.addInitScript(t => { if (!localStorage.getItem('theme_iq')) localStorage.setItem('theme_iq', t); }, tema); await p.goto(url); await espera(p, 1800);
+  await p.addInitScript(t => { if (!localStorage.getItem('theme_iq')) localStorage.setItem('theme_iq', t); sessionStorage.setItem('mallas_abierta', '1'); }, tema); await p.goto(url); await espera(p, 1800);
   await foto('01-portada');
   await p.evaluate(a => { for (const k in a) localStorage.setItem(k, a[k]); }, AVANCE);
   await p.goto(url); await espera(p, 2600);

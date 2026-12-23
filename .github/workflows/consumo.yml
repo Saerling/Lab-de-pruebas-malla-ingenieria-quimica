@@ -10,9 +10,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - run: npm i --no-save --silent playwright-core@1.56.1
       - run: |
-          A="${{ inputs.antes || 'd9a0fd0' }}"; git fetch -q --depth 1 origin $(git ls-remote origin | grep "^$A" | cut -f1 | head -1) 2>/dev/null || git fetch -q --unshallow; git show "$A":index.html > antes.html
+          A="${{ inputs.antes || 'd9a0fd0' }}"; git show "$A":index.html > antes.html
           node pruebas/consumo.mjs antes=antes.html ahora=index.html
       - name: Guardar en la rama «consumo»
         run: |
