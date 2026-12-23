@@ -10,8 +10,11 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
   await p.goto(url); await espera(p, 1500);
   await paso('portada', async () => { // solo al abrir: se ve, se va deslizando y no vuelve al recargar
     nota(await p.locator('#ad-portada').isVisible(), `${n}: la portada sale al abrir`); await foto('00-portada');
+    if (opt.isMobile) { const c = await ctx.newCDPSession(p), q = [195, 600]; await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: q[0], y: q[1] }] }); await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: q[0], y: q[1] - 20 }] }); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await espera(p, 700);
+      nota(await p.locator('#ad-portada').count() === 1, `${n}: un arrastre corto no quita la portada`); }
     const { width: w, height: h } = p.viewportSize(); await p.mouse.move(w / 2, h * .8); await p.mouse.down(); await p.mouse.move(w / 2, h * .55, { steps: 6 }); await foto('00-portada-subiendo'); await p.mouse.move(w / 2, h * .3, { steps: 6 }); await p.mouse.up(); await espera(p, 900);
     nota(!await p.locator('#ad-portada').count() && await p.evaluate(() => getComputedStyle(document.body).overflowY !== 'hidden'), `${n}: deslizando empieza la malla`);
+    nota(!await p.locator('[inert]').count(), `${n}: al entrar, todo vuelve a responder al teclado`);
     await p.reload(); await espera(p, 900); nota(!await p.locator('#ad-portada').count(), `${n}: la portada no se repite al recargar`);
   });
   await p.goto(url); await espera(p, 2200);
