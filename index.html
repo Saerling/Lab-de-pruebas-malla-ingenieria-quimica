@@ -1910,7 +1910,7 @@ html:where([data-nord])[data-theme="dark"] { --bg: #2e3440; --surface: #3b4252; 
 html:where([data-nord])[data-theme="light"] { --bg: #eceff4; --surface: #f8f9fb; --surface-2: #e2e6ed; --border: #d5dbe5; --line: #bdc6d4; --text: #2e3440; --text-dim: #4c566a; --faint: #5a6478; --chip: #dfe4ec; --chip-2: #d3dae5;
   --sheet: #f8f9fb; --sheet-2: #e5e9f0; --glass: #f8f9fb; --mate: rgba(248,249,251,.88); --F: #4b6f98; --L: #9a7420; --N: #3f7f7d; }
 html:root { --ok: var(--primary); --ok-on: var(--on-primary); --ac: var(--primary);
-  --ui: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; --mono: 'Geist Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --ui: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; --mono: var(--ui); --mn: 'Geist Mono', ui-monospace, 'SF Mono', Consolas, monospace;
   --color-fundamentacion: var(--F); --color-disciplinar: var(--D); --color-libre: var(--L);
   --e-out: cubic-bezier(.23,1,.32,1); --e-hoja: cubic-bezier(.32,.72,0,1);
   --resorte: linear(0, .0218, .0766, .1518, .2378, .3277, .4165, .5009, .5789, .6494, .7118, .7662, .8128, .8523, .8853, .9125, .9346, .9524, .9665, .9774, .9858, .9922, .9968, 1.0001, 1.0023, 1.0038, 1.0046, 1.005, 1.005, 1.0048, 1.0045, 1.0041, 1.0037, 1.0032, 1.0028, 1.0024, 1);
@@ -1922,8 +1922,8 @@ html:not(.ad-letra) :is(body, button, input, select, textarea) { font-family: va
 html body { letter-spacing: -.011em; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; padding: 0 clamp(16px, 2.5vw, 32px) 32px; }
 html[data-fx-bg="dots"] { --grid: color-mix(in srgb, var(--text) 9%, transparent); }
 html :is(.sem-header, .cat-tag, .sh-tag, .t-tag, .foot-tag, .cd-lbl, .fx-cmd-g, .agr-table th, .com-table th, #libre-body th, .leyenda-item, .m-cred, .stat-badge, .hint, .agr-footer, .hor-msg, .hor-dayhead, .hor-times div, .cal-dow, .cal-wk, .wk-lbl, .ver-chip, .foot-tag, .kpi span) { text-transform: none !important; letter-spacing: 0 !important; }
-:is(.ad-mono, .sem-header .sem-cr, .cat-tag, .m-cred, .ad-g, .sh-tag, .t-tag, .cd-lbl, .fx-cmd-g, .foot-tag, .hor-times div, .wk-lbl, .ad-col > small, .ad-mini small) { font: 400 .75rem/1.35 var(--mono) !important; letter-spacing: .035em !important; text-transform: uppercase !important; }
-html.ad-letra :is(.ad-mono, .sem-header .sem-cr, .cat-tag, .m-cred, .ad-g, .sh-tag, .t-tag, .cd-lbl, .fx-cmd-g, .foot-tag, .hor-times div, .wk-lbl, .ad-col > small, .ad-mini small) { font-family: var(--ui) !important; }
+html:root :is(.ad-mono, .sem-header .sem-cr, .cat-tag, .m-cred, .ad-g, .sh-tag, .t-tag, .cd-lbl, .fx-cmd-g, .foot-tag, .hor-times div, .wk-lbl, .ad-col > small, .ad-mini small) { font: 400 .75rem/1.35 var(--mn) !important; letter-spacing: .035em !important; text-transform: uppercase !important; }
+html:root.ad-letra :is(.ad-mono, .sem-header .sem-cr, .cat-tag, .m-cred, .ad-g, .sh-tag, .t-tag, .cd-lbl, .fx-cmd-g, .foot-tag, .hor-times div, .wk-lbl, .ad-col > small, .ad-mini small) { font-family: var(--ui) !important; }
 .sem-header::before { content: none !important; }
 html ::selection { background: color-mix(in srgb, var(--ac) 40%, transparent); color: var(--text); }
 html :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
@@ -2179,7 +2179,7 @@ html .ad-clase { display: none; } html .ad-clase.on { display: inline-flex; alig
   #ad-lupa { position: fixed; right: 12px; bottom: calc(12px + var(--abajo)); width: 52px; height: 52px; z-index: 810; background: var(--mate); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--mate-line), 0 8px 24px rgba(0,0,0,.22); }
   html header > .tabs { position: fixed; left: 12px; right: 72px; bottom: calc(12px + var(--abajo)); z-index: 810; width: auto; max-width: none; height: 52px; padding: 6px; margin: 0 !important; display: flex; background: var(--mate); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--mate-line), 0 8px 24px rgba(0,0,0,.22); }
   html .tab-btn { flex: 1 1 0; min-width: 0; height: 40px; padding: 0; display: grid; place-items: center; font: 400 1.1875rem/1 var(--serif); letter-spacing: 0; } .tab-btn .ad-ic { display: block; width: 21px; height: 21px; } html .tab-btn::before { inset: -6px 0; }
-  .tab-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } html .tab-btn.active { flex: 0 0 auto; padding: 0 16px; color: var(--text); } .tab-btn.active > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } .tab-btn.active .ad-ic { display: none; }
+  .tab-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } html .tab-btn.active { flex: 0 0 auto; padding: 0 16px; color: var(--text) !important; } .tab-btn.active > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } .tab-btn.active .ad-ic { display: none; }
   html .tab-ink { background: var(--chip-2); }
   /* al bajar, el título se pliega en una barra de vidrio mate */
   .ad-barra { position: fixed; inset: 0 0 auto; height: 72px; z-index: 805; display: grid; place-items: center; background: var(--mate); border-bottom: 1px solid var(--mate-line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); font: 400 1.5rem/1 var(--serif); color: var(--text); opacity: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .3s var(--e-out); pointer-events: none; } html.ad-bajo .ad-barra { opacity: 1; transform: none; }
@@ -2231,6 +2231,8 @@ html .malla-toolbar #links-toggle[aria-pressed="true"] { background: var(--chip)
 html .kpi-row { display: flex; flex-wrap: wrap; gap: 8px 44px; margin: 0 0 6px; } html .kpi { background: none !important; border: 0 !important; padding: 0; flex: 0 1 auto; min-width: 0; display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 12px; } html .kpi b { grid-column: 1; grid-row: 1; font-size: 2.5rem; } html .kpi > span { grid-column: 1 / -1; grid-row: 2; padding: 0 !important; } html .kpi small { grid-column: 1 / -1; grid-row: 3; } html .kpi .fx-ring { position: static; grid-column: 2; grid-row: 1; }
 html .sem-header .sem-cr { padding: 5px 10px !important; border-radius: 999px; background: var(--chip); }
 html .sem-title em, #semestres-container em { color: var(--ac); }
+html .malla-toolbar .btn-reset[hidden], html #malla-view [hidden] { display: none !important; }
+html .mm-item { justify-content: flex-start; } html .fb-types span { height: 40px; border: 0; border-radius: 999px; background: var(--chip); color: var(--text); font: 500 .875rem/1 var(--ui) !important; padding: 0 8px !important; } html .fb-types .ei { display: none !important; } html .fb-types input:checked + span { background: var(--text); color: var(--bg); }
 /* próxima clase: una frase y su ícono */
 html .ad-clase.on { font: 400 1.125rem/1.2 var(--serif); height: 46px; border-radius: 23px; padding: 0 16px 0 18px; }
 /* Promedio: la cifra grande, sin tarjeta */
@@ -2245,7 +2247,7 @@ html.ad-verde .hor-block:not(.conf) { background: var(--verde) var(--luz) center
   html header > h1 { font-size: 1.625rem !important; flex: none !important; } html header { gap: 8px 12px !important; padding-top: 12px !important; } html header > h1 .nof-pill { display: none; } html header > .prog-chip { order: 2; max-width: calc(100vw - 190px); }
   .ad-ceja .ad-clase.on { width: 100%; justify-content: space-between; }
   html .kpi-row { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 10px; } html .kpi b { font-size: 1.875rem; } html .kpi small { display: none; } html .kpi > span { font-size: .8125rem; white-space: nowrap; max-width: 21vw; overflow: hidden; text-overflow: ellipsis; } html .kpi .fx-ring { display: none; }
-  html .materia .m-name { font-size: .9375rem; }
+  html .materia .m-name { font-size: .9375rem; } html .hor-plan:last-child { flex: 0 0 44px; font-size: 0; padding: 0; display: grid; place-items: center; } .hor-plan:last-child .ei { margin: 0; } html .hor-pn { display: none; }
 }
 </style>
 <script>/* la app Mallas trae su propio estilo: ahí esta capa no aplica */ if (document.documentElement.hasAttribute('data-app')) document.getElementById('anden-web').remove();</script>
@@ -4662,7 +4664,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') unpinFocus()
 function applyLinksToggle() {
     document.getElementById('grid').classList.toggle('links-off', !linksOn);
     const b = document.getElementById('links-toggle');
-    if (b) b.textContent = linksOn ? '🔗 Líneas: ON' : '🔗 Líneas: OFF';
+    if (b) { b.textContent = !document.documentElement.hasAttribute('data-app') ? '🔗 Líneas entre materias' : linksOn ? '🔗 Líneas: ON' : '🔗 Líneas: OFF'; b.setAttribute('aria-pressed', linksOn); }
 }
 function toggleLinks() {
     linksOn = !linksOn;
@@ -6907,6 +6909,8 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     $('ad-dice').innerHTML = '<b>' + que + '</b><span>' + siaEsc(quien) + '</span>'; H.classList.add('ad-habla'); if (barra) barra.innerHTML = signo(true) + '<span>' + que + ', ' + siaEsc(quien) + '</span>';
     clearTimeout(diceT); diceT = setTimeout(function () { H.classList.remove('ad-habla'); marcarPestana(); }, 2400);
   }
+  // Las cifras van debajo de la barra y la leyenda, con nombres cortos
+  (function () { var k = $('kpi-row'), b = document.querySelector('.malla-toolbar'); if (!k || !b) return; b.after(k); ['Aprobadas', 'Disponibles', 'Disciplinares', 'PAPA'].forEach(function (n, i) { var s = k.children[i] && k.children[i].querySelector('span'); if (s) s.textContent = n; }); })();
   var NOM = { malla: 'Malla', calc: 'Promedio', agrupaciones: 'Programa', libre: 'Libre', horario: 'Horario', info: 'Info' };
   Object.keys(NOM).forEach(function (k) {
     var b = $('tab-' + k), largo = b.textContent.replace(/^\W+/, '').trim();
@@ -7186,7 +7190,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   function armarAjustes() {
     panel = velo('ad-ajustes', '<div class="ad-panel"><div class="ad-panel-cab"><h2 class="ad-h">Ajustes</h2><button type="button" class="ad-esf" data-a="cerrar" data-foco aria-label="Cerrar">' + svg('cerrar') + '</button></div>' +
       '<p class="ad-g">Apariencia</p><div class="ad-grupo"><div class="ad-bloque"><b id="ad-l-modo">Modo</b><div class="ad-seg" id="ad-modo" role="radiogroup" aria-labelledby="ad-l-modo" style="--n:3;--at:0"><i></i>' + MODOS.map(function (m) { return '<button type="button" role="radio" data-m="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
-      '<div class="ad-bloque"><b id="ad-l-col">Color</b><div class="ad-colores" role="radiogroup" aria-labelledby="ad-l-col">' + fxPaletas().map(function (p) { return '<button type="button" class="ad-color-b" role="radio" data-c="' + p[0] + '" aria-label="' + p[0] + '" title="' + p[0] + '"><i style="--a:' + p[1] + ';--b:' + p[2] + '"></i></button>'; }).join('') + '</div><p class="ad-color-n" id="ad-color-n"></p></div>' + fila('personalizar', 'paleta', 'Personalizar todo', 'Fondo, letra, esquinas y efectos') + '</div>' +
+      '<div class="ad-bloque"><b id="ad-l-col">Color</b><div class="ad-colores" role="radiogroup" aria-labelledby="ad-l-col">' + fxPaletas().map(function (p) { return '<button type="button" class="ad-color-b" role="radio" data-c="' + p[0] + '" aria-label="' + p[0] + '" title="' + p[0] + '"><i style="--a:' + (p[4] || p[1]) + ';--b:' + (p[5] || p[2]) + '"></i></button>'; }).join('') + '</div><p class="ad-color-n" id="ad-color-n"></p></div>' + fila('personalizar', 'paleta', 'Personalizar todo', 'Fondo, letra, esquinas y efectos') + '</div>' +
       '<p class="ad-g">Tu carrera</p><div class="ad-grupo">' + fila('carrera', 'birrete', 'Cambiar de carrera', '<span id="ad-carrera"></span>') + '<button type="button" class="ad-fila" data-a="lineas" role="switch" id="ad-lineas"><span class="ad-bola">' + svg('lineas') + '</span><span>Líneas entre materias<small>Al señalar una materia</small></span><span class="ad-sw"></span></button>' + fila('exportar', 'bajar', 'Guardar mi avance', 'Un archivo para otro dispositivo') + fila('importar', 'subir', 'Traer un avance guardado') + '</div>' +
       '<p class="ad-g">Mallas</p><div class="ad-grupo">' + fila('recorrido', 'bandera', 'Ver el recorrido') + fila('novedades', 'brillo', 'Novedades') + fila('comentarios', 'globo', 'Enviar comentarios') + fila('cafe', 'cafe', 'Invítame un café') + '</div>' +
       '<p class="ad-pie">Mallas es un proyecto no oficial, hecho por estudiantes para estudiantes y sin ánimo de lucro. No es un sitio de la Universidad Nacional: confirma siempre en el SIA.</p></div>', 'Ajustes');
