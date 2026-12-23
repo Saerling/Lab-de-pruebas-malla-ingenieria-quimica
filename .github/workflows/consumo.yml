@@ -1,0 +1,21 @@
+name: Consumo
+# Compara cuánto gasta la página de ahora con una versión anterior, en el mismo computador de pruebas.
+on:
+  push: { branches: [main], paths: ['pruebas/consumo.mjs'] }
+  workflow_dispatch: { inputs: { antes: { default: 'd9a0fd0' } } }
+permissions: { contents: write }
+jobs:
+  consumo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --silent playwright-core@1.56.1
+      - run: |
+          A="${{ inputs.antes || 'd9a0fd0' }}"; git fetch -q --depth 1 origin $(git ls-remote origin | grep "^$A" | cut -f1 | head -1) 2>/dev/null || git fetch -q --unshallow; git show "$A":index.html > antes.html
+          node pruebas/consumo.mjs antes=antes.html ahora=index.html
+      - name: Guardar en la rama «consumo»
+        run: |
+          mkdir r && cp consumo.json r/ && cd r && git init -q -b consumo && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Consumo de ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" consumo
