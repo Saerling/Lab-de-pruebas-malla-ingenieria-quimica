@@ -4939,7 +4939,7 @@ function infoCountdown() {
     }
     const a = ini.getTime(), b = sig(fin).getTime();
     const pct = Math.max(0, Math.min(100, (now - a) / (b - a) * 100));
-    const bar = document.getElementById('bar-i'); if (bar) bar.style.width = pct + '%';
+    const bar = document.getElementById('bar-i'); if (bar) bar.style.width = pct.toFixed(1) + '%';
     set('bar-pct', `${pct.toFixed(1)}% del semestre transcurrido`);
 }
 
@@ -5021,7 +5021,7 @@ function calIr(k) {
 setInterval(() => {
     const v = document.getElementById('info-view');
     if (!v || !v.classList.contains('active')) return;
-    if (dKey(new Date()) !== _infoDay) infoRender(); else infoCountdown();
+    if (dKey(new Date()) !== _infoDay) infoRender(); else if (!document.documentElement.classList.contains('nativo')) infoCountdown();   // en la app la cuenta la lleva la parte nativa
 }, 1000);
 
 // Copiar al portapapeles
