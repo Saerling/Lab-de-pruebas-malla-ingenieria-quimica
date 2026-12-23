@@ -1922,8 +1922,8 @@ html:not(.ad-letra) :is(body, button, input, select, textarea) { font-family: va
 html body { letter-spacing: -.011em; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; padding: 0 clamp(16px, 2.5vw, 32px) 32px; }
 html[data-fx-bg="dots"] { --grid: color-mix(in srgb, var(--text) 9%, transparent); }
 html :is(.sem-header, .cat-tag, .sh-tag, .t-tag, .foot-tag, .cd-lbl, .fx-cmd-g, .agr-table th, .com-table th, #libre-body th, .leyenda-item, .m-cred, .stat-badge, .hint, .agr-footer, .hor-msg, .hor-dayhead, .hor-times div, .cal-dow, .cal-wk, .wk-lbl, .ver-chip, .foot-tag, .kpi span) { text-transform: none !important; letter-spacing: 0 !important; }
-html:root :is(.ad-mono, .sem-header .sem-cr, .cat-tag, .m-cred, .ad-g, .sh-tag, .t-tag, .cd-lbl, .fx-cmd-g, .foot-tag, .hor-times div, .wk-lbl, .ad-col > small, .ad-mini small) { font: 400 .75rem/1.35 var(--mn) !important; letter-spacing: .035em !important; text-transform: uppercase !important; }
-html:root.ad-letra :is(.ad-mono, .sem-header .sem-cr, .cat-tag, .m-cred, .ad-g, .sh-tag, .t-tag, .cd-lbl, .fx-cmd-g, .foot-tag, .hor-times div, .wk-lbl, .ad-col > small, .ad-mini small) { font-family: var(--ui) !important; }
+html:root :is(#ad-nunca, .ad-mono, .sem-header .sem-cr, .cat-tag, .m-cred, .ad-g, .sh-tag, .t-tag, .cd-lbl, .fx-cmd-g, .foot-tag, .hor-times div, .wk-lbl, .ad-col > small, .ad-mini small) { font: 400 .75rem/1.35 var(--mn) !important; letter-spacing: .035em !important; text-transform: uppercase !important; }
+html:root.ad-letra :is(#ad-nunca, .ad-mono, .sem-header .sem-cr, .cat-tag, .m-cred, .ad-g, .sh-tag, .t-tag, .cd-lbl, .fx-cmd-g, .foot-tag, .hor-times div, .wk-lbl, .ad-col > small, .ad-mini small) { font-family: var(--ui) !important; }
 .sem-header::before { content: none !important; }
 html ::selection { background: color-mix(in srgb, var(--ac) 40%, transparent); color: var(--text); }
 html :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
@@ -2178,7 +2178,7 @@ html .ad-clase { display: none; } html .ad-clase.on { display: inline-flex; alig
   #ad-gear { position: fixed; top: 12px; right: 12px; z-index: 810; background: var(--mate); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--mate-line); }
   #ad-lupa { position: fixed; right: 12px; bottom: calc(12px + var(--abajo)); width: 52px; height: 52px; z-index: 810; background: var(--mate); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--mate-line), 0 8px 24px rgba(0,0,0,.22); }
   html header > .tabs { position: fixed; left: 12px; right: 72px; bottom: calc(12px + var(--abajo)); z-index: 810; width: auto; max-width: none; height: 52px; padding: 6px; margin: 0 !important; display: flex; background: var(--mate); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px var(--mate-line), 0 8px 24px rgba(0,0,0,.22); }
-  html .tab-btn { flex: 1 1 0; min-width: 0; height: 40px; padding: 0; display: grid; place-items: center; font: 400 1.1875rem/1 var(--serif); letter-spacing: 0; } .tab-btn .ad-ic { display: block; width: 21px; height: 21px; } html .tab-btn::before { inset: -6px 0; }
+  html:root .tab-btn { flex: 1 1 0; min-width: 0; height: 40px; padding: 0; display: grid; place-items: center; font: 400 1.1875rem/1 var(--serif); letter-spacing: 0; } .tab-btn .ad-ic { display: block; width: 21px; height: 21px; } html .tab-btn::before { inset: -6px 0; }
   .tab-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } html .tab-btn.active { flex: 0 0 auto; padding: 0 16px; color: var(--text) !important; } .tab-btn.active > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } .tab-btn.active .ad-ic { display: none; }
   html .tab-ink { background: var(--chip-2); }
   /* al bajar, el título se pliega en una barra de vidrio mate */
@@ -2193,7 +2193,7 @@ html .ad-clase { display: none; } html .ad-clase.on { display: inline-flex; alig
   html .ld-wrap { padding: 44px 16px 40px; } html .ld-mode { display: flex; } html .ld-mode button { flex: 1; padding: 0 8px; } html .ld-back { top: 12px; right: 12px; }
   /* lo corto es un panel al centro que crece desde donde tocaste; lo largo llena la pantalla */
   html .modal-overlay.active { align-items: center; padding: 12px; } html .modal-overlay .modal-content { width: 100% !important; max-width: none !important; border-radius: 28px !important; max-height: calc(100dvh - 24px); }
-  html .modal-overlay.larga.active { padding: 0; } html .modal-overlay.larga .modal-content { height: 100dvh; max-height: none; border-radius: 0 !important; border: 0; padding-bottom: calc(24px + var(--abajo)); }
+  html .modal-overlay.larga.active { padding: 0; } html .modal-overlay.larga .modal-content { height: 100dvh !important; max-height: none !important; border-radius: 0 !important; border: 0; padding-bottom: calc(24px + var(--abajo)); }
   #ad-hoja { padding: 12px; } .ad-hoja-in { padding: 18px; max-height: calc(100dvh - 24px); } .ad-hoja-cab { touch-action: none; }
   #ad-ajustes { padding: 0; } .ad-panel { width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; background: var(--bg); padding: 16px 16px calc(28px + var(--abajo)); }
   .ad-col { width: 146px; } .ad-mapa-in { gap: 38px; } .ad-acc .ad-btn { flex: 1; padding: 0 12px; } .ad-acc .ad-btn.pri { flex: 1 0 100%; }
@@ -2232,13 +2232,13 @@ html .kpi-row { display: flex; flex-wrap: wrap; gap: 8px 44px; margin: 0 0 6px; 
 html .sem-header .sem-cr { padding: 5px 10px !important; border-radius: 999px; background: var(--chip); }
 html .sem-title em, #semestres-container em { color: var(--ac); }
 html .malla-toolbar .btn-reset[hidden], html #malla-view [hidden] { display: none !important; }
-html .mm-item { justify-content: flex-start; } html .fb-types span { height: 40px; border: 0; border-radius: 999px; background: var(--chip); color: var(--text); font: 500 .875rem/1 var(--ui) !important; padding: 0 8px !important; } html .fb-types .ei { display: none !important; } html .fb-types input:checked + span { background: var(--text); color: var(--bg); }
+html .mm-item { justify-content: flex-start; } html .modal-content :is(.nv-cta, .fb-send, #fb-send, #rv-send) { border-radius: 24px !important; min-height: 48px; font: 500 1rem/1 var(--ui); } html .fb-types span { height: 40px; border: 0; border-radius: 999px; background: var(--chip); color: var(--text); font: 500 .875rem/1 var(--ui) !important; padding: 0 8px !important; } html .fb-types .ei { display: none !important; } html .fb-types input:checked + span { background: var(--text); color: var(--bg); }
 /* próxima clase: una frase y su ícono */
-html .ad-clase.on { font: 400 1.125rem/1.2 var(--serif); height: 46px; border-radius: 23px; padding: 0 16px 0 18px; }
+html:root:root .ad-clase.on { font: 400 1.125rem/1.2 var(--serif); height: 46px; border-radius: 23px; padding: 0 16px 0 18px; }
 /* Promedio: la cifra grande, sin tarjeta */
 html .header-stats { position: static; background: none !important; border: 0 !important; padding: 0; margin-bottom: 20px; justify-content: space-between; align-items: flex-end; } html .stat-box { display: flex; flex-direction: column-reverse; font: 400 1.0625rem/1.2 var(--serif); padding: 0; } html .stat-box:first-child .stat-val { font-size: clamp(5rem, 11vw, 7rem); line-height: .95; } html .stat-box:last-child { text-align: right; } html .stat-val { font-size: 2.75rem; }
 /* Horario: planes en serif, días con su fecha y clases con luz */
-html .hor-planes { height: 48px; padding: 4px; } html .hor-plan { height: 40px; font: 400 1.1875rem/1 var(--serif); }
+html .hor-planes { height: 48px; padding: 4px; } html:root:root .hor-plan { height: 40px; font: 400 1.1875rem/1 var(--serif); }
 .ad-dia { display: inline-grid; justify-items: center; gap: 4px; padding: 4px 0 6px; } .ad-dia em { font: 400 1.1875rem/1.1 var(--serif); color: var(--text-dim); } .ad-dia b { min-width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; font: 500 .9375rem/1 var(--ui); color: var(--text); } .ad-dia.hoy b { background: var(--text); color: var(--bg); } .ad-dia.hoy em { color: var(--text); } .ad-dia i { width: 5px; height: 5px; border-radius: 50%; background: transparent; } .ad-dia.hay i { background: var(--ac); } .ad-solo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .hor-dayhead { position: relative; }
 html.ad-verde .hor-block:not(.conf) { background: var(--verde) var(--luz) center/100% 100%; box-shadow: inset 3px 0 0 var(--hc, transparent); padding-left: 11px; color: #fff; }
 /* movimiento: nada se queda dando vueltas y todo se apaga con «quitar animaciones» */
@@ -2247,7 +2247,7 @@ html.ad-verde .hor-block:not(.conf) { background: var(--verde) var(--luz) center
   html header > h1 { font-size: 1.625rem !important; flex: none !important; } html header { gap: 8px 12px !important; padding-top: 12px !important; } html header > h1 .nof-pill { display: none; } html header > .prog-chip { order: 2; max-width: calc(100vw - 190px); }
   .ad-ceja .ad-clase.on { width: 100%; justify-content: space-between; }
   html .kpi-row { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 10px; } html .kpi b { font-size: 1.875rem; } html .kpi small { display: none; } html .kpi > span { font-size: .8125rem; white-space: nowrap; max-width: 21vw; overflow: hidden; text-overflow: ellipsis; } html .kpi .fx-ring { display: none; }
-  html .materia .m-name { font-size: .9375rem; } html .hor-plan:last-child { flex: 0 0 44px; font-size: 0; padding: 0; display: grid; place-items: center; } .hor-plan:last-child .ei { margin: 0; } html .hor-pn { display: none; }
+  html .materia .m-name { font-size: .9375rem; } html:root:root .hor-plan:last-child { flex: 0 0 44px; font-size: 0; padding: 0; display: grid; place-items: center; } .hor-plan:last-child .ei { margin: 0; } html .hor-pn { display: none; }
 }
 </style>
 <script>/* la app Mallas trae su propio estilo: ahí esta capa no aplica */ if (document.documentElement.hasAttribute('data-app')) document.getElementById('anden-web').remove();</script>
