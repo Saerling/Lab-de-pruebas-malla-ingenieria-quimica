@@ -72,3 +72,13 @@ Capa al final de `index.html` (`#anden-web` y `#anden-web-js`); la app (`html[da
 - Lo secundario vive en Ajustes. En celular la barra va abajo y la lupa aparte.
 - El cambio de tema nace del toque. Si cambia el equipo, sin onda: una transición de vista empezada en ese aviso congelaba Chrome.
 - Pruebas y capturas: `.github/workflows/capturas.yml`, imágenes en la rama `capturas`.
+
+## v18 · Luz verde, signo y portada (23 dic)
+Misma capa, con el diseño aprobado para todas las apps. Si algo de arriba lo contradice, manda esta sección.
+- Color: «Luz verde» es el color de siempre (`#04140e`, `#0c7d52`, `#cdf08a`): lo aprobado, la barra de avance y las clases llevan la luz; lo demás es tinta. «Blanco y negro», Nord y los otros siguen en Ajustes.
+- Signo: un lado del hexágono, seis veces. En reposo cortado; al aprobar se cierra, abre los ojos y lo dice. No gira ni late solo.
+- Portada: solo al abrir (una vez por sesión y con carrera elegida). Se va deslizando, con la rueda, tocando o con el teclado.
+- Letra: Instrument Serif en títulos, planes y cifras; Geist en filas; Geist Mono 12 en mayúsculas solo en etiquetas.
+- Qué abre qué: lo corto crece desde donde tocaste; lo largo llena la pantalla del celular. Nada sube desde abajo.
+- Barra del celular: solo la elegida lleva su nombre.
+- Consumo: sin motor de orbes (los puntos en órbita son CSS), Inter solo se baja si la eliges, nada en bucle. Se mide con `.github/workflows/consumo.yml`.

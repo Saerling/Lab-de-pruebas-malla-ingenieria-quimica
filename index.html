@@ -2212,8 +2212,9 @@ html.ad-verde :is(#malla-view .leyenda-item:nth-child(5) .color-box, .ad-estado.
 /* el signo: seis lados cortados; al cerrarse abre los ojos */
 .ad-signo { display: block; overflow: visible; } .ad-signo path { fill: currentColor; stroke: currentColor; stroke-width: .05; stroke-linejoin: round; transition: stroke-width .5s var(--resorte); } .ad-signo .ojo { fill: #000; transform: scaleY(0); transform-box: fill-box; transform-origin: center; transition: transform .3s var(--resorte); }
 :is(.ad-habla .ad-logo, .ad-habla .ad-barra) .ad-signo path, .ad-signo.cierra path { stroke-width: .3; } :is(.ad-habla .ad-logo, .ad-habla .ad-barra) .ojo, .ad-signo.cierra .ojo { transform: none; transition-delay: .18s; }
-#ad-dice { order: 1; display: none; flex-direction: column; font: 400 1.125rem/1.1 var(--serif); color: var(--text); min-width: 0; } #ad-dice b { font: 400 1.5rem/1 var(--serif); } #ad-dice span { color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw; }
-.ad-habla #ad-dice { display: flex; animation: adSube .4s var(--e-out) both; } .ad-habla header > .prog-chip, .ad-habla header h1 .nof-pill { visibility: hidden; }
+#ad-dice { position: absolute; left: calc(clamp(16px, 2.5vw, 32px) + 52px); top: 50%; transform: translateY(-50%); display: none; flex-direction: column; font: 400 1.125rem/1.1 var(--serif); color: var(--text); min-width: 0; } #ad-dice b { font: 400 1.5rem/1 var(--serif); } #ad-dice span { color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw; }
+.ad-habla #ad-dice { display: flex; animation: adVelo .25s ease both; } .ad-habla :is(header > .prog-chip, header > .dt-switch, header h1 .nof-pill) { visibility: hidden; } html.ad-habla header > h1 { color: transparent; }
+html.ad-color .materia.approved .m-name::before { outline: 1px solid color-mix(in srgb, var(--ok-on) 60%, transparent); }
 .ad-barra .ad-signo { width: 26px; height: 26px; flex: none; } html.ad-habla .ad-barra { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 0 72px 0 16px; } .ad-barra > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* portada, solo al abrir */
 #ad-portada { position: fixed; inset: 0; z-index: 2400; display: none; background: #04140e; color: #fff; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; text-align: center; } html.ad-porta #ad-portada { display: block; } html.ad-porta body { overflow: hidden; }
@@ -2244,6 +2245,7 @@ html.ad-verde .hor-block:not(.conf) { background: var(--verde) var(--luz) center
 /* movimiento: nada se queda dando vueltas y todo se apaga con «quitar animaciones» */
 @media (prefers-reduced-motion: reduce) { .ad-signo path, .ad-signo .ojo, .ad-habla #ad-dice { transition: none !important; animation: none !important; } }
 @media (max-width: 760px) {
+  html header { position: relative !important; } #ad-dice { left: 68px; top: 12px; transform: none; }
   html header > h1 { font-size: 1.625rem !important; flex: none !important; } html header { gap: 8px 12px !important; padding-top: 12px !important; } html header > h1 .nof-pill { display: none; } html header > .prog-chip { order: 2; max-width: calc(100vw - 190px); }
   .ad-ceja .ad-clase.on { width: 100%; justify-content: space-between; }
   html .kpi-row { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 10px; } html .kpi b { font-size: 1.875rem; } html .kpi small { display: none; } html .kpi > span { font-size: .8125rem; white-space: nowrap; max-width: 21vw; overflow: hidden; text-overflow: ellipsis; } html .kpi .fx-ring { display: none; }

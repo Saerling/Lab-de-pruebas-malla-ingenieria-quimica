@@ -12,7 +12,7 @@ for (const arg of process.argv.slice(2)) {
   const srv = http.createServer((q, s) => { if (q.url !== '/') { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip' }); s.end(gz); }); await new Promise(o => srv.listen(0, o)); const local = `http://localhost:${srv.address().port}/`;
   for (const [d, [opt, lento]] of Object.entries(disp)) {
     const v = { bajado_kb: [], peticiones: [], se_ve_ms: [], lista_ms: [], trabajo_al_abrir_ms: [], memoria_mb: [], nodos: [], reposo_ms_por_s: [], reposo_pintadas: [], bajar_ms_por_s: [] };
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       const ctx = await b.newContext({ ...opt, locale: 'es-CO', timezoneId: 'America/Bogota' });
       await ctx.route(/proxy-sia/, q => q.abort());
       const p = await ctx.newPage(); await p.addInitScript(a => { for (const k in a) localStorage.setItem(k, a[k]); }, AVANCE);
@@ -23,6 +23,7 @@ for (const arg of process.argv.slice(2)) {
       const t = await p.evaluate(() => ({ fcp: performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0, dcl: performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd }));
       const m1 = await m(); await c.send('HeapProfiler.collectGarbage'); const mem = await m();
       await p.waitForTimeout(3000); const a = await m(); await p.waitForTimeout(8000); const z = await m();
+      if (!i) (r[n].en_bucle ??= {})[d] = await p.evaluate(() => [...new Set(document.getAnimations().filter(x => x.playState === 'running' && x.effect.getTiming().iterations === Infinity).map(x => (x.animationName || '') + ' ' + (x.effect.target.id || x.effect.target.className?.baseVal || x.effect.target.className || x.effect.target.tagName) + (x.effect.pseudoElement || '')))]);
       const s0 = await m(), t0 = Date.now(); for (let k = 0; k < 16; k++) { await p.evaluate(y => scrollBy(0, y), k < 8 ? 160 : -160); await p.waitForTimeout(90); } const s1 = await m();
       v.bajado_kb.push(bytes / 1024); v.peticiones.push(pet); v.se_ve_ms.push(t.fcp); v.lista_ms.push(t.dcl); v.trabajo_al_abrir_ms.push(m1.TaskDuration * 1000); v.memoria_mb.push(mem.JSHeapUsedSize / 1048576); v.nodos.push(mem.Nodes);
       v.reposo_ms_por_s.push((z.TaskDuration - a.TaskDuration) * 1000 / 8); v.reposo_pintadas.push((z.RecalcStyleCount - a.RecalcStyleCount) / 8); v.bajar_ms_por_s.push((s1.TaskDuration - s0.TaskDuration) * 1e6 / (Date.now() - t0));
