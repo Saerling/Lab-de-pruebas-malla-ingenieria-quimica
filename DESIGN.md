@@ -84,3 +84,13 @@ Misma capa, con el diseño aprobado para todas las apps. Si algo de arriba lo co
 - Consumo: sin motor de orbes (los puntos en órbita son CSS), Inter solo se baja si la eliges, la medición de visitas espera a que la página esté quieta y nada queda en bucle. Se mide con `.github/workflows/consumo.yml`.
 - Las letras van en `fuentes/` (Geist, Geist Mono e Instrument Serif, licencia OFL), recortadas al español: 55 KB y ninguna petición a Google.
 - Se edita `fuente/index.html`; `node pruebas/armar.cjs` lo comprime en `index.html`, que es lo publicado.
+
+## v19 · Todo sobre la luz (24 dic)
+La luz verde de la portada va detrás de toda la página y se queda quieta; lo que se mueve es el contenido. Si algo de arriba lo contradice, manda esta sección.
+- Fondo: `--fa` (hondo), `--fb` y `--fc` (la luz) y `--fz` (cuánto se ve detrás del texto). Los demás colores salen de esos cuatro. Es una sola capa fija, sin animación.
+- Noche y Día: los dos llevan letra clara. Noche es `#04140e` y Día un verde más abierto, `#0a3a29`. El modo guardado está en `data-modo`; `data-theme` queda siempre en `dark` en la web (en la app sigue siendo el modo).
+- Otros colores: `luces()` arma la luz de cada paleta y la baja hasta que la letra más tenue dé 4,5 sobre el punto más encendido.
+- Reprobada va sobre vino, para que no se pierda en el verde.
+- Personalizar › Fondo › «Luz» es el de siempre; los otros fondos siguen ahí.
+- Portada: al entrar, la cifra sube, la luz baja en su sitio y aparece la malla.
+- `pruebas/extra.mjs` mide toda la letra de cada pestaña, de noche y de día.
