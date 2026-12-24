@@ -2267,12 +2267,13 @@ html:root {
   --border: rgba(255,255,255,.13); --line: rgba(255,255,255,.2); --chip: rgba(255,255,255,.12); --chip-2: rgba(255,255,255,.19);
   --text: color-mix(in srgb, #fff 97%, var(--fa)); --text-dim: color-mix(in srgb, #fff 90%, var(--fa)); --faint: color-mix(in srgb, #fff 85%, var(--fa)); --off: color-mix(in srgb, #fff 38%, var(--fa));
   --sheet: color-mix(in srgb, #fff 7%, var(--fa)); --sheet-2: color-mix(in srgb, #fff 12.5%, var(--fa)); --glass: var(--sheet); --mate: color-mix(in srgb, color-mix(in srgb, #fff 9%, var(--fa)) 90%, transparent); --mate-line: rgba(255,255,255,.14);
-  --success: #6fdc8c; --warning: #f7b65c; --danger: #ffb9bb; --alert: #ff9195; --danger-soft: rgba(255,145,149,.16); --warning-soft: rgba(247,182,92,.16);
+  --success: #6fdc8c; --warning: #f7b65c; --danger: #ffb9bb; --alert: #ff9195; --danger-soft: rgba(84,22,30,.62); --warning-soft: rgba(74,46,6,.6);
   --head-text: var(--text-dim); --overlay: color-mix(in srgb, #000 66%, transparent);
 }
 html:root[data-modo="light"] { --fa: #0a3a29; --fb: #12935f; }
 html:root.ad-verde { --ac: #d3eba4; } html:root.ad-color { --ac: color-mix(in srgb, var(--primary) 55%, #fff); }
-html:root :is(.view-section, .modal-content, .ad-panel, #landing) :is(a:not([class*="btn"]), summary, .cal-com, .fase-fila td) { color: var(--ac); }
+html:root :is(.view-section, .modal-content, .ad-panel, #landing) :is(a:not([class*="btn"]), summary) { color: var(--ac); }
+html:root .tel-btn, html:root .cal-com.on, html:root .com-table tr.receso td { background: rgba(0,0,0,.22); color: var(--text); } html:root .ev-chip { background: color-mix(in srgb, var(--ec) 14%, transparent); } html:root .tel-btn:hover { background: var(--text); color: var(--bg); }
 html body { background: var(--bg); }
 /* la franja de puntos: una sola capa fija, sin animación */
 html[data-fx-bg="dots"] body { background-image: none; }
