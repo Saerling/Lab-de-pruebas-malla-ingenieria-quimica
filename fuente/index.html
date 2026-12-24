@@ -2293,7 +2293,8 @@ html .materia.status-failed, html .materia.failed { background: rgba(74,28,32,.9
 @media print { html::before, #landing::before { display: none !important; } html:root { color-scheme: light; } }
 @media (prefers-reduced-motion: reduce) { html::before { transition: none !important; } }
 </style>
-<script>/* la app Mallas trae su propio estilo: ahí esta capa no aplica */ if (document.documentElement.hasAttribute('data-app')) document.getElementById('anden-web').remove(); else try { var luzCss = localStorage.getItem('luz_css'); if (luzCss) { var sLuz = document.createElement('style'); sLuz.id = 'fx-luz'; sLuz.textContent = luzCss; document.head.appendChild(sLuz); } } catch (e) {}</script>
+<script>/* la app Mallas trae su propio estilo: ahí esta capa no aplica */ if (document.documentElement.hasAttribute('data-app')) document.getElementById('anden-web').remove();</script>
+<script>/* los colores de la luz que ya elegiste, antes de pintar */ if (!document.documentElement.hasAttribute('data-app')) try { var luzCss = localStorage.getItem('luz_css'); if (luzCss) { var sLuz = document.createElement('style'); sLuz.id = 'fx-luz'; sLuz.textContent = luzCss; document.head.appendChild(sLuz); } } catch (e) {}</script>
 
 </head>
 <body>
@@ -7285,7 +7286,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     ['#ad-gear', 'Hazla <em>tuya</em>', 'Noche o Día, el color, tu carrera y tu avance. Aquí también repites este recorrido.']];
   function recorrido() {
     if (!rec) { rec = document.createElement('div'); rec.id = 'ad-rec'; rec.innerHTML = '<div class="ad-foco"></div><div class="ad-paso" role="dialog" aria-modal="true" aria-labelledby="ad-rec-t"><h2 class="ad-h" id="ad-rec-t"></h2><p></p><div class="ad-paso-pie"><button type="button" class="ad-btn txt" data-p="saltar">Saltar</button><span class="ad-puntos" aria-hidden="true">' + PASOS.map(function () { return '<i></i>'; }).join('') + '</span><button type="button" class="ad-btn pri" data-p="sigue">Siguiente</button></div></div>'; document.body.appendChild(rec);
-      rec.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) b.dataset.p === 'saltar' ? finRecorrido() : avanza(1); }); addEventListener('resize', function () { if (H.classList.contains('ad-recorrido')) ubicar(); }); }
+      rec.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) b.dataset.p === 'saltar' ? finRecorrido() : avanza(1); }); var sigue = function () { if (H.classList.contains('ad-recorrido')) ubicar(); }; addEventListener('resize', sigue); if (window.ResizeObserver) { var ro = new ResizeObserver(sigue); ro.observe(document.body); ro.observe(grid); } }   // si la malla cambia de tamaño tarde (letras, avance), el aro la sigue
     if (window.MallaPlan && MallaPlan.on) MallaPlan.toggle();
     entrar(); switchTab('malla'); paso = 0; H.classList.add('ad-recorrido'); document.body.style.overflow = 'hidden'; mostrar();
   }
