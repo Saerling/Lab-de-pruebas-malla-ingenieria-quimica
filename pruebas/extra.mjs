@@ -34,6 +34,7 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
     enPaso(n + '-extra', 'auto: sistema de noche'); await p.emulateMedia({ colorScheme: 'dark' }); enPaso(n + '-extra', 'auto: leer noche'); await espera(p, 900); const a = await p.evaluate(() => document.documentElement.dataset.modo);
     enPaso(n + '-extra', 'auto: sistema de día'); await p.emulateMedia({ colorScheme: 'light' }); enPaso(n + '-extra', 'auto: leer día'); await espera(p, 900); const b = await p.evaluate(() => document.documentElement.dataset.modo);
     nota(a === 'dark' && b === 'light', `${n}: Automático sigue al sistema (${a}, ${b})`); enPaso(n + '-extra', 'auto: Escape'); await p.keyboard.press('Escape'); await espera(p, 400);
+    await p.evaluate(t => { localStorage.removeItem('mallas_tema_auto'); localStorage.setItem('theme_iq', t); applyTheme(t); }, tema);   // de vuelta al modo de este caso
   });
   await paso('ventanas', async () => {
     await p.evaluate(() => openFeedback()); await espera(p, 700); await foto('24-comentarios'); await p.evaluate(() => closeFeedback()); await espera(p, 500);
@@ -62,6 +63,9 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
       m.querySelector('[data-k="font"] [data-v="mono"]').click(); const f = getComputedStyle(document.querySelector('.materia .m-name')).fontFamily; m.querySelector('[data-k="font"] [data-v=""]').click();
       document.getElementById('fx-css').value = '.materia { border-width: 5px; } :root { --bg: #123456; }'; m.querySelector('[data-act="css"]').click(); const b = getComputedStyle(document.querySelector('.materia')).borderTopWidth, g = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); document.getElementById('fx-css').value = ''; m.querySelector('[data-act="css"]').click(); fxClose(); return { a, f, b, g }; });
     nota(x.a > 18 && /Mono/.test(x.f) && x.b === '5px' && x.g === '#123456', `${n}: Personalizar manda (tamaño, fuente y CSS propio) ${JSON.stringify(x)}`);
+  });
+  await paso('impreso', async () => { // el horario en papel: letra oscura sobre blanco
+    await p.evaluate(() => switchTab('horario')); await p.emulateMedia({ media: 'print' }); await espera(p, 300); const m = await p.evaluate(() => [...document.querySelectorAll('.hor-dayhead b, .hor-dayhead em, .hor-times div')].filter(e => e.offsetHeight).map(e => getComputedStyle(e).color).filter(c => { const v = c.match(/[\d.]+/g).map(Number), k = c.startsWith('color(') ? 255 : 1; return (v[0] + v[1] + v[2]) * k / 3 > 110; }).length); await p.screenshot({ path: `${dir}/${n}-29-impreso.png` }); await p.emulateMedia({ media: 'screen' }); await p.evaluate(() => switchTab('malla')); nota(!m, `${n}: el horario impreso se lee (${m} textos claros)`);
   });
   await paso('letra', async () => { // toda la letra a la vista, en cada pestaña, contra su fondo y contra el punto más encendido de la luz
     const malos = await p.evaluate(async () => {
