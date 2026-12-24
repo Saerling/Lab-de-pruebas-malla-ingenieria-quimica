@@ -2267,7 +2267,7 @@ html:root {
   --border: rgba(255,255,255,.13); --line: rgba(255,255,255,.2); --chip: rgba(255,255,255,.09); --chip-2: rgba(255,255,255,.16);
   --text: color-mix(in srgb, #fff 97%, var(--fa)); --text-dim: color-mix(in srgb, #fff 90%, var(--fa)); --faint: color-mix(in srgb, #fff 85%, var(--fa)); --off: color-mix(in srgb, #fff 38%, var(--fa));
   --sheet: color-mix(in srgb, #fff 7%, var(--fa)); --sheet-2: color-mix(in srgb, #fff 12.5%, var(--fa)); --glass: var(--sheet); --mate: color-mix(in srgb, color-mix(in srgb, #fff 9%, var(--fa)) 90%, transparent); --mate-line: rgba(255,255,255,.14);
-  --success: #6fdc8c; --warning: #ffc675; --danger: #ffc6c8; --alert: #ff9195; --danger-soft: rgba(84,22,30,.62); --warning-soft: rgba(74,46,6,.6);
+  --success: #6fdc8c; --warning: #ffd08c; --danger: #ffc6c8; --alert: #ff9195; --danger-soft: rgba(84,22,30,.62); --warning-soft: rgba(74,46,6,.6);
   --head-text: var(--text-dim); --overlay: color-mix(in srgb, #000 66%, transparent);
 }
 html:root[data-modo="light"] { --fa: #0a3a29; --fb: #12935f; --fz: .31; }
@@ -7294,11 +7294,13 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     ['#ad-gear', 'Hazla <em>tuya</em>', 'Noche o Día, el color, tu carrera y tu avance. Aquí también repites este recorrido.']];
   function recorrido() {
     if (!rec) { rec = document.createElement('div'); rec.id = 'ad-rec'; rec.innerHTML = '<div class="ad-foco"></div><div class="ad-paso" role="dialog" aria-modal="true" aria-labelledby="ad-rec-t"><h2 class="ad-h" id="ad-rec-t"></h2><p></p><div class="ad-paso-pie"><button type="button" class="ad-btn txt" data-p="saltar">Saltar</button><span class="ad-puntos" aria-hidden="true">' + PASOS.map(function () { return '<i></i>'; }).join('') + '</span><button type="button" class="ad-btn pri" data-p="sigue">Siguiente</button></div></div>'; document.body.appendChild(rec);
-      rec.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) b.dataset.p === 'saltar' ? finRecorrido() : avanza(1); }); var sigue = function () { if (H.classList.contains('ad-recorrido')) ubicar(); }; addEventListener('resize', sigue); if (window.ResizeObserver) { var ro = new ResizeObserver(sigue); ro.observe(document.body); ro.observe(grid); } }   // si la malla cambia de tamaño tarde (letras, avance), el aro la sigue
+      rec.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) b.dataset.p === 'saltar' ? finRecorrido() : avanza(1); }); var sigue = function () { if (H.classList.contains('ad-recorrido')) ubicar(); }; addEventListener('resize', sigue); }
     if (window.MallaPlan && MallaPlan.on) MallaPlan.toggle();
-    entrar(); switchTab('malla'); paso = 0; H.classList.add('ad-recorrido'); document.body.style.overflow = 'hidden'; mostrar();
+    entrar(); switchTab('malla'); paso = 0; H.classList.add('ad-recorrido'); clearInterval(vigia); vigia = setInterval(function () { var q = document.querySelector(PASOS[paso][0]), c = q && q.getBoundingClientRect(), k = c && [c.left, c.top, c.width, c.height].join(); if (k && k !== donde) { donde = k; ubicar(); } }, 400);   // si algo carga tarde y mueve la malla, el aro la sigue; se apaga al terminar
+    document.body.style.overflow = 'hidden'; mostrar();
   }
-  function finRecorrido() { H.classList.remove('ad-recorrido'); document.body.style.overflow = ''; guardar(K_REC, '1'); scrollTo({ top: 0 }); }
+  var vigia = 0, donde = '';
+  function finRecorrido() { clearInterval(vigia); H.classList.remove('ad-recorrido'); document.body.style.overflow = ''; guardar(K_REC, '1'); scrollTo({ top: 0 }); }
   function avanza(n) { if (paso + n >= PASOS.length) { finRecorrido(); return; } paso = Math.max(0, paso + n); vibra('elegir'); mostrar(); }
   function mostrar() {
     var p = PASOS[paso], q = document.querySelector(p[0]); if (!q) { avanza(1); return; }
