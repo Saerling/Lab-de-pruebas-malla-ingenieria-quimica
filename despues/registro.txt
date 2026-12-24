@@ -1,0 +1,140 @@
+ok    cel-dia: la portada sale al abrir
+ok    pc-noche: la portada sale al abrir
+ok    cel-noche: la portada sale al abrir
+ok    pc-dia: la portada sale al abrir
+ok    pc-noche: la portada sigue ahí si no eliges carrera
+ok    cel-noche: la portada sigue ahí si no eliges carrera
+ok    cel-dia: la portada sigue ahí si no eliges carrera
+ok    pc-dia: la portada sigue ahí si no eliges carrera
+ok    cel-noche: un arrastre corto no quita la portada
+ok    cel-dia: un arrastre corto no quita la portada
+ok    pc-noche: deslizando empieza la malla
+ok    pc-noche: al entrar, todo vuelve a responder al teclado
+ok    pc-dia: deslizando empieza la malla
+ok    pc-dia: al entrar, todo vuelve a responder al teclado
+ok    pc-noche: la portada no se repite al recargar
+ok    pc-dia: la portada no se repite al recargar
+ok    cel-noche: deslizando empieza la malla
+ok    cel-noche: al entrar, todo vuelve a responder al teclado
+ok    cel-dia: deslizando empieza la malla
+ok    cel-dia: al entrar, todo vuelve a responder al teclado
+ok    pc-noche: la primera visita abre el recorrido y no las novedades
+ok    pc-dia: la primera visita abre el recorrido y no las novedades
+ok    cel-noche: la primera visita abre el recorrido y no las novedades
+ok    cel-dia: la primera visita abre el recorrido y no las novedades
+ok    cel-noche: la portada no se repite al recargar
+ok    cel-dia: la portada no se repite al recargar
+ok    pc-noche: el aro del recorrido rodea la materia (8,8,8,8)
+ok    cel-noche: el aro del recorrido rodea la materia (8,8,8,8)
+ok    pc-dia: el aro del recorrido rodea la materia (8,8,8,8)
+ok    cel-dia: el aro del recorrido rodea la materia (8,8,8,8)
+ok    pc-noche: Nord cambia el fondo
+ok    pc-dia: Nord cambia el fondo
+ok    cel-noche: mantener presionado abre la tarjeta
+ok    cel-noche: mantener presionado no cambia la materia
+ok    pc-dia: mantener presionado abre la tarjeta
+ok    pc-dia: mantener presionado no cambia la materia
+ok    pc-noche: mantener presionado abre la tarjeta
+ok    pc-noche: mantener presionado no cambia la materia
+ok    cel-dia: mantener presionado abre la tarjeta
+ok    cel-dia: mantener presionado no cambia la materia
+ok    cel-noche: Nord cambia el fondo
+ok    pc-noche: tocar otra materia en la tarjeta la abre
+ok    cel-dia: Nord cambia el fondo
+ok    pc-noche: aprobar desde la tarjeta
+ok    pc-dia: tocar otra materia en la tarjeta la abre
+ok    pc-dia: aprobar desde la tarjeta
+ok    cel-noche: tocar otra materia en la tarjeta la abre
+ok    cel-dia: tocar otra materia en la tarjeta la abre
+ok    cel-noche: aprobar desde la tarjeta
+ok    cel-dia: aprobar desde la tarjeta
+ok    cel-noche: el recorrido termina
+ok    cel-dia: el recorrido termina
+ok    pc-noche: el recorrido termina
+ok    pc-dia: el recorrido termina
+ok    pc-noche: Automático sigue al sistema (dark, light)
+ok    cel-noche: el recorrido no se repite
+ok    cel-dia: el recorrido no se repite
+ok    pc-noche: el recorrido no se repite
+ok    pc-dia: el recorrido no se repite
+ok    pc-dia: Automático sigue al sistema (dark, light)
+ok    cel-noche: Automático sigue al sistema (dark, light)
+ok    cel-noche: en semestre muestra la próxima clase
+ok    cel-noche: doble titulación cabe en el ancho (0)
+ok    cel-dia: Automático sigue al sistema (dark, light)
+ok    cel-dia: en semestre muestra la próxima clase
+ok    cel-dia: doble titulación cabe en el ancho (0)
+ok    pc-noche: en semestre muestra la próxima clase
+ok    pc-noche: doble titulación cabe en el ancho (0)
+ok    pc-dia: en semestre muestra la próxima clase
+ok    pc-dia: doble titulación cabe en el ancho (0)
+ok    cel-noche: Ajustes se cierra con Escape
+ok    pc-noche: Ajustes se cierra con Escape
+ok    pc-dia: Ajustes se cierra con Escape
+ok    cel-dia: Ajustes se cierra con Escape
+ok    pc-noche: buscar lleva a la materia y no apaga la malla
+ok    cel-noche: tocar aprueba
+ok    pc-dia: tocar aprueba
+ok    pc-noche: tocar aprueba
+ok    cel-noche: tocar otra vez desmarca
+ok    cel-noche: el avance guardado sigue igual 
+ok    pc-noche: el resalte de la búsqueda se quita solo
+ok    pc-noche: tocar otra vez desmarca
+ok    pc-dia: tocar otra vez desmarca
+ok    pc-noche: el avance guardado sigue igual 
+ok    pc-dia: el avance guardado sigue igual 
+ok    pc-dia: buscar lleva a la materia y no apaga la malla
+ok    cel-dia: tocar aprueba
+ok    cel-dia: buscar lleva a la materia y no apaga la malla
+ok    cel-noche: buscar lleva a la materia y no apaga la malla
+ok    cel-dia: tocar otra vez desmarca
+ok    cel-dia: el avance guardado sigue igual 
+ok    pc-noche: Escape cierra primero la paleta
+ok    pc-dia: el resalte de la búsqueda se quita solo
+ok    pc-noche: reabrir Ajustes enseguida funciona
+ok    cel-dia: el resalte de la búsqueda se quita solo
+ok    cel-noche: el resalte de la búsqueda se quita solo
+ok    pc-dia: Escape cierra primero la paleta
+ok    pc-noche: aprobada se lee con todos los colores 
+ok    pc-noche: Personalizar manda (tamaño, fuente y CSS propio) {"a":18.75,"f":"\"JetBrains Mono\", ui-monospace, Consolas, monospace","b":"5px","g":"#123456"}
+ok    pc-noche: al imprimir salen las clases y no el buscador (true,true)
+ok    cel-dia: Escape cierra primero la paleta
+ok    cel-noche: Escape cierra primero la paleta
+ok    pc-noche: el horario impreso se lee (0 textos claros)
+ok    pc-dia: reabrir Ajustes enseguida funciona
+ok    cel-dia: reabrir Ajustes enseguida funciona
+ok    cel-noche: reabrir Ajustes enseguida funciona
+ok    pc-dia: aprobada se lee con todos los colores 
+ok    pc-dia: Personalizar manda (tamaño, fuente y CSS propio) {"a":18.75,"f":"\"JetBrains Mono\", ui-monospace, Consolas, monospace","b":"5px","g":"#123456"}
+ok    pc-dia: al imprimir salen las clases y no el buscador (true,true)
+ok    pc-dia: el horario impreso se lee (0 textos claros)
+ok    cel-dia: aprobada se lee con todos los colores 
+ok    cel-dia: Personalizar manda (tamaño, fuente y CSS propio) {"a":18.75,"f":"\"JetBrains Mono\", ui-monospace, Consolas, monospace","b":"5px","g":"#123456"}
+ok    cel-noche: aprobada se lee con todos los colores 
+ok    cel-noche: Personalizar manda (tamaño, fuente y CSS propio) {"a":18.75,"f":"\"JetBrains Mono\", ui-monospace, Consolas, monospace","b":"5px","g":"#123456"}
+ok    cel-dia: al imprimir salen las clases y no el buscador (true,true)
+ok    cel-noche: al imprimir salen las clases y no el buscador (true,true)
+ok    cel-dia: el horario impreso se lee (0 textos claros)
+ok    cel-noche: el horario impreso se lee (0 textos claros)
+ok    pc-noche: toda la letra se lee sobre la luz 
+ok    pc-noche: el CSS propio por tema manda (#123456)
+ok    pc-noche: Escape cierra la búsqueda aunque el foco no esté en el campo
+ok    pc-dia: toda la letra se lee sobre la luz 
+ok    pc-dia: el CSS propio por tema manda (#123456)
+ok    pc-noche: ir a una materia cierra Ajustes
+ok    cel-dia: toda la letra se lee sobre la luz 
+ok    cel-dia: el CSS propio por tema manda (#123456)
+ok    cel-noche: toda la letra se lee sobre la luz 
+ok    cel-noche: el CSS propio por tema manda (#123456)
+ok    pc-dia: Escape cierra la búsqueda aunque el foco no esté en el campo
+ok    cel-dia: Escape cierra la búsqueda aunque el foco no esté en el campo
+ok    cel-noche: Escape cierra la búsqueda aunque el foco no esté en el campo
+ok    pc-dia: ir a una materia cierra Ajustes
+ok    cel-dia: ir a una materia cierra Ajustes
+ok    cel-noche: ir a una materia cierra Ajustes
+ok    cel-dia: la pulsación larga con el dedo abre la tarjeta
+ok    cel-noche: la pulsación larga con el dedo abre la tarjeta
+ok    cel-dia: el primer toque después sí cuenta
+ok    cel-noche: el primer toque después sí cuenta
+ok    cel-dia: tocar con el dedo desmarca y no apaga la malla
+ok    cel-noche: tocar con el dedo desmarca y no apaga la malla
