@@ -2267,11 +2267,12 @@ html:root {
   --border: rgba(255,255,255,.13); --line: rgba(255,255,255,.2); --chip: rgba(255,255,255,.12); --chip-2: rgba(255,255,255,.19);
   --text: color-mix(in srgb, #fff 97%, var(--fa)); --text-dim: color-mix(in srgb, #fff 90%, var(--fa)); --faint: color-mix(in srgb, #fff 85%, var(--fa)); --off: color-mix(in srgb, #fff 38%, var(--fa));
   --sheet: color-mix(in srgb, #fff 7%, var(--fa)); --sheet-2: color-mix(in srgb, #fff 12.5%, var(--fa)); --glass: var(--sheet); --mate: color-mix(in srgb, color-mix(in srgb, #fff 9%, var(--fa)) 90%, transparent); --mate-line: rgba(255,255,255,.14);
-  --success: #6fdc8c; --warning: #f7b65c; --danger: #ff9195; --alert: #ff9195; --danger-soft: rgba(255,145,149,.16); --warning-soft: rgba(247,182,92,.16);
+  --success: #6fdc8c; --warning: #f7b65c; --danger: #ffb9bb; --alert: #ff9195; --danger-soft: rgba(255,145,149,.16); --warning-soft: rgba(247,182,92,.16);
   --head-text: var(--text-dim); --overlay: color-mix(in srgb, #000 66%, transparent);
 }
 html:root[data-modo="light"] { --fa: #0a3a29; --fb: #12935f; }
-html:root.ad-verde { --ac: #d3eba4; }
+html:root.ad-verde { --ac: #d3eba4; } html:root.ad-color { --ac: color-mix(in srgb, var(--primary) 55%, #fff); }
+html:root :is(.view-section, .modal-content, .ad-panel, #landing) :is(a:not([class*="btn"]), summary, .cal-com, .fase-fila td) { color: var(--ac); }
 html body { background: var(--bg); }
 /* la franja de puntos: una sola capa fija, sin animación */
 html[data-fx-bg="dots"] body { background-image: none; }
@@ -6091,7 +6092,8 @@ infoLinksRender();
         return [false, true].map(dia => {
             const a = verde ? (dia ? '#0a3a29' : '#04140e') : bn ? (dia ? '#26272a' : '#09090a') : nord ? (dia ? '#3a4a63' : '#2e3440') : hondo(mez('#000000', p2, dia ? .5 : .16), dia ? .034 : .008);
             const b = verde ? (dia ? '#12935f' : '#0c7d52') : bn ? '#55565b' : nord ? '#5e81ac' : p2, c = verde ? '#cdf08a' : bn ? '#d5d5da' : p1, tenue = mez(a, '#ffffff', .85);
-            let f = .7; while (f > .04 && Math.min(con(tenue, mez(a, mez(b, c, .8), f)), con(tenue, mez(a, b, f))) < 4.6) f -= .01;
+            const letra = verde ? '#d3eba4' : mez(p1, '#ffffff', .45), peor = f => Math.min(...[mez(a, mez(b, c, .8), f), mez(a, b, f)].flatMap(x => [con(tenue, mez(x, '#ffffff', .12)), con(letra, mez(x, '#ffffff', .075 * .76)), con('#ffb9bb', mez(x, '#ff9195', .16))]));   // en píldoras, enlaces y avisos rojos
+            let f = .7; while (f > .04 && peor(f) < 4.6) f -= .01;
             return `html:root${dia ? '[data-modo="light"]' : ''}{--fa:${a};--fb:${b};--fc:${c};--fz:${f.toFixed(2)}}`;
         }).join('');
     }
