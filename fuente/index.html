@@ -2288,16 +2288,16 @@ html[data-fx-bg="dots"]::before, html.ad-porta::before { z-index: -1; transition
 html.ad-porta body > :not(#ad-portada):not(#fx-cmd) { opacity: 0 !important; }
 html.ad-entra body > :is(header, .view-section, footer) { animation: adVelo .34s ease .12s both; }
 /* en píldoras, la letra va en el blanco más pleno */
-html :is(.nof-pill, .prog-caret, .sem-header .sem-cr, .ver-chip, .btn-reset, .tab-btn:not(.active)) { color: var(--text) !important; }
+html :is(.nof-pill, .prog-caret, .sem-header .sem-cr, .ver-chip, .tab-btn:not(.active)) { color: var(--text) !important; } html:root .cat-tag { color: var(--text) !important; }
 /* lo que flota encima de otro texto o de las líneas va sólido */
 html :is(.nv-card, .ld-sheet-in, #fx-pomo) { background: var(--sheet) !important; } html #fx-dock { background: var(--mate) !important; }
 html .ad-mini:not(.ap) { background: var(--sheet-2); } html .malla-wrapper.has-focus .materia:is(.is-focus, .rel-req, .rel-open):not(.approved):not(.status-failed) { background: var(--sheet-2); }
-html .modal-content .cupos-box { backdrop-filter: none; -webkit-backdrop-filter: none; } html .com-table tr.past td { opacity: .62; }
+html .modal-content .cupos-box { backdrop-filter: none; -webkit-backdrop-filter: none; } html .com-table tr.past td { opacity: .8; }
 /* reprobada: rojiza también sobre el verde */
 html .materia.status-failed, html .materia.failed { background: rgba(74,28,32,.95) !important; }
 @media (max-width: 760px) { .ad-panel, .modal-overlay.larga .modal-content { background: var(--bg) !important; isolation: isolate; } .ad-panel::before, .modal-overlay.larga .modal-content::before { display: block; z-index: -1; width: auto; height: auto; margin: 0; border-radius: 0; } html .modal-overlay.larga .modal-header { background: var(--bg) !important; } }
 @media print { html::before, #landing::before { display: none !important; }
-  html:root:root:root { color-scheme: light; --bg: #fff; --surface: #fff; --surface-2: #f4f4f4; --sheet: #fff; --sheet-2: #f4f4f4; --text: #000; --text-dim: #333; --faint: #444; --border: #bbb; --line: #999; --chip: #eee; --chip-2: #ddd; } html body { background: #fff !important; } }
+  html:root:root:root { color-scheme: light; --bg: #fff; --surface: #fff; --surface-2: #f4f4f4; --sheet: #fff; --sheet-2: #f4f4f4; --text: #000; --text-dim: #333; --faint: #444; --border: #bbb; --line: #999; --chip: #eee; --chip-2: #ddd; } html body { background: #fff !important; } html .ad-dia.hoy b { background: none; color: #000; font-weight: 700; } #horario-view .hor-panel:has(#hor-search, #hor-lista), #horario-view .hor-planes { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { html::before { transition: none !important; } }
 </style>
 <script>/* la app Mallas trae su propio estilo: ahí esta capa no aplica */ if (document.documentElement.hasAttribute('data-app')) document.getElementById('anden-web').remove();</script>
