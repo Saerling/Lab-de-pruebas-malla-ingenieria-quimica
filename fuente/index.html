@@ -1600,7 +1600,11 @@ html.ld-desde-app .kpi, html.landing .kpi { animation: none; }
     document.title = 'Mallas · ' + P.nombre + ' (no oficial)';
 })();
 </script>
-<script>document.documentElement.setAttribute('data-theme', (function(){try{if(localStorage.getItem('mallas_tema_auto')==='1')return matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';return localStorage.getItem('theme_iq')}catch(e){return null}})() || 'dark');</script>
+<script>(function (H) {
+    var t = (function(){try{if(localStorage.getItem('mallas_tema_auto')==='1')return matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';return localStorage.getItem('theme_iq')}catch(e){return null}})() || 'dark';
+    // En la web la luz verde va detrás de todo, también de día: siempre letra clara sobre oscuro. data-modo dice si es Noche o Día
+    H.setAttribute('data-modo', t); H.setAttribute('data-theme', H.hasAttribute('data-app') ? t : 'dark');
+})(document.documentElement);</script>
 <style id="fx-v16-css">
 /* ===== FX v16: efectos de Magic UI, Motion Primitives, coss ui, blocks.so, opensourceui y NumberFlow, recreados sin dependencias ===== */
 :root { --fx-speed: 1; --fx-grad: linear-gradient(90deg, var(--primary), var(--req, #b9a0ff), var(--accent), var(--primary)); }
@@ -1954,7 +1958,7 @@ html header > .tabs { order: 5; }
 .ad-esf { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--chip); color: var(--text); cursor: pointer; flex: none; transition: transform .3s var(--resorte), background .2s ease; }
 .ad-esf svg, .ad-ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 html .ad-esf:hover { background: var(--chip-2); transform: none; } html .ad-esf:active { transform: scale(.93); transition-duration: .09s; }
-html[data-theme="light"] .ad-sol, html[data-theme="dark"] .ad-luna { display: none; }
+html[data-modo="light"] .ad-sol, html[data-modo="dark"] .ad-luna { display: none; }
 
 /* pestañas: píldora con la marca que resbala */
 html .tabs { position: relative; display: inline-flex; flex: none; gap: 0; margin: 0 0 0 auto !important; padding: 4px; height: 40px; align-items: center; max-width: 100%; border: 0; border-radius: 999px; background: var(--chip); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; mask-image: none !important; -webkit-mask-image: none !important; overflow: visible; }
@@ -2254,8 +2258,40 @@ html .mt-veil-n, html.mt-in::after { font-family: var(--serif); font-weight: 400
   html .kpi-row { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 10px; } html .kpi b { font-size: 1.875rem; } .ad-corto { display: inline; } .ad-largo { display: none; } html .kpi small { font: 400 .75rem/1.25 var(--ui); max-width: 21vw; } html .kpi > span { font-size: .8125rem; white-space: nowrap; max-width: 21vw; overflow: hidden; text-overflow: ellipsis; } html .kpi .fx-ring { display: none; }
   html .materia .m-name { font-size: .9375rem; } html:root:root .hor-plan:last-child { flex: 0 0 44px; font-size: 0; padding: 0; display: grid; place-items: center; } .hor-plan:last-child .ei { margin: 0; } html .hor-pn { display: none; }
 }
+
+/* ===== v19: la luz de la portada detrás de toda la página («Todo sobre la luz», 24 dic). Se queda quieta y lo que se mueve es el contenido =====
+   --fa es el fondo hondo, --fb y --fc la luz, --fz cuánto se ve detrás del texto. Los demás colores salen de esos cuatro. */
+html:root {
+  --fa: #04140e; --fb: #0c7d52; --fc: #cdf08a; --fz: .55; color-scheme: dark;
+  --bg: var(--fa); --surface: color-mix(in srgb, color-mix(in srgb, #fff 7.5%, var(--fa)) 76%, transparent); --surface-2: color-mix(in srgb, color-mix(in srgb, #fff 12.5%, var(--fa)) 82%, transparent);
+  --border: rgba(255,255,255,.13); --line: rgba(255,255,255,.2); --chip: rgba(255,255,255,.12); --chip-2: rgba(255,255,255,.19);
+  --text: color-mix(in srgb, #fff 97%, var(--fa)); --text-dim: color-mix(in srgb, #fff 90%, var(--fa)); --faint: color-mix(in srgb, #fff 85%, var(--fa)); --off: color-mix(in srgb, #fff 38%, var(--fa));
+  --sheet: color-mix(in srgb, #fff 7%, var(--fa)); --sheet-2: color-mix(in srgb, #fff 12.5%, var(--fa)); --glass: var(--sheet); --mate: color-mix(in srgb, color-mix(in srgb, #fff 9%, var(--fa)) 90%, transparent); --mate-line: rgba(255,255,255,.14);
+  --success: #6fdc8c; --warning: #f7b65c; --danger: #ff9195; --alert: #ff9195; --danger-soft: rgba(255,145,149,.16); --warning-soft: rgba(247,182,92,.16);
+  --head-text: var(--text-dim); --overlay: color-mix(in srgb, #000 66%, transparent);
+}
+html:root[data-modo="light"] { --fa: #0a3a29; --fb: #12935f; }
+html:root.ad-verde { --ac: #d3eba4; }
+html body { background: var(--bg); }
+/* la franja de puntos: una sola capa fija, sin animación */
+html[data-fx-bg="dots"] body { background-image: none; }
+html[data-fx-bg="dots"]::before, html.ad-porta::before, .ad-panel::before, #landing::before, .modal-overlay.larga .modal-content::before { content: ''; position: fixed; inset: 42% 0 0; pointer-events: none; opacity: var(--fz);
+  background: radial-gradient(75% 105% at 50% 108%, var(--fc) 0, color-mix(in srgb, var(--fc) 26%, var(--fb)) 38%, var(--fb) 60%, var(--fa) 100%);
+  -webkit-mask: radial-gradient(circle closest-side, #000 72%, transparent 78%) 50% 100%/10px 10px, linear-gradient(transparent, #000 92%); -webkit-mask-composite: source-in; mask: radial-gradient(circle closest-side, #000 72%, transparent 78%) 50% 100%/10px 10px intersect, linear-gradient(transparent 6%, #000 88%); }
+html[data-fx-bg="dots"]::before, html.ad-porta::before { z-index: -1; transition: opacity .5s ease; }
+.ad-panel::before, .modal-overlay.larga .modal-content::before { display: none; }
+#landing { background: var(--bg); isolation: isolate; } #landing::before { z-index: -1; }
+/* al abrir, la luz va entera; al entrar la cifra sube, la luz baja en su sitio y aparece la malla */
+#ad-portada { background: none; } #ad-portada::before { content: none; } html.ad-porta::before { opacity: 1; }
+html.ad-porta body > :not(#ad-portada):not(#fx-cmd) { opacity: 0 !important; }
+html.ad-entra body > :is(header, .view-section, footer) { animation: adVelo .34s ease .12s both; }
+/* reprobada: rojiza también sobre el verde */
+html .materia.status-failed, html .materia.failed { background: rgba(74,28,32,.95) !important; }
+@media (max-width: 760px) { .ad-panel, .modal-overlay.larga .modal-content { background: var(--bg) !important; isolation: isolate; } .ad-panel::before, .modal-overlay.larga .modal-content::before { display: block; z-index: -1; } }
+@media print { html::before, #landing::before { display: none !important; } html:root { color-scheme: light; } }
+@media (prefers-reduced-motion: reduce) { html::before { transition: none !important; } }
 </style>
-<script>/* la app Mallas trae su propio estilo: ahí esta capa no aplica */ if (document.documentElement.hasAttribute('data-app')) document.getElementById('anden-web').remove();</script>
+<script>/* la app Mallas trae su propio estilo: ahí esta capa no aplica */ if (document.documentElement.hasAttribute('data-app')) document.getElementById('anden-web').remove(); else try { var luzCss = localStorage.getItem('luz_css'); if (luzCss) { var sLuz = document.createElement('style'); sLuz.id = 'fx-luz'; sLuz.textContent = luzCss; document.head.appendChild(sLuz); } } catch (e) {}</script>
 
 </head>
 <body>
@@ -4499,13 +4535,13 @@ function respaldoImportar(input) {
 }
 
 function applyTheme(t) {
-    document.documentElement.setAttribute('data-theme', t);
+    const H = document.documentElement; H.setAttribute('data-modo', t); H.setAttribute('data-theme', H.hasAttribute('data-app') ? t : 'dark');
     const b = document.getElementById('theme-toggle');
     if (b) b.textContent = t === 'dark' ? '☀ Modo día' : '☾ Modo noche';
 }
 function toggleTheme(ev) {
     const html = document.documentElement;
-    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    const next = html.getAttribute('data-modo') === 'dark' ? 'light' : 'dark';
     const save = () => { applyTheme(next); try { localStorage.setItem('theme_iq', next); } catch (e) {} };
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (document.startViewTransition && !reduce) {
@@ -5065,7 +5101,7 @@ infoLinksRender();
     // INICIALIZACIÓN
     // ==========================================
     applyLinksToggle();
-    applyTheme(document.documentElement.getAttribute('data-theme'));
+    applyTheme(document.documentElement.getAttribute('data-modo'));
     renderMalla();
     renderCalculadora();
     renderAgrupaciones();
@@ -6046,8 +6082,22 @@ infoLinksRender();
     const userStyle = document.createElement('style'); userStyle.id = 'fx-user'; document.head.appendChild(userStyle);
     const lum = hex => { const m = String(hex).match(/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i); if (!m) return .5; const [r, g, b] = m.slice(1).map(x => { x = parseInt(x, 16) / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
     const FONTS = { '': '', inter: "'Inter', system-ui, sans-serif", system: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", mono: "'JetBrains Mono', ui-monospace, Consolas, monospace", serif: "Georgia, 'Times New Roman', serif", rounded: "ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif" };
+    /* La luz de cada color, de noche y de día, y cuánto se ve detrás del texto: baja solo lo necesario para que lo más tenue se lea (como en la app) */
+    function luces() {
+        const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), hex = v => '#' + v.map(x => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, '0')).join('');
+        const mez = (x, y, k) => { const p = rgb(x), q = rgb(y); return hex(p.map((v, i) => v + (q[i] - v) * k)); }, con = (x, y) => { const p = lum(x) + .05, q = lum(y) + .05; return Math.max(p, q) / Math.min(p, q); };
+        const hondo = (c, tope) => { for (let i = 0; i < 40 && lum(c) > tope; i++) c = mez(c, '#000000', .06); return c; };
+        const n = S.preset, verde = n === 'Luz verde', bn = n === 'Blanco y negro', nord = n === 'Nord', ok = v => /^#[\da-f]{6}$/i.test(v || ''), p1 = ok(S.p1) ? S.p1 : '#f2f2f2', p2 = ok(S.p2) ? S.p2 : '#141414';
+        return [false, true].map(dia => {
+            const a = verde ? (dia ? '#0a3a29' : '#04140e') : bn ? (dia ? '#26272a' : '#09090a') : nord ? (dia ? '#3a4a63' : '#2e3440') : hondo(mez('#000000', p2, dia ? .5 : .16), dia ? .034 : .008);
+            const b = verde ? (dia ? '#12935f' : '#0c7d52') : bn ? '#55565b' : nord ? '#5e81ac' : p2, c = verde ? '#cdf08a' : bn ? '#d5d5da' : p1, tenue = mez(a, '#ffffff', .85);
+            let f = .7; while (f > .04 && Math.min(con(tenue, mez(a, mez(b, c, .8), f)), con(tenue, mez(a, b, f))) < 4.6) f -= .01;
+            return `html:root${dia ? '[data-modo="light"]' : ''}{--fa:${a};--fb:${b};--fc:${c};--fz:${f.toFixed(2)}}`;
+        }).join('');
+    }
     function applyStyles() {
         let css = '';
+        if (!H.hasAttribute('data-app')) { const l = luces(); let s = document.getElementById('fx-luz'); if (!s) { s = document.createElement('style'); s.id = 'fx-luz'; document.head.appendChild(s); } if (s.textContent !== l) { s.textContent = l; H.dataset.luz = S.preset; try { localStorage.setItem('luz_css', l); } catch (e) { } } }
         const vars = (p, sel) => {
             if (!p) return;
             const l = lum(p), on = ((l + .05) / (lum('#0b1020') + .05) > 1.05 / (l + .05)) ? '#0b1020' : '#ffffff';   // el que más contraste da
@@ -6060,7 +6110,7 @@ infoLinksRender();
         if (S.font && FONTS[S.font]) css += `body,button,input,select,textarea{font-family:${FONTS[S.font]}!important}html:root{--ui:${FONTS[S.font]}}`;
         if (S.glass) css += `.modal-overlay .modal-content{background:color-mix(in srgb, var(--surface) ${S.glass}%, transparent)!important;backdrop-filter:blur(${Math.round((100 - S.glass) / 2 + 8)}px) saturate(1.3);-webkit-backdrop-filter:blur(${Math.round((100 - S.glass) / 2 + 8)}px) saturate(1.3)}`;
         css += S.css || '';
-        if (S.css && !H.hasAttribute('data-app')) css += `\nhtml:root{${S.css.replace(/(^|[{},;]|\*\/)(\s*)(?::root|html)(?![\w-])/g, '$1$2&').replace(/(^|[{},;]|\*\/)(\s*)(?=\[data-(?:theme|nord)\b)/g, '$1$2&')}}`;   // el CSS propio gana también a la capa «Andén»
+        if (S.css && !H.hasAttribute('data-app')) css += `\nhtml:root{${S.css.replace(/\[data-theme(?=\s*=)/g, '[data-modo').replace(/(^|[{},;]|\*\/)(\s*)(?::root|html)(?![\w-])/g, '$1$2&').replace(/(^|[{},;]|\*\/)(\s*)(?=\[data-(?:theme|modo|nord)\b)/g, '$1$2&')}}`;   // el CSS propio gana también a la capa «Andén»
         userStyle.textContent = css;
         if (S.font === 'inter' && !H.hasAttribute('data-app') && !document.getElementById('fx-inter')) { const l = document.createElement('link'); l.id = 'fx-inter'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'; document.head.appendChild(l); }
         H.classList.toggle('ad-color', S.preset !== 'Blanco y negro' && S.preset !== 'Luz verde'); H.classList.toggle('ad-verde', S.preset === 'Luz verde'); H.classList.toggle('ad-radio', !!S.radius); H.classList.toggle('ad-letra', !!S.font);
@@ -6432,7 +6482,7 @@ infoLinksRender();
 
     // ---------- Panel de personalización ----------
     const GROUPS = [...new Set(FX.map(f => f[5]))];
-    const BGS = [['', 'Original'], ['dots', 'Puntos'], ['graph', 'Milimetrado'], ['diagonal', 'Rayado'], ['noise', 'Grano'], ['aurora', 'Aurora'], ['mesh', 'Malla luz'], ['plain', 'Liso']];
+    const BGS = [['', 'Original'], ['dots', H.hasAttribute('data-app') ? 'Puntos' : 'Luz'], ['graph', 'Milimetrado'], ['diagonal', 'Rayado'], ['noise', 'Grano'], ['aurora', 'Aurora'], ['mesh', 'Malla luz'], ['plain', 'Liso']];
     const FONT_OPTS = [['', 'Original'], ['inter', 'Inter'], ['system', 'Sistema'], ['rounded', 'Redonda'], ['serif', 'Serif'], ['mono', 'Mono']];
     const segBtns = (key, opts) => `<div class="fx-seg2" data-k="${key}">${opts.map(([v, n]) => `<button data-v="${v}" class="${String(S[key]) === String(v) ? 'on' : ''}">${n}</button>`).join('')}</div>`;
     const swHTML = k => `<button class="fx-sw" role="switch" aria-checked="${!!S[k]}" data-k="${k}" aria-label="Activar"></button>`;
@@ -6946,24 +6996,24 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   function pintarBarra() { meta.content = getComputedStyle(H).getPropertyValue('--bg').trim() || '#000'; }   // la barra del navegador toma el color de la página
   var tema0 = window.toggleTheme;
   window.toggleTheme = function () { try { localStorage.removeItem(K_AUTO); } catch (e) {} return tema0.apply(this, arguments); };   // elegir Noche o Día a mano apaga Automático
-  function modo() { return leer(K_AUTO) === '1' ? 'auto' : (H.getAttribute('data-theme') === 'light' ? 'light' : 'dark'); }
+  function modo() { return leer(K_AUTO) === '1' ? 'auto' : (H.getAttribute('data-modo') === 'light' ? 'light' : 'dark'); }
   function ponerModo(m, ev) {
     if (m === 'auto') guardar(K_AUTO, '1'); else try { localStorage.removeItem(K_AUTO); } catch (e) {}
     var q = m === 'auto' ? (mq.matches ? 'light' : 'dark') : m;
-    if (q !== H.getAttribute('data-theme')) tema0(ev);
+    if (q !== H.getAttribute('data-modo')) tema0(ev);
   }
   // si cambia el sistema nadie tocó nada: cambia sin onda (una transición de vista empezada aquí congelaba Chrome a veces)
   mq.addEventListener && mq.addEventListener('change', function () { if (modo() !== 'auto') return; var t = mq.matches ? 'light' : 'dark'; applyTheme(t); guardar('theme_iq', t); });
-  $('ad-tema').onclick = function (e) { vibra('elegir'); ponerModo(H.getAttribute('data-theme') === 'light' ? 'dark' : 'light', e); };
-  new MutationObserver(function () { pintarBarra(); if (panel) pintarAjustes(); }).observe(H, { attributes: true, attributeFilter: ['data-theme', 'data-nord'] });
+  $('ad-tema').onclick = function (e) { vibra('elegir'); ponerModo(H.getAttribute('data-modo') === 'light' ? 'dark' : 'light', e); };
+  new MutationObserver(function () { pintarBarra(); if (panel) pintarAjustes(); }).observe(H, { attributes: true, attributeFilter: ['data-modo', 'data-nord', 'data-luz'] });
 
   /* ---------- Portada: solo al abrir. Se va deslizando, con la rueda, tocando o con el teclado ---------- */
   var por = $('ad-portada'), porY = 0; if (por && por.hidden) { por.remove(); por = null; }
   function entrar(v) {
-    if (!por) return; var p = por; por = null; H.classList.remove('ad-porta'); document.querySelectorAll('[inert]').forEach(function (x) { x.inert = false; }); try { sessionStorage.setItem('mallas_abierta', '1'); } catch (e) {}
+    if (!por) return; var p = por; por = null; H.classList.remove('ad-porta'); if (!quieto()) { H.classList.add('ad-entra'); setTimeout(function () { H.classList.remove('ad-entra'); }, 600); } document.querySelectorAll('[inert]').forEach(function (x) { x.inert = false; }); try { sessionStorage.setItem('mallas_abierta', '1'); } catch (e) {}
     var sg = p.querySelector('.ad-signo'); if (sg) sg.classList.add('cierra');
     if (quieto() || !p.animate) { p.remove(); return; }
-    p.style.pointerEvents = 'none'; p.animate([{ transform: 'translateY(' + -porY + 'px)' }, { transform: 'translateY(-100%)' }], { duration: v ? 340 : 460, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' }).onfinish = function () { p.remove(); };
+    p.style.pointerEvents = 'none'; p.animate([{ transform: 'translateY(' + -porY + 'px)' }, { opacity: 0, offset: .7 }, { transform: 'translateY(-100%)', opacity: 0 }], { duration: v ? 340 : 460, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' }).onfinish = function () { p.remove(); };
   }
   window.andenEntrar = entrar;
   if (!por) try { sessionStorage.setItem('mallas_abierta', '1'); } catch (e) {}   // la portada es solo al abrir: lo demás de la sesión ya cuenta como abierta
@@ -7261,7 +7311,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   /* ---------- Arranque ---------- */
   var sw0 = window.switchTab; window.switchTab = function () { entrar(); var r = sw0.apply(this, arguments); marcarPestana(); clase(); return r; };
   document.title = document.title; marcarPestana(); pintarBarra(); renderMalla(); clase(); iconos(document.body);
-  if (leer(K_AUTO) === '1') { var q0 = mq.matches ? 'light' : 'dark'; if (q0 !== H.getAttribute('data-theme')) applyTheme(q0); }
+  if (leer(K_AUTO) === '1') { var q0 = mq.matches ? 'light' : 'dark'; if (q0 !== H.getAttribute('data-modo')) applyTheme(q0); }
   requestAnimationFrame(function () { moveTabInk(); H.classList.add('ad-listo'); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveTabInk(); });
 })();

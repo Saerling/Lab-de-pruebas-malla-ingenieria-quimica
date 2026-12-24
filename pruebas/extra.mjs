@@ -31,8 +31,8 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
   });
   await paso('auto', async () => {
     await p.locator('#ad-gear').click(); await espera(p, 600); await p.locator('#ad-modo [data-m="auto"]').click(); enPaso(n + '-extra', 'auto: espera'); await espera(p, 900);
-    enPaso(n + '-extra', 'auto: sistema de noche'); await p.emulateMedia({ colorScheme: 'dark' }); enPaso(n + '-extra', 'auto: leer noche'); await espera(p, 900); const a = await p.evaluate(() => document.documentElement.dataset.theme);
-    enPaso(n + '-extra', 'auto: sistema de día'); await p.emulateMedia({ colorScheme: 'light' }); enPaso(n + '-extra', 'auto: leer día'); await espera(p, 900); const b = await p.evaluate(() => document.documentElement.dataset.theme);
+    enPaso(n + '-extra', 'auto: sistema de noche'); await p.emulateMedia({ colorScheme: 'dark' }); enPaso(n + '-extra', 'auto: leer noche'); await espera(p, 900); const a = await p.evaluate(() => document.documentElement.dataset.modo);
+    enPaso(n + '-extra', 'auto: sistema de día'); await p.emulateMedia({ colorScheme: 'light' }); enPaso(n + '-extra', 'auto: leer día'); await espera(p, 900); const b = await p.evaluate(() => document.documentElement.dataset.modo);
     nota(a === 'dark' && b === 'light', `${n}: Automático sigue al sistema (${a}, ${b})`); enPaso(n + '-extra', 'auto: Escape'); await p.keyboard.press('Escape'); await espera(p, 400);
   });
   await paso('ventanas', async () => {
@@ -52,9 +52,9 @@ export default async function ({ b, opt, n, tema, nota, espera, url, dir, AVANCE
     nota(await p.evaluate(() => { const r = document.querySelector('.ad-panel').getBoundingClientRect(); return r.right <= innerWidth + 1 && r.left < innerWidth - 200; }), `${n}: reabrir Ajustes enseguida funciona`); await p.keyboard.press('Escape'); await espera(p, 400);
   });
   await paso('contraste', async () => { // letra sobre «aprobada» en los dos modos y todos los colores
-    const malos = await p.evaluate(() => { const lum = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x = c.startsWith('color(') ? +x : x / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }, out = [], t0 = document.documentElement.dataset.theme;
-      for (const t of ['dark', 'light']) { document.documentElement.dataset.theme = t; for (const x of fxPaletas()) { fxPaleta(x[0]); const c = document.querySelector('.materia.approved'); c.style.transition = 'none'; for (const q of ['.m-name', '.m-cred']) { const A = lum(getComputedStyle(c.querySelector(q)).color), B = lum(getComputedStyle(c).backgroundColor), k = (Math.max(A, B) + .05) / (Math.min(A, B) + .05); if (k < 4.5) out.push(`${t} ${x[0]} ${q} ${k.toFixed(1)}`); } } }
-      document.documentElement.dataset.theme = t0; fxPaleta('Luz verde'); return out; });
+    const malos = await p.evaluate(() => { const lum = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x = c.startsWith('color(') ? +x : x / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }, out = [], t0 = document.documentElement.dataset.modo;
+      for (const t of ['dark', 'light']) { document.documentElement.dataset.modo = t; for (const x of fxPaletas()) { fxPaleta(x[0]); const c = document.querySelector('.materia.approved'); c.style.transition = 'none'; for (const q of ['.m-name', '.m-cred']) { const A = lum(getComputedStyle(c.querySelector(q)).color), B = lum(getComputedStyle(c).backgroundColor), k = (Math.max(A, B) + .05) / (Math.min(A, B) + .05); if (k < 4.5) out.push(`${t} ${x[0]} ${q} ${k.toFixed(1)}`); } } }
+      document.documentElement.dataset.modo = t0; fxPaleta('Luz verde'); return out; });
     nota(!malos.length, `${n}: aprobada se lee con todos los colores ${malos.join(', ')}`);
   });
   await paso('personalizar', async () => {
