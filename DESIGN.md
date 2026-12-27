@@ -94,3 +94,10 @@ La luz verde de la portada va detrás de toda la página y se queda quieta; lo q
 - Personalizar › Fondo › «Luz» es el de siempre; los otros fondos siguen ahí.
 - Portada: al entrar, la cifra sube, la luz baja en su sitio y aparece la malla.
 - `pruebas/extra.mjs` mide toda la letra de cada pestaña, de noche y de día.
+
+## v20 · Lo de una materia sube desde abajo (27 dic)
+Pedido de Juan sobre la 0.1.125. Si algo de arriba lo contradice («nada sube desde abajo»), manda esta sección.
+- **Hoja:** lo que se abre de una materia (cupos y grupos, reseñas, elegir la libre y sus conexiones) sube desde abajo, de borde a borde, con asa y esquinas de 28 arriba. Se baja con el dedo, tocando fuera, con la ✕ o con Escape. En computador sigue siendo una ventana al centro.
+- En la página, las ventanas con `data-hoja` toman la clase `hoja` en celular y dentro de la app (`#hojas` y `#hojas-js`, compartidos). Cuando llega lo que se consultaba, la hoja crece desde donde estaba.
+- **Cupos en Libre:** columna al lado de los créditos. El catálogo del SIA no los trae: se piden materia por materia, de a una consulta y solo por las que están a la vista, y se guardan 30 minutos (`libre_cupos_v1`, fuera del respaldo). Verde si hay, rojo si es 0, «···» consultando y «—» si está sin programar, no tiene grupos o el SIA no dio el dato.
+- **Recorrido (app):** elegir A o B solo la marca; el paso lo pasa «Siguiente».

@@ -51,10 +51,26 @@ await Promise.all(Object.entries(disp).flatMap(([d, opt]) => ['dark', 'light'].m
       await espera(p, 1500); nota(await p.locator('#ad-hoja.on').count() === 1, `${n}: mantener presionado abre la tarjeta`);
       nota(await p.evaluate(() => getCombinedState('ED')) === 'approved' && !await p.locator('#status-modal.active').count(), `${n}: mantener presionado no cambia la materia`);
     } else { await p.evaluate(() => pinFocus('ED')); await espera(p, 1200); }
-    await foto('04-conexiones'); await p.keyboard.press('Escape'); await espera(p, 500);
+    await foto('04-conexiones'); if (d === 'cel') nota(await p.evaluate(() => { const r = document.querySelector('.ad-hoja-in').getBoundingClientRect(); return Math.abs(innerHeight - r.bottom) < 2 && r.width === innerWidth; }), `${n}: las conexiones son una hoja pegada abajo`); await p.keyboard.press('Escape'); await espera(p, 500);
   });
   await paso('05-menu', async () => { await p.evaluate(() => scrollTo(0, 0)); await p.locator('.materia[data-id="ED"] .dots-btn').click(); await espera(p, 500); await foto('05-menu'); await p.keyboard.press('Escape'); await espera(p, 300); });
   let i = 6; for (const t of ['calc', 'agrupaciones', 'libre', 'horario', 'info']) { await p.evaluate(x => { scrollTo(0, 0); switchTab(x); }, t); await espera(p, t === 'libre' ? 6000 : 1000); await foto(`${String(i++).padStart(2, '0')}-${t}`); }
+  await paso('15-cupos', async () => { // en celular, los cupos salen en una hoja que sube y se baja con el dedo; en computador, en su ventana
+    await p.evaluate(() => { switchTab('libre'); scrollTo(0, 0); }); await espera(p, 500); await foto('08-libre-cupos');
+    nota(await p.locator('#libre-body .lib-cup').count() > 0 || await p.locator('#libre-body tr').count() === 0, `${n}: la lista de Libre trae la columna de cupos`);
+    // Con grupos de ejemplo, para no depender de que el SIA conteste
+    await p.evaluate(() => { siaCache['1000005'] = { ts: Date.now(), data: { asignatura: { creditos: 4 }, tiposClase: [{ nombre: 'TEÓRICA', grupos: Array.from({ length: 9 }, (_, i) => ({ grupo: 'Grupo ' + (i + 1), cuposDisponibles: i, profesores: ['Profe De Ejemplo'], horarios: [{ dia: 'LUNES', inicio: '07:00', fin: '09:00', ubicaciones: [{ codigo: '401-304' }] }] })) }], resumen: { grupos: 9, gruposConCupo: 8, cuposDisponibles: 36 } } }; switchTab('agrupaciones'); openCuposModal('1000005'); });
+    await espera(p, 120); await foto('15-cupos-subiendo'); await espera(p, 900); await foto('15-cupos');
+    const h = () => p.evaluate(() => { const m = document.getElementById('cupos-modal'), r = m.querySelector('.modal-content').getBoundingClientRect(); return { on: m.classList.contains('active'), hoja: m.classList.contains('hoja'), pie: Math.round(innerHeight - r.bottom), ancho: r.width / innerWidth, y: r.top }; });
+    const q = await h(); nota(q.on && (d === 'cel' ? q.hoja && Math.abs(q.pie) < 2 && q.ancho > .99 && q.y > 20 : !q.hoja && q.y > 20), `${n}: cupos ${d === 'cel' ? 'pegados abajo, de borde a borde' : 'en su ventana'} ${JSON.stringify(q)}`);
+    if (d === 'cel') {
+      const t = await ctx.newCDPSession(p), dedo = async (y0, y1, k) => { await t.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 190, y: y0 }] }); for (let i = 1; i <= k; i++) { await t.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 190, y: y0 + (y1 - y0) * i / k }] }); await espera(p, 25); } await espera(p, 120); };
+      const suelta = () => t.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await dedo(q.y + 40, q.y + 110, 6); await foto('15-cupos-arrastre'); await suelta(); await espera(p, 600); nota((await h()).on, `${n}: un tirón corto no cierra los cupos`);
+      await dedo(500, 250, 6); await suelta(); await espera(p, 500); nota(await p.evaluate(() => document.querySelector('#cupos-modal .modal-content').scrollTop) > 60, `${n}: la hoja se desplaza por dentro`);
+      await dedo(q.y + 40, q.y + 420, 8); await suelta(); await espera(p, 600); nota(!(await h()).on, `${n}: bajando la hoja se cierra`);
+    } else { await p.mouse.click(8, 450); await espera(p, 400); nota(!(await h()).on, `${n}: tocar fuera cierra los cupos`); }
+  });
   await p.evaluate(() => scrollTo(0, 900)); await espera(p, 600); await foto('11-info-abajo');
   await p.evaluate(() => { scrollTo(0, 0); switchTab('malla'); fxOpen(); }); await espera(p, 900); await foto('12-personalizar'); await p.evaluate(() => fxClose()); await espera(p, 400);
   await paso('13-ajustes', async () => { if (await p.locator('#ad-gear').count()) { await p.locator('#ad-gear').click(); await espera(p, 900); await foto('13-ajustes'); await p.keyboard.press('Escape'); await espera(p, 500); nota(!await p.locator('#ad-ajustes.on').count(), `${n}: Ajustes se cierra con Escape`); } });
