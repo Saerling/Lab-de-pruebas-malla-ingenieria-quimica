@@ -1898,7 +1898,7 @@ html:root:root:root .modal-overlay.hoja .modal-content::before { content: none !
 html:root:root:root .modal-overlay.hoja .modal-header { position: sticky; top: 0; z-index: 3; margin: 0 -20px 8px; padding: 26px 20px 12px; border: 0; border-radius: 28px 28px 0 0; background: var(--sheet) !important; touch-action: none; }
 html:root:root:root .modal-overlay.hoja .modal-header::before { content: ''; display: block; position: absolute; inset: 10px auto auto 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: color-mix(in srgb, var(--text) 26%, transparent); }
 @media (prefers-reduced-motion: reduce) { html:root:root:root .modal-overlay.hoja .modal-content { transition: none !important; } }
-#libre-body .lib-cup { text-align: center; white-space: nowrap; color: var(--text-dim); } #libre-body .lib-cup b { font-weight: 600; } #libre-body .lib-cup .hay { color: var(--live, var(--success)); } #libre-body .lib-cup .cero { color: var(--alert, var(--danger)); }
+#libre-body .lib-sin[hidden] { display: none; } #libre-body .lib-espera { letter-spacing: .12em; } #libre-body .lib-cup { text-align: center; white-space: nowrap; color: var(--text-dim); } #libre-body .lib-cup b { font-weight: 600; } #libre-body .lib-cup .hay { color: var(--live, var(--success)); } #libre-body .lib-cup .cero { color: var(--alert, var(--danger)); }
 </style>
 <style id="anden-web">
 /* ===== «Andén» para la web (v18, diseño del 23 dic): lo de la app Mallas y la filosofía de diseño, encima de la página de siempre =====
@@ -3407,6 +3407,7 @@ function switchTab(tab) {
             const a = libreView[+tr.dataset.i], td = tr.querySelector('.lib-cup'); if (!a || !td) return;
             const n = a.sinProgramar ? -1 : libreCupo(a.codigo); if (td.dataset.n === String(n)) return;
             td.dataset.n = n; td.innerHTML = libreCupoTxt(n);
+            const s = tr.querySelector('.lib-sin'); if (s) s.hidden = n !== -3;
         });
         if (window.libreCuposAviso) libreCuposAviso();
     }
@@ -3466,7 +3467,7 @@ function switchTab(tab) {
         const rows = libreView.slice(0, libreShown).map((a, i) => `
             <tr style="cursor:pointer;" data-i="${i}" title="Ver grupos y cupos">
                 <td>${siaEsc(a.codigo)}</td>
-                <td>${siaEsc(a.nombre)}&nbsp;<span class="ico-sia" aria-hidden="true">📊</span>${a.sinProgramar ? ' <span class="libre-tag">sin programar</span>' : ''}</td>
+                <td>${siaEsc(a.nombre)}&nbsp;<span class="ico-sia" aria-hidden="true">📊</span>${a.sinProgramar ? ' <span class="libre-tag">sin programar</span>' : ` <span class="libre-tag lib-sin" ${libreCupo(a.codigo) === -3 ? '' : 'hidden'}>sin grupos</span>`}</td>
                 <td style="text-align:center;">${siaEsc(a.creditos ?? '')}</td>
                 <td class="lib-cup" data-n="${a.sinProgramar ? -1 : libreCupo(a.codigo)}">${libreCupoTxt(a.sinProgramar ? -1 : libreCupo(a.codigo))}</td>
             </tr>`).join('');
