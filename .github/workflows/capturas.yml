@@ -17,9 +17,10 @@ jobs:
       - run: npm i --no-save --silent playwright-core@1.56.1
       - name: Probar y capturar
         run: |
-          node pruebas/capturas.mjs salida/despues & P=$!
+          node pruebas/capturas.mjs salida/despues && R=0 || R=1
+          node pruebas/elegir.mjs salida/despues || R=1
           if git log -1 --format=%B | grep -q '\[antes\]'; then git fetch -q --depth 1 origin a43203b && git show a43203b:index.html > antes.html && node pruebas/capturas.mjs salida/antes antes.html > /dev/null; fi
-          wait $P
+          exit $R
       - name: Guardar en la rama «capturas»
         if: always() && matrix.vuelta == 1
         run: |

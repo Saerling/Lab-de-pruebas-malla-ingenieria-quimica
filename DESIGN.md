@@ -101,3 +101,11 @@ Pedido de Juan sobre la 0.1.125. Si algo de arriba lo contradice («nada sube de
 - En la página, las ventanas con `data-hoja` toman la clase `hoja` en celular y dentro de la app (`#hojas` y `#hojas-js`, compartidos). Cuando llega lo que se consultaba, la hoja crece desde donde estaba.
 - **Cupos en Libre:** columna al lado de los créditos. El catálogo del SIA no los trae: se piden materia por materia, de a una consulta y solo por las que están a la vista, y se guardan 30 minutos (`libre_cupos_v1`, fuera del respaldo). Verde si hay, rojo si es 0, «···» consultando y «—» si está sin programar, no tiene grupos o el SIA no dio el dato.
 - **Recorrido (app):** elegir A o B solo la marca; el paso lo pasa «Siguiente».
+
+## v21 · Cambiar de carrera en una hoja y la lupa que se estira (27 dic)
+Las dos formas las escogió Juan entre tres de cada una. Si algo de arriba lo contradice, manda esta sección.
+- **Cambiar de carrera:** el nombre, Ajustes, Info y la búsqueda abren la misma hoja con las nueve. La que tocas se llena de luz desde tu dedo, la malla vieja sale por la izquierda, el nombre rueda en su sitio y la nueva entra por la derecha. La portada grande queda solo para la primera visita.
+- **Doble titulación:** en la misma hoja. Primero la principal (ya viene la tuya), luego la segunda con cuántas materias comparten, y antes de entrar «Tu camino» con sus cifras y sus seis pasos (`PROG.dtCamino` da los datos y `PROG.dtPasos` los dibuja).
+- **Buscar:** la lupa se alarga en su sitio hasta ser el campo y los resultados crecen desde ahí: hacia arriba en celular, hacia abajo en computador. Con el teclado abierto, el campo queda encima. La equis primero borra y luego cierra. Ctrl K, flechas, Enter y Escape siguen igual.
+- La app dibuja las dos con lo que le da la página (`carreras`, `camino` y `buscar` en el puente).
+- Se prueba con `pruebas/elegir.mjs`.
