@@ -2674,7 +2674,7 @@ html .materia.status-failed, html .materia.failed { background: rgba(74,28,32,.9
     </div>
 </div>
 
-<div class="modal-overlay" id="resenas-modal" data-hoja onclick="if(event.target===this)closeResenas()">
+<div class="modal-overlay" id="resenas-modal" data-hoja onclick="if(event.target===this&&!Array.from(this.querySelectorAll('textarea')).some(t=>t.value.trim()))closeResenas()">
     <div class="modal-content" style="max-width: 460px; max-height: 88vh; overflow-y: auto;">
         <div class="modal-header">
             <h2 id="resenas-title">Reseñas</h2>
@@ -3340,7 +3340,7 @@ function switchTab(tab) {
 
         libreData = null; libreCuposVista = [];
         // «Actualizar» también vuelve a preguntar los cupos de esta lista
-        if (force) { Object.keys(libreCupos).forEach(k => { if (k.indexOf(fuente + '|') === 0) delete libreCupos[k]; }); libreCuposHasta = 0; libreCuposFallos = 0; }
+        if (force) { Object.keys(libreCupos).forEach(k => { if (k.indexOf(fuente + '|') === 0) delete libreCupos[k]; }); libreCuposHasta = 0; libreCuposFallos = 0; Object.keys(libreCuposMal).forEach(k => delete libreCuposMal[k]); }
         document.getElementById('libre-body').innerHTML = '';
         const t0 = Date.now();
         const paint = () => { if (seq === libreSeq) libreStatus(`<span class="orb-load"><thinking-orb state="searching connecting working weaving solving" size="64" k="libre"></thinking-orb></span><span class="shimmer">Consultando el catálogo del SIA... ${Math.floor((Date.now() - t0) / 1000)}s</span><br><span style="font-size:0.72rem;">Puede tardar un poco la primera vez.</span>`); };
@@ -3385,7 +3385,7 @@ function switchTab(tab) {
     // detalle que se abre al tocarla). Va de a una consulta y solo por las que tienes a la vista; se guardan media hora.
     // Estado de cada una: número de cupos, o -1 sin preguntar, -2 preguntando, -3 no hay grupos, -4 el SIA no dio el dato.
     const LIBRE_CUPOS_LS = 'libre_cupos_v1', LIBRE_CUPOS_MS = 30 * 60 * 1000;   // sin el prefijo de los datos tuyos: no viaja en el respaldo
-    let libreCupos = {}, libreCuposVista = [], libreCuposPide = '', libreCuposFallos = 0, libreCuposHasta = 0, libreCuposVuelve = 0;
+    let libreCupos = {}, libreCuposVista = [], libreCuposPide = '', libreCuposFallos = 0, libreCuposHasta = 0, libreCuposVuelve = 0; const libreCuposMal = {};
     try { libreCupos = JSON.parse(localStorage.getItem(LIBRE_CUPOS_LS) || '{}') || {}; Object.keys(libreCupos).forEach(k => { if (!libreCupos[k] || Date.now() - libreCupos[k][1] > LIBRE_CUPOS_MS) delete libreCupos[k]; }); } catch (e) { libreCupos = {}; }
     const libreCupoK = (fuente, codigo) => fuente + '|' + codigo;
     function libreCupo(codigo, fuente) {
@@ -3418,20 +3418,22 @@ function switchTab(tab) {
         clearTimeout(libreCuposVuelve);
         if (Date.now() < libreCuposHasta) { libreCuposVuelve = setTimeout(libreCuposSigue, libreCuposHasta - Date.now() + 50); return; }
         const fuente = libreFuente(), prog = new Set(libreData.asignaturas.filter(a => !a.sinProgramar).map(a => String(a.codigo)));
-        const codigo = libreCuposVista.find(c => prog.has(String(c)) && libreCupo(c, fuente) < 0 && libreCupo(c, fuente) > -3);
+        // La que acaba de fallar pasa al final, para que no deje esperando a las demás
+        const malas = c => libreCuposMal[libreCupoK(fuente, c)] || 0;
+        const codigo = libreCuposVista.filter(c => prog.has(String(c)) && libreCupo(c, fuente) < 0 && libreCupo(c, fuente) > -3).sort((a, b) => malas(a) - malas(b))[0];
         if (!codigo) return;
-        libreCuposPide = libreCupoK(fuente, codigo); libreCuposPinta();
+        const pedida = libreCuposPide = libreCupoK(fuente, codigo); libreCuposPinta();
         let mal = false;
         try {
             const res = await fetchWithTimeout(`${SIA_API}/libre/grupos?${fuente}&codigo=${encodeURIComponent(codigo)}`, 70000);
             const j = await res.json().catch(() => null), item = j && Array.isArray(j.resultados) ? j.resultados[0] : null;
             if (res.ok && item && !item.error) { siaCache['libre:' + fuente + '|' + codigo] = { data: item, ts: Date.now() }; libreCuposFallos = 0; libreCuposPide = ''; libreCupoGuarda(fuente, codigo, item); }
             else if (item && item.error && (item.status || 502) < 500) { libreCuposPide = ''; libreCupoGuarda(fuente, codigo, null); }
-            else { mal = true; if (res.status === 429) libreCuposFallos = 3; }
+            else { mal = true; if (res.status === 429) libreCuposFallos = 4; }
         } catch (e) { mal = true; }
         libreCuposPide = '';
         // Si el SIA falla, se le da un respiro cada vez más largo antes de insistir
-        if (mal) { libreCuposFallos++; libreCuposHasta = Date.now() + Math.min(10 * 60000, 15000 * Math.pow(3, libreCuposFallos - 1)); libreCuposPinta(); }
+        if (mal) { libreCuposFallos++; libreCuposHasta = Date.now() + Math.min(10 * 60000, 5000 * Math.pow(3, libreCuposFallos - 1)); if ((libreCuposMal[pedida] = (libreCuposMal[pedida] || 0) + 1) >= 4) { delete libreCuposMal[pedida]; libreCupoGuarda(fuente, codigo, null); } else libreCuposPinta(); } else delete libreCuposMal[pedida];
         libreCuposSigue();
     }
     document.addEventListener('visibilitychange', () => libreCuposSigue());
