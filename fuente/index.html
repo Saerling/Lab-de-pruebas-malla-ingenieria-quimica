@@ -1542,9 +1542,13 @@ html.ld-desde-app .kpi, html.landing .kpi { animation: none; }
     P.doble = null;
     try { var dt = JSON.parse(RAWGET.call(localStorage, 'mallas_doble') || 'null'); if (dt && dt.p && dt.s && dt.p !== dt.s && (dt.p === 'quimica' || M[dt.p]) && (dt.s === 'quimica' || M[dt.s])) P.doble = dt; } catch (e) {}
     // Camino de la doble titulación (Acuerdo 008 de 2008, arts. 47-48; Acuerdo 155 de 2014 del CSU)
+    P.llevas = function (dp, ds) {        // créditos ya hechos de la segunda: los aprobados allá más las comunes aprobadas en la principal
+        var apP = P.aprobadas(dp), apS = P.aprobadas(ds), l = P.comunes ? P.comunes(dp, ds).lista : [];
+        return P.avance(ds).cr + l.filter(function (x) { return apP[x.a] && !apS[x.b]; }).reduce(function (t, x) { return t + x.c; }, 0);
+    };
     P.dtCamino = function (dp, ds) {      // los datos: los usa la hoja de «Cambiar de carrera», y dtPasos los dibuja en Info
         var avP = P.avance(dp), totS = P.avance(ds).total, c = P.comunes ? P.comunes(dp, ds) : { n: 0, cr: 0, lista: [] };
-        var apP = P.aprobadas(dp), crYa = c.lista.filter(function (x) { return apP[x.a]; }).reduce(function (t, x) { return t + x.c; }, 0);
+        var crYa = P.llevas(dp, ds);
         var meta = Math.ceil(avP.total * 0.4), ok = avP.cr >= meta, pct = Math.min(100, Math.round(avP.cr / meta * 100));
         var corto = P.corto;
         var pasos = [
@@ -1559,7 +1563,7 @@ html.ld-desde-app .kpi, html.landing .kpi { animation: none; }
             { e: '🏛️', t: 'El Consejo de Sede formaliza', s: 'Antes de recibir tu primer título',
               d: 'La admisión y ubicación en el segundo plan se formaliza ante el Consejo de Sede antes del primer grado. Conservas tu historia académica, sin nuevas reservas de cupo automáticas.' },
             { e: '🎓', t: 'Termina y gradúate dos veces', s: '~' + Math.max(0, totS - crYa) + ' créditos por hacer en ' + corto(ds),
-              d: 'Cursas lo que falte del segundo plan. Ya llevas ' + crYa + ' créditos de materias en común aprobadas en ' + corto(dp) + '.' }
+              d: 'Cursas lo que falte del segundo plan. Ya llevas ' + crYa + ' créditos, contando lo que tiene en común con ' + corto(dp) + '.' }
         ];
         var cur = ok ? 1 : 0;
         pasos.forEach(function (x, i) { x.st = i < cur ? 'done' : i === cur ? 'cur' : 'next'; });
@@ -2326,7 +2330,7 @@ html .materia.status-failed, html .materia.failed { background: rgba(74,28,32,.9
 /* --- Cambiar de carrera: una hoja con las nueve, y en doble titulación «Tu camino» --- */
 html.mt-lado body { overflow-x: clip; } html.mt-lado .view-section.active { animation: mtLado .52s var(--e-out) both; } @keyframes mtLado { from { opacity: 0; transform: translateX(16vw); } }
 #prog-title em { font-style: italic; color: var(--ac); } #cam { font: 400 .9375rem/1.45 var(--ui); color: var(--text); padding-top: 4px; }
-.cam-seg { display: flex; background: var(--chip); border-radius: 999px; padding: 4px; } .cam-seg button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--text); font: 500 .9375rem/1 var(--ui); cursor: pointer; } .cam-seg button[aria-checked="true"] { background: var(--text); color: var(--bg); }
+.cam-seg { display: flex; background: var(--chip); border-radius: 999px; padding: 4px; } .cam-seg button { flex: 1; min-height: 48px; border: 0; border-radius: 999px; background: none; color: var(--text); font: 500 .9375rem/1 var(--ui); cursor: pointer; } .cam-seg button[aria-checked="true"] { background: var(--text); color: var(--bg); }
 .cam-ayuda { margin: 12px 4px 0; color: var(--text-dim); } .cam-l { display: grid; gap: 2px; margin-top: 10px; }
 .cam-f { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; text-align: left; border: 0; border-radius: 16px; background: none; color: var(--text); padding: 10px 14px; font: inherit; cursor: pointer; } .cam-f.on { background: var(--chip); }
 .cam-f::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--verde, #0c7d52) var(--luz) center/100% 100%; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); } .cam-f.va::before { clip-path: circle(120% at var(--x, 50%) var(--y, 50%)); transition: clip-path .46s var(--e-out); } .cam-f.va, .cam-f.va small { color: #fff; }
@@ -6030,8 +6034,8 @@ infoLinksRender();
         if (modoDoble() && DT.p && DT.s) abrirHoja(); else sheet.classList.remove('open');
     }
     function abrirHoja() {
-        var c = comunes(DT.p, DT.s), apP = PROG.aprobadas(DT.p), totS = PROG.avance(DT.s).total, avP = PROG.avance(DT.p);
-        var ya = c.lista.filter(function (x) { return apP[x.a]; }), crYa = ya.reduce(function (t, x) { return t + x.c; }, 0);
+        var c = comunes(DT.p, DT.s), totS = PROG.avance(DT.s).total, avP = PROG.avance(DT.p);
+        var crYa = PROG.llevas(DT.p, DT.s);
         document.getElementById('ld-sheet-t').textContent = PROG.corto(DT.p) + ' + ' + PROG.corto(DT.s);
         document.getElementById('ld-sheet-stats').innerHTML =
             '<div><b>' + c.n + '</b><span>materias en común (' + c.cr + ' cr.)</span></div>' +
@@ -7324,8 +7328,9 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     if (v._vuelve && v._vuelve.isConnected && v._vuelve.focus) v._vuelve.focus({ preventScroll: true });
   }
   addEventListener('keydown', function (e) {
-    if ($('fx-cmd').classList.contains('on')) { if (e.key === 'Escape') { e.stopPropagation(); fxCmd(false); } return; }                // la paleta va encima y se cierra sola
+    if ($('fx-cmd').classList.contains('on')) { if (e.key === 'Escape') { e.stopPropagation(); fxCmd(false); } else if (e.key === 'Tab') trampa(e, $('fx-cmd')); return; }                // la paleta va encima y se cierra sola
     if (H.classList.contains('ad-recorrido')) { if (e.key === 'Escape') { e.stopPropagation(); finRecorrido(); } else if (e.key === 'ArrowRight') avanza(1); else if (e.key === 'ArrowLeft') avanza(-1); if (e.key === 'Tab') trampa(e, $('ad-rec')); return; }
+    if (e.key === 'Tab' && $('prog-modal').classList.contains('active')) { trampa(e, $('prog-modal')); return; }
     var v = abiertos[abiertos.length - 1]; if (!v) return;
     if (e.key === 'Escape') { e.stopPropagation(); cerrar(v); } else if (e.key === 'Tab') trampa(e, v);
   }, true);
@@ -7434,6 +7439,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     C.va = true; vibra('guardar'); var r = b.getBoundingClientRect(); b.style.setProperty('--x', (e && e.clientX ? e.clientX - r.left : r.width / 2) + 'px'); b.style.setProperty('--y', (e && e.clientY ? e.clientY - r.top : r.height / 2) + 'px'); b.classList.add('va');
     setTimeout(function () { closeProgramas(); setTimeout(function () { camIr(k, s); }, quieto() ? 0 : 120); }, quieto() ? 0 : 360);
   }
+  $('cam').addEventListener('keydown', function (e) { if (/^Arrow(Left|Right)$/.test(e.key) && e.target.dataset.modo) { e.preventDefault(); $('cam').querySelector('[data-modo]:not([data-modo="' + C.modo + '"])').click(); } });
   $('cam').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || C.va) return; var foco = function (q) { var x = $('cam').querySelector(q); if (x) x.focus({ preventScroll: true }); }, sube = function () { cam.querySelector('.modal-content').scrollTop = 0; };
     if (b.dataset.modo) { if (b.dataset.modo === C.modo) return; C.modo = b.dataset.modo; if (C.modo === 'doble' && !C.p) C.p = PROG.id; C.lista = !(C.p && C.s); vibra('elegir'); if (window.gtag) gtag('event', 'doble_modo', { modo: C.modo }); camPinta(); foco('[data-modo="' + C.modo + '"]'); return; }
@@ -7455,18 +7461,18 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
 
   /* ---------- Buscar: la lupa se estira ---------- */
   (function () {
-    var cmd = $('fx-cmd'), box = cmd.querySelector('.fx-cmd-box'), pil = cmd.querySelector('.fx-cmd-in'), q = $('fx-cmd-q'), lis = $('fx-cmd-list'), pan = document.createElement('div'), x = document.createElement('button'), vv = window.visualViewport, t = 0, d = 0;
+    var cmd = $('fx-cmd'), box = cmd.querySelector('.fx-cmd-box'), pil = cmd.querySelector('.fx-cmd-in'), q = $('fx-cmd-q'), lis = $('fx-cmd-list'), pan = document.createElement('div'), x = document.createElement('button'), vv = window.visualViewport, t = 0, d = 0, ancho = 0;
     pan.className = 'lupa-p'; box.appendChild(pan); pan.appendChild(lis); pan.appendChild(box.querySelector('.fx-cmd-foot')); x.type = 'button'; x.className = 'lupa-x'; x.setAttribute('aria-label', 'Cerrar la búsqueda'); x.innerHTML = svg('cerrar'); pil.appendChild(x); q.setAttribute('aria-label', 'Busca una materia, pestaña o acción'); q.placeholder = 'Materia, pestaña o acción';
     x.onclick = function () { if (q.value) { q.value = ''; q.dispatchEvent(new Event('input')); q.focus(); } else fxCmd(false); }; q.addEventListener('input', function () { x.setAttribute('aria-label', q.value ? 'Borrar' : 'Cerrar la búsqueda'); lis.scrollTop = 0; });
     box.addEventListener('click', function (e) { if (e.target === box) fxCmd(false); });
     function pon(k, v) { cmd.style.setProperty(k, v); }
-    function mide() {
+    function mide() { ancho = innerWidth;
       var r = $('ad-lupa').getBoundingClientRect(), ab = celular() && r.width > 0, h = r.width ? Math.max(48, r.height) : 52, w = ab ? innerWidth - 24 : Math.min(560, (r.width ? r.right : innerWidth) - 24);
       cmd.classList.toggle('abajo', ab); cmd.classList.toggle('arriba', !ab); d = w - h;
       pon('--lx', (r.width ? r.right - w : (innerWidth - w) / 2) + 'px'); pon('--lw', w + 'px'); pon('--lh', h + 'px'); pon('--ly', (ab ? innerHeight - r.bottom : r.width ? r.top - (h - r.height) / 2 : 72) + 'px'); teclado();
     }
     function teclado() { if (!vv) return; pon('--kb', Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) + 'px'); pon('--vv', Math.round(vv.height) + 'px'); }   // el campo queda encima del teclado del celular
-    if (vv) ['resize', 'scroll'].forEach(function (n) { vv.addEventListener(n, function () { if (cmd.classList.contains('on')) teclado(); }); }); addEventListener('resize', function () { if (cmd.classList.contains('on') && !celular()) mide(); });
+    if (vv) ['resize', 'scroll'].forEach(function (n) { vv.addEventListener(n, function () { if (cmd.classList.contains('on')) teclado(); }); }); addEventListener('resize', function () { if (cmd.classList.contains('on') && innerWidth !== ancho) mide(); });
     function quita() { [pil, pan].concat([].slice.call(pil.children), [].slice.call(lis.children)).forEach(function (n) { if (n.getAnimations) n.getAnimations().forEach(function (a) { a.cancel(); }); }); }
     window.lupaEstira = {
       entra: function () {
