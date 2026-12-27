@@ -1184,7 +1184,7 @@ button.prog-item { width: 100%; cursor: pointer; transition: transform 0.43s var
 button.prog-item:hover { background: var(--surface-2); }
 button.prog-item:active { transform: scale(0.98); }
 .prog-item .prog-tag.wip { background: var(--warning-soft); color: var(--warning); }
-@media (min-width: 720px) { #prog-modal .modal-content { max-width: 720px !important; } .prog-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 720px) { #prog-modal .modal-content { max-width: 560px !important; } .prog-list { grid-template-columns: 1fr 1fr; } }
 
 /* ===== v10 · Planificar: arma tu propio orden de semestres ===== */
 .sem-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -2338,7 +2338,7 @@ html.mt-lado body { overflow-x: clip; } html.mt-lado .view-section.active { anim
 .cam-c { font: 400 1.75rem/1.1 var(--serif); margin: 26px 0 8px; color: var(--text); } #cam .dtp-src { color: var(--text-dim); font-size: .8125rem; }
 
 /* --- Buscar: la lupa se estira en su sitio y los resultados crecen desde ahí --- */
-html #fx-cmd { padding: 0; } html #fx-cmd.on { display: block; animation: adVelo .2s ease both; } html #fx-cmd.sale { animation: adVeloSale .24s ease both; pointer-events: none; } html.ad-busca #ad-lupa { visibility: hidden; }
+html #fx-cmd { padding: 0; } html #fx-cmd.on, html #fx-cmd.sale { display: block; } html #fx-cmd.on { animation: adVelo .2s ease both; } html #fx-cmd.sale { animation: adVeloSale .24s ease both; pointer-events: none; } html.ad-busca #ad-lupa { visibility: hidden; }
 html #fx-cmd .fx-cmd-box { position: static; width: auto; max-height: none; overflow: visible; background: none; border: 0; box-shadow: none; border-radius: 0; animation: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 html #fx-cmd .fx-cmd-in { position: fixed; left: var(--lx); width: var(--lw); height: var(--lh); padding: 0 6px 0 calc((var(--lh) - 22px) / 2); gap: 12px; border: 0; border-radius: 999px; background: var(--sheet); box-shadow: 0 0 0 1px var(--mate-line), 0 8px 24px rgba(0,0,0,.28); transition: bottom .26s var(--e-out); }
 html #fx-cmd .fx-cmd-in > span:first-child { flex: none; display: grid; place-items: center; width: 22px; } .lupa-x { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; position: relative; } .lupa-x::after { content: ''; position: absolute; inset: -6px -4px; } .lupa-x:hover { background: var(--chip); } .lupa-x .ad-ic { width: 18px; height: 18px; }
@@ -6596,7 +6596,7 @@ infoLinksRender();
         if (v == null) v = !cmd.classList.contains('on');
         if (v && !on('cmdk')) return;
         const L = window.lupaEstira;   // en la página, la lupa se estira hasta ser el campo (la app trae la suya)
-        if (!v && L && cmd.classList.contains('on')) { L.sale(() => cmd.classList.remove('on')); return; }
+        if (!v && L) { if (cmd.classList.contains('on')) { cmd.classList.remove('on'); L.sale(); } return; }
         cmd.classList.toggle('on', v);
         if (v) { cq.value = ''; cSel = 0; cmdRender(); if (L) L.entra(); setTimeout(() => cq.focus({ preventScroll: true }), 30); }
     }
@@ -7446,7 +7446,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   var portada0 = window.openLanding, cierra0 = window.closeLanding;
   window.openLanding = function (desdeApp) {
     if (!desdeApp || PROG.primera) return portada0.apply(this, arguments);
-    var D = PROG.doble; C.modo = D ? 'doble' : 'una'; C.p = D ? D.p : null; C.s = D ? D.s : null; C.lista = !D; C.va = false; C.vuelve = document.activeElement;
+    var D = PROG.doble; C.modo = D ? 'doble' : 'una'; C.p = D ? D.p : null; C.s = D ? D.s : null; C.lista = !D; C.va = false; C.vuelve = document.activeElement === document.body ? $('prog-chip') : document.activeElement;
     camPinta(); cam.classList.add('active'); setTimeout(function () { var x = cam.querySelector('.cam-f.on, [data-cam="entrar"]') || cam.querySelector('button'); if (x) x.focus({ preventScroll: true }); }, 60); if (window.gtag) gtag('event', 'abrir_portada');
   };
   window.openProgramas = function () { openLanding(true); };
@@ -7476,8 +7476,8 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
         op(q, [{ opacity: 0 }, { opacity: 1 }], 200, 170); op(x, [{ opacity: 0, transform: 'rotate(-90deg)' }, { opacity: 1, transform: 'none' }], 260, 200); op(pan, [{ opacity: 0, transform: 'scale(.92, .6)' }, { opacity: 1, transform: 'none' }], 420, 80);
         for (var i = 0; i < n; i++) op(fs[i], [{ opacity: 0, transform: 'translateY(' + (ab ? 16 : -12) + 'px)' }, { opacity: 1, transform: 'none' }], 300, 120 + (ab ? n - i : i) * 24);
       },
-      sale: function (fin) {
-        if (cmd.classList.contains('sale')) return; var ya = function () { cmd.classList.remove('sale'); H.classList.remove('ad-busca'); quita(); fin(); }; if (document.activeElement === q || document.activeElement === x) $('ad-lupa').focus({ preventScroll: true }); if (quieto() || !pil.animate) { ya(); return; }
+      sale: function () {
+        var ya = function () { cmd.classList.remove('sale'); H.classList.remove('ad-busca'); quita(); if (document.activeElement === document.body) $('ad-lupa').focus({ preventScroll: true }); }; if (cmd.contains(document.activeElement)) document.activeElement.blur(); if (quieto() || !pil.animate) { ya(); return; }
         cmd.classList.add('sale'); quita(); var o = { duration: 240, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }; pil.animate([{ clipPath: 'inset(0 0 0 0px round 99px)' }, { clipPath: 'inset(0 0 0 ' + d + 'px round 99px)' }], o); pil.firstElementChild.animate([{ transform: 'none' }, { transform: 'translateX(' + d + 'px)' }], o);
         [q, x].forEach(function (n) { n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' }); }); pan.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96, .8)' }], { duration: 160, easing: SUAVE, fill: 'forwards' }); t = setTimeout(ya, 240);
       }
