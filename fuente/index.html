@@ -2477,8 +2477,20 @@ html .cal-nav { width: 42px; height: 42px; border-radius: 50%; border: 0; backgr
 }
 @media (max-width: 379px) { html .tab-btn.active { padding: 0 10px; } html .mt-actions > #links-toggle { font-size: .84375rem !important; } html .mt-actions > #plan-toggle { font-size: .84375rem !important; } }
 @media (pointer: coarse) { html .ad-esf::after { inset: -4px; } html #malla-view .leyenda-item { min-height: 44px; } html .hor-planes { height: 56px; } html:root:root .hor-plan { height: 48px; } }
+/* --- v22, retoques --- */
+html .sem-header { flex-wrap: nowrap; } html .sem-header > * { white-space: nowrap; } html .cal-day:not(.ev):not(.today) { background: none; } .wk-strip { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: auto !important; }
+html :is(#agrupaciones-view .agr-table, #libre-body) td { border: 0 !important; } html .hor-block:not(.conf) { background-color: var(--verde) !important; } #horario-view .ad-hero, #calc-view .ad-hero { width: 100%; }
+html.fxo-spot :is(.materia, .kpi, .agrupacion-card, .stat-box, .hor-g, .respaldo)::before { background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--text) 4%, transparent), transparent 70%); }
+html:root:root .materia-row :is(select, input[readonly]) { background: none !important; padding: 0 !important; } html:root:root .materia-row input[type="number"] { padding: 0; appearance: textfield; -moz-appearance: textfield; } .materia-row input::-webkit-inner-spin-button { appearance: none; -webkit-appearance: none; margin: 0; } html:root:root .materia-row input[readonly] { text-align: right; } .materia-row .cr-u { margin-left: -4px; }
+html #semestres-container .sem-title { flex-wrap: nowrap; } html .sem-title .papi-semestre { margin-left: auto; } html .stat-box { font: 450 .9375rem/1.3 var(--ui); } html .stat-box:first-child .stat-val { line-height: .82; margin: 0 0 10px; } html .stat-box:last-child { text-align: right; }
+html .calc-container > .semestre-block { padding: 14px 18px; } html .calc-container > .semestre-block > .sem-title { flex-wrap: nowrap; margin: 0; font: 600 .9375rem/1.3 var(--ui); } .sem-title small { display: block; margin-top: 2px; font: 400 .84375rem/1.35 var(--ui); color: var(--text-dim); } .niv-si { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media screen and (max-width: 760px) {
+  #plan-info { flex-basis: auto !important; } #plan-info:empty { display: none; } html .mt-actions:has(#plan-reset:not([hidden]), #plan-info:not(:empty)) { flex-wrap: wrap; } html .mt-actions > :is(#plan-toggle, #links-toggle) { flex: 0 1 auto; overflow: hidden; }
+  html #horario-view .hor-tools { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; align-items: center; gap: 10px 8px; } html #horario-view .hor-planes { grid-column: 1 / -1; position: sticky; left: 16px; width: calc(100vw - 32px) !important; display: flex; } html #horario-view .hor-planes > .hor-plan { flex: 1 1 0; } #horario-view .hor-tools #hor-resumen { order: 9; }
+  html .hor-grid { min-width: 0; grid-template-columns: 40px repeat(6, calc((100% - 40px) / 5)); } html .hor-block { padding: 6px 4px 4px 9px !important; font: 500 .625rem/1.3 var(--mn); hyphens: auto; } html .hor-block b { font: 600 .6875rem/1.2 var(--ui); margin-bottom: 2px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .hb-g, .hb-h { display: none; }
+}
 @media print { #ad-div, .ad-mapi { display: none !important; } html body { background: #fff !important; }
-  html:root:root:root { color-scheme: light; --bg: #fff; --surface: #fff; --surface-2: #f4f4f4; --sheet: #fff; --sheet-2: #f4f4f4; --text: #000; --text-dim: #333; --faint: #444; --border: #bbb; --line: #999; --chip: #eee; --chip-2: #ddd; } html .ad-dia.hoy b { background: none; color: #000; font-weight: 700; } #horario-view.active { display: block; } #horario-view > :is(.hor-buscar, .hor-tools), #horario-view .hor-planes { display: none !important; } }
+  html:root:root:root:root:root { color-scheme: light; --bg: #fff; --surface: #fff; --surface-2: #f4f4f4; --sheet: #fff; --sheet-2: #f4f4f4; --text: #000; --text-dim: #333; --faint: #444; --border: #bbb; --line: #999; --chip: #eee; --chip-2: #ddd; } html .ad-dia.hoy b { background: none; color: #000; font-weight: 700; } #horario-view.active { display: block; } #horario-view > :is(.hor-buscar, .hor-tools), #horario-view .hor-planes { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .ad-mapi i, .ad-regla .yo, .ad-av i::before { transition: none !important; } html.ad-entra body > * { animation: none !important; } }
 </style>
 <script>/* la app Mallas trae su propio estilo: ahí esta capa no aplica */ if (document.documentElement.hasAttribute('data-app')) document.getElementById('anden-web').remove();</script>
@@ -2589,9 +2601,9 @@ html .cal-nav { width: 42px; height: 42px; border-radius: 50%; border: 0; backgr
 
         <div class="semestre-block" style="border-color: var(--warning);">
             <div class="sem-title">
-                <span>¿Te tocó hacer nivelación?</span>
+                <span>¿Te tocó hacer nivelación?<small>Cuenta como Semestre 0 en la malla</small></span>
                 <label style="cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--text);">
-                    <input type="checkbox" id="nivelacion-toggle" onchange="toggleNivelacion(this)" style="width: auto; cursor: pointer; accent-color: var(--warning);"> Sí, cursé nivelación
+                    <input type="checkbox" id="nivelacion-toggle" onchange="toggleNivelacion(this)" style="width: auto; cursor: pointer; accent-color: var(--warning);"> <span class="niv-si">Sí, cursé nivelación</span>
                 </label>
             </div>
             <div id="nivelacion-container" style="display: none; margin-top: 15px;">
@@ -2610,9 +2622,9 @@ html .cal-nav { width: 42px; height: 42px; border-radius: 50%; border: 0; backgr
 <!-- VISTA 3: PROGRAMA POR AGRUPACIONES -->
 <div id="agrupaciones-view" class="view-section">
     <div class="leyenda" style="max-width: 1200px; margin: 0 auto 20px auto; background: var(--surface);">
-        <div class="leyenda-item"><div class="color-box" style="background: var(--color-fundamentacion);"></div> COMPONENTE DE FUNDAMENTACIÓN</div>
-        <div class="leyenda-item"><div class="color-box" style="background: var(--color-disciplinar);"></div> COMPONENTE DE FORMACIÓN PROFESIONAL O DISCIPLINAR</div>
-        <div class="leyenda-item"><div class="color-box" style="background: rgba(255, 255, 255, 0.15);"></div> ASIGNATURA OBLIGATORIA</div>
+        <div class="leyenda-item"><div class="color-box" style="background: var(--color-fundamentacion);"></div> Fundamentación</div>
+        <div class="leyenda-item"><div class="color-box" style="background: var(--color-disciplinar);"></div> Disciplinar</div>
+        <div class="leyenda-item"><div class="color-box" style="background: rgba(255, 255, 255, 0.15);"></div> Obligatoria</div>
     </div>
     
     <div class="agrupaciones-container" id="agrupaciones-container">
@@ -4235,7 +4247,7 @@ window.addEventListener('scroll', closeMateriaMenu, true);
             });
             const papi = semCreds > 0 ? (semPuntos / semCreds).toFixed(2) : "0.00";
             const el = document.getElementById(`papi-${s.id}`);
-            if(el) el.innerText = `PAPI Semestral: ${papi}`;
+            if(el) el.innerText = `PAPI ${papi}`;
         });
         const papa = totalCreds > 0 ? (totalPuntos / totalCreds).toFixed(2) : "0.00";
         window._papa = totalCreds > 0 ? +papa : null; if (window.kpiRender) kpiRender();
@@ -4261,7 +4273,7 @@ window.addEventListener('scroll', closeMateriaMenu, true);
                     <span>Semestre ${sIdx + 1} 
                         <button onclick="deleteSemestre(${s.id})" style="background:none; color:var(--danger); padding:0; margin-left:15px; font-size:0.8rem;">(Eliminar)</button>
                     </span>
-                    <span id="papi-${s.id}" class="papi-semestre">PAPI Semestral: 0.00</span>
+                    <span id="papi-${s.id}" class="papi-semestre">PAPI 0.00</span>
                 </div>
                 <div class="materias-list" id="list-${s.id}"></div>
                 <button class="btn-add-mat" onclick="addMateria(${s.id})">+ Agregar Materia</button>
@@ -4735,7 +4747,7 @@ function renderHorario() {
             <div class="hor-block ${conf.has(h.key) ? 'conf' : ''}" style="top:${(x.s / 60 - h0) * HOR_PX}px; height:${(x.e - x.s) / 60 * HOR_PX - 2}px; background-color:${horColor(h.codigo)}; --hc:${horColor(h.codigo)};"
                  title="${siaEsc(h.nombre)} · ${siaEsc(h.grupo)}&#10;${horFmt(x.s)}–${horFmt(x.e)}&#10;${siaEsc(h.profes)}">
                 <span class="hor-x" title="Quitar del horario" onclick="horQuitar('${siaEsc(h.key)}')">×</span>
-                <b>${siaEsc(h.nombre)}</b>${siaEsc(h.grupo)}${x.salon ? ' · ' + siaEsc(x.salon) : ''}<br>${horFmt(x.s)}–${horFmt(x.e)}
+                <b>${siaEsc(h.nombre)}</b><span class="hb-g">${siaEsc(h.grupo)}${x.salon ? ' · ' : ''}</span>${siaEsc(x.salon || '')}<span class="hb-h"><br>${horFmt(x.s)}–${horFmt(x.e)}</span>
             </div>`)).join('');
         return `<div class="hor-col" style="height:${alto}px;">${bloques}</div>`;
     }).join('');
@@ -6356,7 +6368,7 @@ infoLinksRender();
             const papel = nord ? (dia ? '#eceff4' : '#2e3440') : bn ? (dia ? '#f5f5f4' : '#080809') : mez(dia ? '#f6f6f3' : '#08090a', p2, dia ? .035 : .05), tarj = nord && !dia ? '#3b4252' : dia ? '#ffffff' : mez(papel, '#ffffff', .055), gris = mez(papel, dia ? '#000000' : '#ffffff', dia ? .06 : .13);
             const verde = bn ? (dia ? '#1f2023' : '#ececef') : lee(p2, '#ffffff', '#000000', 4.7), sobre = bn && !dia ? '#111113' : '#ffffff', letra = bn ? (dia ? '#3a3c42' : '#d5d5da') : dia ? lee(p2, gris, '#000000', 4.7) : lee(p1, gris, '#ffffff', 5);
             const fa = bn ? '#09090a' : mez('#000000', p2, dia ? .3 : .13), fb = bn ? '#55565b' : p2, fc = bn ? '#d5d5da' : p1;
-            return `html:root${dia ? '[data-theme="light"]' : ''}{--fa:${fa};--fb:${fb};--fc:${fc};--bg:${papel};--surface:${tarj};--surface-2:${mez(papel, gris, .6)};--chip:${gris};--chip-2:${mez(gris, dia ? '#000000' : '#ffffff', .06)};--sheet:${tarj};--sheet-2:${mez(papel, gris, .5)};--verde:${verde};--ok-on:${sobre};--ac:${letra}}`;
+            return `html:root${dia ? '[data-theme="light"]' : ''}{--fa:${fa};--fb:${fb};--fc:${fc};--bg:${papel};--surface:${tarj};--surface-2:${mez(papel, gris, .6)};--chip:${gris};--chip-2:${mez(gris, dia ? '#000000' : '#ffffff', .06)};--sheet:${tarj};--sheet-2:${mez(papel, gris, .5)};--verde:${verde};--ok-on:${sobre};--ac:${letra}${nord && !dia ? ';--text:#eceff4;--text-dim:#c6cedb;--faint:#b4bdcc;--off:#a9b3c3;--border:rgba(236,239,244,.11);--F:#a9bbf5;--D:#f29aa2;--live:#7fdca0;--success:#9ae6b4;--late:#f3bd80;--warning:#f3bd80;--alert:#ffb3ab;--danger:#ffb3ab' : ''}}`;
         }).join('');
     }
     function applyStyles() {
@@ -6374,7 +6386,7 @@ infoLinksRender();
         if (S.font && FONTS[S.font]) css += `body,button,input,select,textarea{font-family:${FONTS[S.font]}!important}html:root{--ui:${FONTS[S.font]}}`;
         if (S.glass) css += `.modal-overlay .modal-content{background:color-mix(in srgb, var(--surface) ${S.glass}%, transparent)!important;backdrop-filter:blur(${Math.round((100 - S.glass) / 2 + 8)}px) saturate(1.3);-webkit-backdrop-filter:blur(${Math.round((100 - S.glass) / 2 + 8)}px) saturate(1.3)}`;
         css += H.hasAttribute('data-app') ? S.css || '' : (S.css || '').replace(/\[data-theme(?=\s*=)/g, '[data-modo');
-        if (S.css && !H.hasAttribute('data-app')) css += `\nhtml:root{${S.css.replace(/\[data-theme(?=\s*=)/g, '[data-modo').replace(/(^|[{},;]|\*\/)(\s*)(?::root|html)(?![\w-])/g, '$1$2&').replace(/(^|[{},;]|\*\/)(\s*)(?=\[data-(?:theme|modo|nord)\b)/g, '$1$2&')}}`;   // el CSS propio gana también a la capa «Andén»
+        if (S.css && !H.hasAttribute('data-app')) css += `\nhtml:root:root:root{${S.css.replace(/\[data-theme(?=\s*=)/g, '[data-modo').replace(/(^|[{},;]|\*\/)(\s*)(?::root|html)(?![\w-])/g, '$1$2&').replace(/(^|[{},;]|\*\/)(\s*)(?=\[data-(?:theme|modo|nord)\b)/g, '$1$2&')}}`;   // el CSS propio gana también a la capa «Andén»
         userStyle.textContent = css;
         if (S.font === 'inter' && !H.hasAttribute('data-app') && !document.getElementById('fx-inter')) { const l = document.createElement('link'); l.id = 'fx-inter'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'; document.head.appendChild(l); }
         H.classList.toggle('ad-color', S.preset !== 'Blanco y negro' && S.preset !== 'Luz verde'); H.classList.toggle('ad-verde', S.preset === 'Luz verde'); H.classList.toggle('ad-radio', !!S.radius); H.classList.toggle('ad-letra', !!S.font);
@@ -7213,7 +7225,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     buscar: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
     sol: '<circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/>',
     luna: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
-    ajustes: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',
+    ajustes: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
     cerrar: '<path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/>', ir: '<path d="m9.5 6 6 6-6 6"/>', ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     paleta: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.6-2.1-.5-1.4.3-2.6 1.9-2.6h1.6c2 0 3.4-1.6 3.4-3.8 0-4.700-3.800-8.500-8.500-8.500z"/><path d="M8 12h.01M10 8h.01M14.500 8h.01"/>',
     basura: '<path d="M5 7h14M9.500 7V4.500h5V7M7 7l.800 12.500h8.400L17 7M10.300 11v5M13.700 11v5"/>', tres: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.6"/>', baja: '<path d="m6 9.500 6 6 6-6"/>',
@@ -7783,7 +7795,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     var c = celular(), chip = $('prog-chip'), dt = $('dt-switch'), k = $('kpi-row'), cl = $('ad-clase'), v = document.querySelector('.view-section.active .ad-ceja'), cd = $('fx-cd');
     if (c) { if (chip.parentNode !== hd) h1.after(chip); } else if (v && chip.parentNode !== v) v.prepend(chip);
     if (v && dt.parentNode !== v) (c ? v.append(dt) : chip.after(dt));
-    if (c) { if (k.parentNode.id === 'ad-avance') document.querySelector('.malla-toolbar .mt-actions').after(k); if (cl.parentNode !== document.body) document.body.append(cl); }
+    if (c) { if (!k.parentNode.classList.contains('malla-toolbar')) document.querySelector('.malla-toolbar .mt-actions').after(k); if (cl.parentNode !== document.body) document.body.append(cl); }
     else { if (k.parentNode.id !== 'ad-avance') $('ad-avance').append(k); if (cl.parentNode === document.body) $('ad-hoy').after(cl); }
   }
   /* Promedio: la regla de 0 a 5 debajo del número, y los semestres en su propia columna */
