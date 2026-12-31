@@ -1,7 +1,0 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="cel.css"><link rel="stylesheet" href="mallas.css"><link rel="stylesheet" href="malpc.css"><style>body{margin:0;background:#dcdad4}body.n{background:#222}</style><body><main></main>
-<script src="base.js"></script><script src="cel.js"></script><script src="carreras.js"></script><script src="mallas.js"></script><script src="malpc.js"></script><script>
-const q=new URLSearchParams(location.search),n=q.has('n'),pc=q.has('pc');document.body.classList.toggle('n',n);let a;Cel(Mallas);Cel(Mallas);
-if(pc){const t=h('<div class="tas" hidden><span class="ce_"><span></span></span></div>');a=MalPC(t);const W=innerWidth,H=innerHeight;a.style.setProperty('--W',W+'px');a.style.setProperty('--H',H+'px')}else a=Cel(Mallas);
-a.classList.toggle('n',n);document.querySelector('main').append(a);a.onva=()=>{};if(pc)a.ajusta();a.arma&&a.arma();document.fonts.ready.then(()=>{a.arma&&a.arma()});
-window.app=a;window.ira=async k=>{document.querySelectorAll('.port,.pal,.mnu,.rcr').forEach(e=>e.remove());if(pc){a.suelta&&a.suelta();if(a.todo)return a.va(k);if(a.S&&a.S.v===k){if(a.S.l)a.cierra()}else a.va(k)}else{a.suelta();if(document.querySelector('.bus'))a.busca(false);a.todoFuera();const T=Mallas.tabs.some(t=>t[0]===k);if(!T&&/^(con|car|cup|bus)/.test(k))a.va('mal',1);if(T)a.va(k);else a.abre(k,document.querySelector('.bar'))}}
-</script></html>
