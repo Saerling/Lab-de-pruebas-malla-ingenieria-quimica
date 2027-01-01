@@ -1,0 +1,66 @@
+{
+ "antes": {
+  "html_kb": 611,
+  "html_comprimido_kb": 164,
+  "en_bucle": {
+   "celular": [],
+   "computador": []
+  },
+  "celular": {
+   "bajado_kb": 401.4,
+   "peticiones": 18,
+   "se_ve_ms": 636,
+   "lista_ms": 1304.2,
+   "trabajo_al_abrir_ms": 2064.8,
+   "memoria_mb": 3.7,
+   "nodos": 5271,
+   "reposo_ms_por_s": 1.8,
+   "reposo_pintadas": 0.3,
+   "bajar_ms_por_s": 95.4
+  },
+  "computador": {
+   "bajado_kb": 401.4,
+   "peticiones": 18,
+   "se_ve_ms": 280,
+   "lista_ms": 353.3,
+   "trabajo_al_abrir_ms": 568.9,
+   "memoria_mb": 3.6,
+   "nodos": 5334,
+   "reposo_ms_por_s": 0.2,
+   "reposo_pintadas": 0,
+   "bajar_ms_por_s": 28.4
+  }
+ },
+ "ahora": {
+  "html_kb": 657,
+  "html_comprimido_kb": 175,
+  "en_bucle": {
+   "celular": [],
+   "computador": []
+  },
+  "celular": {
+   "bajado_kb": 412,
+   "peticiones": 17,
+   "se_ve_ms": 636,
+   "lista_ms": 1278.3,
+   "trabajo_al_abrir_ms": 2129.5,
+   "memoria_mb": 3.7,
+   "nodos": 5461,
+   "reposo_ms_por_s": 1.9,
+   "reposo_pintadas": 0.3,
+   "bajar_ms_por_s": 98
+  },
+  "computador": {
+   "bajado_kb": 412,
+   "peticiones": 17,
+   "se_ve_ms": 372,
+   "lista_ms": 358.8,
+   "trabajo_al_abrir_ms": 600.8,
+   "memoria_mb": 3.7,
+   "nodos": 5526,
+   "reposo_ms_por_s": 0.2,
+   "reposo_pintadas": 0,
+   "bajar_ms_por_s": 27.1
+  }
+ }
+}
