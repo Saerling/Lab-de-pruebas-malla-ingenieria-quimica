@@ -109,3 +109,14 @@ Las dos formas las escogió Juan entre tres de cada una. Si algo de arriba lo co
 - **Buscar:** la lupa se alarga en su sitio hasta ser el campo y los resultados crecen desde ahí: hacia arriba en celular, hacia abajo en computador. Con el teclado abierto, el campo queda encima. La equis primero borra y luego cierra. Ctrl K, flechas, Enter y Escape siguen igual.
 - La app dibuja las dos con lo que le da la página (`carreras`, `camino` y `buscar` en el puente).
 - Se prueba con `pruebas/elegir.mjs`.
+
+## v22 · Papel (31 dic)
+
+«Ya no me gusta la luz de fondo en todo, está bien solo al abrir.» Reemplaza a v19 (la luz detrás de todo).
+
+- **Fondo**: papel con puntos cada 15 px, de día y de noche. La luz verde queda en la portada, que al entrar se encoge hasta caber en el ícono. Quien la quiera detrás la tiene en Personalizar › Fondo › Luz.
+- **Color**: verde solo en lo encendido (aprobado, hoy, avance); la tinta en lo que se pulsa. Cada color de Personalizar cambia `--verde`, `--ac` y la luz de la portada, y tiñe apenas el papel (`luces()`).
+- **`data-theme`** es ahora el modo (claro u oscuro). El CSS propio gana a los tokens.
+- **Malla**: la carrera en pequeño (una rayita por materia; tocar un semestre lleva a él), la leyenda filtra, y «···» guarda reiniciar, dónde ver las conexiones y el recorrido.
+- **En computador** la malla ocupa todo el ancho. Cupos, Personalizar, Ajustes, conexiones y reseñas se abren al lado sin taparla (desde 1024 px); el borde se arrastra y el doble clic lo devuelve.
+- **Promedio** con su regla de 0 a 5, **Programa** con lo aprobado marcado, **Libre** con créditos y cupos en columnas, **Horario** con la semana entera en el celular.
