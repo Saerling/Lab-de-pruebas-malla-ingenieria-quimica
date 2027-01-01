@@ -2319,10 +2319,10 @@ html:root {
 html:root[data-theme="light"] {
   --fa: #063323; --fb: #12935f; color-scheme: light;
   --bg: #f5f6f2; --surface: #fff; --surface-2: #eef0ea; --border: rgba(18,21,18,.075); --line: rgba(18,21,18,.18); --chip: #e8ebe4; --chip-2: #dbdfd5; --pu: rgba(18,21,18,.07);
-  --text: #121512; --text-dim: #565d56; --faint: #666d67; --off: #727972; --sheet: #fff; --sheet-2: #f1f3ed; --mate: rgba(255,255,255,.92); --mate-line: rgba(18,21,18,.08);
+  --text: #121512; --text-dim: #565d56; --faint: #606761; --off: #727972; --sheet: #fff; --sheet-2: #f1f3ed; --mate: rgba(255,255,255,.92); --mate-line: rgba(18,21,18,.08);
   --verde: #0f7f54; --ac: #0b6e46; --acs: color-mix(in srgb, var(--ac) 14%, var(--surface));
   --F: #4767d6; --D: #d44d57; --L: #c98c14; --N: #2c8c84; --live: #2fa65a; --late: #d9821f; --alert: #c23f34;
-  --success: #14794a; --warning: #8f560d; --danger: #b0392f; --danger-soft: color-mix(in srgb, #b0392f 12%, var(--surface)); --warning-soft: color-mix(in srgb, #d9821f 15%, var(--surface));
+  --success: #127044; --warning: #8f560d; --danger: #b0392f; --danger-soft: color-mix(in srgb, #b0392f 12%, var(--surface)); --warning-soft: color-mix(in srgb, #d9821f 15%, var(--surface));
   --overlay: rgba(18,21,18,.4); --bo: 0 1px 2px rgba(18,21,18,.05); --shadow-lg: 0 18px 44px -14px rgba(18,21,18,.28);
 }
 html body { background-color: var(--bg); } html[data-fx-bg="dots"] body { background-image: radial-gradient(circle, var(--pu) 1.1px, transparent 1.4px); background-size: 15px 15px; }
@@ -2480,7 +2480,8 @@ html .cal-nav { width: 42px; height: 42px; border-radius: 50%; border: 0; backgr
 /* --- v22, retoques --- */
 html .com-sub { color: var(--text-dim); } html .hor-x { opacity: 1; } html .cat-tag { opacity: 1; } html .com-table small { opacity: 1; color: var(--text-dim); } html #semestres-container .sem-title button { line-height: 0; align-content: center; } html .header-stats { margin-top: -14px; }
 html .tres .ad-mini { font-size: .8125rem; padding: 14px 8px 10px 10px; } .ad-mapa-in.tres { gap: 20px !important; }
-html .sem-header { flex-wrap: nowrap; } html .sem-header > * { white-space: nowrap; } html .cal-day:not(.ev):not(.today) { background: none; } .wk-strip { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: auto !important; }
+html .sem-header { flex-wrap: nowrap; } html .sem-header > * { white-space: nowrap; } html .cal-day:not(.ev):not(.today) { background: none; } html .cal-day.insem:not(.ev):not(.today) { background: color-mix(in srgb, var(--chip) 45%, transparent); } html #libre-body .lib-cup .hay, html #libre-body .hay { color: var(--success); }
+html :is(#nivelacion-toggle, #libre-solo-prog):checked, html [aria-checked="true"] > .ad-sw { background: var(--text); } html :is(#nivelacion-toggle, #libre-solo-prog):checked::after, html [aria-checked="true"] > .ad-sw::after { background: var(--bg); } .wk-strip { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: auto !important; }
 html :is(#agrupaciones-view .agr-table, #libre-body) td { border: 0 !important; } html .hor-block:not(.conf) { background-color: var(--verde) !important; } #horario-view .ad-hero, #calc-view .ad-hero { width: 100%; }
 html.fxo-spot :is(.materia, .kpi, .agrupacion-card, .stat-box, .hor-g, .respaldo)::before { background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--text) 4%, transparent), transparent 70%); }
 html:root:root .materia-row :is(select, input[readonly]) { background: none !important; padding: 0 !important; } html:root:root .materia-row input[type="number"] { padding: 0; appearance: textfield; -moz-appearance: textfield; } .materia-row input::-webkit-inner-spin-button { appearance: none; -webkit-appearance: none; margin: 0; } html:root:root .materia-row input[readonly] { text-align: right; } .materia-row .cr-u { margin-left: -4px; }
@@ -4768,7 +4769,7 @@ function renderHorario() {
             <small>👤 ${siaEsc(h.profes ? h.profes.split(/\s*,\s*/).map(nomPropio).join(', ') : 'Docente sin asignar')}<br>🕐 ${siaEsc(horSlotsTxt(h.slots))} · ${horCreditos(h)} créd.</small></div>
             <button class="hor-btn del" onclick="horQuitar('${siaEsc(h.key)}')">Quitar</button></div>`;
         }).join('')
-        : '<div class="hor-msg">Plan vacío. Busca una materia arriba (también las de libre elección) o usa "📅 Agregar al horario" desde el modal de cupos.</div>';
+        : '<div class="hor-msg">Plan vacío. Busca una materia (también las de libre elección) o usa "📅 Agregar al horario" desde el modal de cupos.</div>';
 }
 // ==========================================
 // RESPALDO: exportar / importar todo el estado local
@@ -6364,7 +6365,7 @@ infoLinksRender();
         const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), hex = v => '#' + v.map(x => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, '0')).join('');
         const mez = (x, y, k) => { const p = rgb(x), q = rgb(y); return hex(p.map((v, i) => v + (q[i] - v) * k)); }, con = (x, y) => { const p = lum(x) + .05, q = lum(y) + .05; return Math.max(p, q) / Math.min(p, q); };
         const lee = (c, sobre, hacia, min) => { for (let i = 0; i < 40 && con(c, sobre) < min; i++) c = mez(c, hacia, .05); return c; };
-        const n = S.preset, bn = n === 'Blanco y negro', nord = n === 'Nord', ok = v => /^#[\da-f]{6}$/i.test(v || ''), p1 = ok(S.p1) ? S.p1 : '#6ea8ff', p2 = ok(S.p2) ? S.p2 : '#2f6fed';
+        const n = S.preset, bn = n === 'Blanco y negro' || !n, nord = n === 'Nord', ok = v => /^#[\da-f]{6}$/i.test(v || ''), p1 = ok(S.p1) ? S.p1 : '#f2f2f2', p2 = ok(S.p2) ? S.p2 : '#141414';
         if (n === 'Luz verde') return '';
         return [false, true].map(dia => {
             const papel = nord ? (dia ? '#eceff4' : '#2e3440') : bn ? (dia ? '#f5f5f4' : '#080809') : mez(dia ? '#f6f6f3' : '#08090a', p2, dia ? .035 : .05), tarj = nord && !dia ? '#3b4252' : dia ? '#ffffff' : mez(papel, '#ffffff', .055), gris = mez(papel, dia ? '#000000' : '#ffffff', dia ? .06 : .13);
@@ -7371,6 +7372,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   }
   /* La carrera entera, en pequeño: una columna por semestre con sus materias. Toca una y te lleva a ese semestre */
   var mapi = document.createElement('div'); mapi.className = 'ad-mapi'; mapi.setAttribute('role', 'group'); mapi.setAttribute('aria-label', 'Tu carrera por semestres'); document.querySelector('.malla-toolbar').prepend(mapi);
+  var quitaFiltro = function () {};
   function pintarMapi() {
     var h = ''; document.querySelectorAll('#grid .semestre-col').forEach(function (c) {
       var ms = [].slice.call(c.querySelectorAll('.materia')), ap = 0, x = ms.map(function (m) { var l = m.classList, k = l.contains('approved') ? 'ap' : l.contains('status-failed') ? 're' : l.contains('status-ready') ? 'di' : l.contains('status-locked-partial') ? 'pa' : ''; if (k === 'ap') ap++; return '<i' + (k ? ' class="' + k + '"' : '') + '></i>'; }).join('');
@@ -7389,10 +7391,10 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   });
   /* La leyenda también filtra: toca un estado y lo demás se atenúa */
   (function () {
-    var l = document.querySelector('#malla-view .leyenda'), F = ['bl', 'pa', 'di', 're', 'ap'], N = ['Bloqueada', 'Parcial', 'Disponible', 'Reprobada', 'Aprobada'], it = [].slice.call(l.querySelectorAll('.leyenda-item')); l.setAttribute('role', 'group'); l.setAttribute('aria-label', 'Ver solo las materias en un estado');
+    $('plan-toggle').addEventListener('click', function () { quitaFiltro(); }); var l = document.querySelector('#malla-view .leyenda'), F = ['bl', 'pa', 'di', 're', 'ap'], N = ['Bloqueada', 'Parcial', 'Disponible', 'Reprobada', 'Aprobada'], it = [].slice.call(l.querySelectorAll('.leyenda-item')); l.setAttribute('role', 'group'); l.setAttribute('aria-label', 'Ver solo las materias en un estado');
     it.forEach(function (x, i) {
       x.lastChild.nodeValue = ' ' + N[i]; x.setAttribute('role', 'button'); x.tabIndex = 0; x.setAttribute('aria-pressed', 'false'); x.title = 'Ver solo estas';
-      var va = function () { var g = $('grid'), on = g.dataset.f !== F[i]; vibra('elegir'); if (on) g.dataset.f = F[i]; else delete g.dataset.f; it.forEach(function (y, j) { y.setAttribute('aria-pressed', String(on && j === i)); }); };
+      var va = function () { var g = $('grid'), on = g.dataset.f !== F[i]; vibra('elegir'); if (on) g.dataset.f = F[i]; else delete g.dataset.f; it.forEach(function (y, j) { y.setAttribute('aria-pressed', String(on && j === i)); }); }; quitaFiltro = function () { if (!$('grid').dataset.f) return; delete $('grid').dataset.f; it.forEach(function (y) { y.setAttribute('aria-pressed', 'false'); }); };
       x.onclick = va; x.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); va(); } };
     });
   })();
@@ -7492,7 +7494,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   /* ---------- En computador, lo que abres va al lado: la página se angosta y sigue viva ---------- */
   var ancha = matchMedia('(min-width: 1024px)'), LADOS = ['status-modal', 'fx-modal', 'cupos-modal', 'libre-pick-modal', 'resenas-modal'], DELADO = { transform: 'translateX(40px)', opacity: 0 }, K_LADO = 'mallas_lado', ladoT = 0;
   function alLado(v) { return ancha.matches && (v.classList.contains('ad-velo') || LADOS.indexOf(v.id) >= 0); }
-  function marcarLado() { LADOS.map($).concat([].slice.call(document.querySelectorAll('.ad-velo'))).forEach(function (v) { if (v) v.classList.toggle('al-lado', alLado(v)); }); acomodarLado(); }
+  function marcarLado() { LADOS.map($).concat([].slice.call(document.querySelectorAll('.ad-velo'))).forEach(function (v) { if (v) v.classList.toggle('al-lado', alLado(v)); }); abiertos.forEach(function (v) { v.setAttribute('aria-modal', String(!alLado(v))); }); document.body.style.overflow = abiertos.some(function (v) { return !alLado(v); }) ? 'hidden' : ''; acomodarLado(); }
   function quitarVentana(m) { var x = m.querySelector('.close-btn'); if (x) x.click(); else m.classList.remove('active'); }
   function cerrarOtros(v) {
     abiertos.slice().forEach(function (x) { if (x !== v) cerrar(x); });
@@ -7765,7 +7767,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     if (!rec) { rec = document.createElement('div'); rec.id = 'ad-rec'; rec.innerHTML = '<div class="ad-foco"></div><div class="ad-paso" role="dialog" aria-modal="true" aria-labelledby="ad-rec-t"><h2 class="ad-h" id="ad-rec-t"></h2><p></p><div class="ad-paso-pie"><button type="button" class="ad-btn txt" data-p="saltar">Saltar</button><span class="ad-puntos" aria-hidden="true">' + PASOS.map(function () { return '<i></i>'; }).join('') + '</span><button type="button" class="ad-btn pri" data-p="sigue">Siguiente</button></div></div>'; document.body.appendChild(rec);
       rec.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) b.dataset.p === 'saltar' ? finRecorrido() : avanza(1); }); var sigue = function () { if (H.classList.contains('ad-recorrido')) ubicar(); }; addEventListener('resize', sigue); }
     if (window.MallaPlan && MallaPlan.on) MallaPlan.toggle();
-    entrar(); switchTab('malla'); paso = 0; H.classList.add('ad-recorrido'); clearInterval(vigia); vigia = setInterval(function () { var q = document.querySelector(PASOS[paso][0]), c = q && q.getBoundingClientRect(), k = c && [c.left, c.top, c.width, c.height].join(); if (k && k !== donde) { donde = k; ubicar(); } }, 400);   // si algo carga tarde y mueve la malla, el aro la sigue; se apaga al terminar
+    quitaFiltro(); entrar(); switchTab('malla'); paso = 0; H.classList.add('ad-recorrido'); clearInterval(vigia); vigia = setInterval(function () { var q = document.querySelector(PASOS[paso][0]), c = q && q.getBoundingClientRect(), k = c && [c.left, c.top, c.width, c.height].join(); if (k && k !== donde) { donde = k; ubicar(); } }, 400);   // si algo carga tarde y mueve la malla, el aro la sigue; se apaga al terminar
     document.body.style.overflow = 'hidden'; mostrar();
   }
   var vigia = 0, donde = '';
@@ -7825,7 +7827,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   (function () { var v = $('horario-view'), p = v.querySelectorAll('.hor-panel'); p[0].classList.add('hor-buscar'); v.querySelector('.ad-hero').after(v.querySelector('.hor-tools')); v.append(p[0]); })();
 
   /* ---------- Arranque ---------- */
-  var sw0 = window.switchTab; window.switchTab = function (t) { entrar(); if (ancha.matches && H.dataset.tab !== t) cerrarOtros({}); var r = sw0.apply(this, arguments); H.dataset.tab = t; acomodar(); if (t === 'agrupaciones') pintarPrograma(); marcarPestana(); clase(); return r; };
+  var sw0 = window.switchTab; window.switchTab = function (t) { entrar(); if (H.dataset.tab !== t) quitaFiltro(); if (ancha.matches && H.dataset.tab !== t) cerrarOtros({}); var r = sw0.apply(this, arguments); H.dataset.tab = t; acomodar(); if (t === 'agrupaciones') pintarPrograma(); marcarPestana(); clase(); return r; };
   H.dataset.tab = (document.querySelector('.tab-btn.active') || { id: 'tab-malla' }).id.slice(4); acomodar(); marcarLado(); rotular(); pintarPrograma(); addEventListener('resize', acomodar);
   document.title = document.title; marcarPestana(); pintarBarra(); renderMalla(); clase(); iconos(document.body);
   if (leer(K_AUTO) === '1') { var q0 = mq.matches ? 'light' : 'dark'; if (q0 !== H.getAttribute('data-modo')) applyTheme(q0); }
