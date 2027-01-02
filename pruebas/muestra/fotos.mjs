@@ -1,0 +1,15 @@
+import { chromium } from 'playwright-core'; import http from 'http'; import fs from 'fs';
+const D = 'pruebas/muestra/', T = { html: 'text/html', css: 'text/css', js: 'text/javascript', woff2: 'font/woff2', webp: 'image/webp' };
+http.createServer((r, s) => { const f = D + r.url.split('?')[0].slice(1); if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': T[f.split('.').pop()] || '' }); s.end(fs.readFileSync(f)); }).listen(8199);
+const O = process.argv[2]; fs.mkdirSync(O, { recursive: true }); const b = await chromium.launch({ channel: 'chrome' }), log = [];
+const P = ['nov', 'com', 'caf', 'cmp', 'gra', 'res:Docente%20del%20grupo%201:1000005', 'rsp', 'ele:0:0', 'lpi:L1', 'bie', 'nor', 'cla:2015714'];
+await Promise.all([[0, 0], [0, 1], [1, 0]].map(async ([pc, n]) => {
+  const c = await b.newContext(pc ? { viewport: { width: 1440, height: 900 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5, hasTouch: true }), p = await c.newPage(), q = pc ? 'pc' : 'cel'; p.on('pageerror', e => log.push(`${pc}${n} ${e.message}`));
+  await p.goto(`http://localhost:8199/ver.html?${pc ? 'pc&' : ''}${n ? 'n' : ''}`); await p.waitForTimeout(1200); const foto = t => p.screenshot({ path: `${O}/${q}-${n ? 'n' : 'd'}-${t}.png` });
+  for (const k of P) { const t = k.split(':')[0]; await p.evaluate(k => { app.todoFuera && app.todoFuera(); app.suelta && app.suelta(); }); await p.waitForTimeout(500); await p.evaluate(k => { app.abre(k, document.querySelector('.bar') || undefined); }, k).catch(e => log.push(k + ' ' + e.message)); if (t === 'nov') { await p.waitForTimeout(160); await foto(t + '-160'); } await p.waitForTimeout(1300); await foto(t); if (!pc && ['gra', 'nov', 'aj'].includes(t)) { await p.evaluate(() => { const e = [...document.querySelectorAll('.pg .pt')].at(-1); if (e) e.scrollTop = 700; }); await p.waitForTimeout(400); await foto(t + '2'); } }
+  await p.evaluate(() => { app.todoFuera && app.todoFuera(); app.suelta && app.suelta(); app.va('mal', 1); }); await p.waitForTimeout(600);
+  await p.evaluate(() => { Mallas.X.plan(app); }); await p.waitForTimeout(700); await foto('plan'); await p.evaluate(() => { Mallas.X.mueve(app, null, 'CVV', 2); }); await p.waitForTimeout(900); await foto('plan2'); await p.evaluate(() => { Mallas.X.plan(app); }); await p.waitForTimeout(600);
+  await p.evaluate(() => { const e = document.querySelector('.cols .mt.e_di'); Mallas.X.toca(app, e, e.dataset.id); }); await p.waitForTimeout(300); await foto('pil1'); await p.waitForTimeout(800); await foto('pil2');
+  await p.evaluate(() => { app.va('hor', 1); }); await p.waitForTimeout(600); await p.evaluate(() => { const e = document.querySelector('[data-mn="vaci"]'); e.scrollIntoView({ block: 'center' }); e.click(); }); await p.waitForTimeout(700); await foto('vaci'); await p.evaluate(() => { document.querySelector('.mnu [data-i="1"]').click(); }); await p.waitForTimeout(1500); await foto('vaci2');
+  await c.close();
+})); await b.close(); fs.writeFileSync(O + '/log.txt', log.join('\n')); console.log(log.join('\n')); process.exit(0);

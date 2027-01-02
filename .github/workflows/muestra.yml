@@ -1,0 +1,15 @@
+name: Muestra
+# Fotos de la muestra pulida que Juan aprobó, para compararla con el lab
+on: { push: { branches: [main], paths: ['pruebas/muestra/**', '.github/workflows/muestra.yml'] }, workflow_dispatch: }
+permissions: { contents: write }
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --silent playwright-core@1.56.1 && node pruebas/muestra/fotos.mjs salida/muestra
+      - run: |
+          R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b capturas "$R" v; rm -rf v/muestra; cp -r salida/muestra v/muestra; cd v; rm -rf .git; git init -q -b capturas; git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Muestra"; git push -qf "$R" capturas

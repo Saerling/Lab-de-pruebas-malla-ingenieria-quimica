@@ -1,0 +1,39 @@
+@font-face{font-family:G;src:url(f/geist.woff2)format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:M;src:url(f/gm.woff2)format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:S;src:url(f/serif.woff2)format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}[hidden]{display:none!important}
+:root{--res:cubic-bezier(.3,1.3,.4,1);--su:cubic-bezier(.22,1,.36,1)}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{background:#f4f4f2;color:#161513;font:17px/1.5 G,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-bottom:110px;transition:background .3s,color .3s}
+body.n{background:#0b0b0c;color:#f4f2ec}
+button,input{font:inherit;color:inherit;background:none;border:0;text-align:inherit;letter-spacing:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:3px}ul{list-style:none}
+:focus-visible{outline:2px solid #3f74e0;outline-offset:2px}
+h1,h2{font-family:S,Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1;text-wrap:balance}
+/* página */
+.pag{max-width:1320px;margin:auto;padding-inline:16px}
+header.pag{padding-top:clamp(40px,8vw,96px)}h1{font-size:clamp(52px,10vw,112px)}header p{max-width:34em;margin-top:16px;opacity:.72}
+
+.vid{background:#ffffffc9;backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 0 0 1px #ffffffb3,0 0 0 1px #0000000d,0 10px 26px -8px #0003}.n .vid{background:#29292dcc;box-shadow:inset 0 0 0 1px #ffffff17,0 10px 24px #0006}
+/* ---------- lo común de las tres ---------- */
+.app{--bg:#f7f7f6;--c:#fff;--c2:#f0f0ee;--t:#17181a;--t2:#606267;--t3:#818388;--li:#00000012;--pri:#141414;--prit:#fff;--ho:#0000000a;--bo:0 0 0 1px #0000000a,0 1px 2px #0000000a;--viv:#177a45;font:400 15px/1.3 G,sans-serif;letter-spacing:-.005em;color:var(--t);text-align:start;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--bg);transition:background .3s,color .3s}
+.app.n{--bg:#0a0a0b;--c:#17171a;--c2:#232327;--t:#f3f2ee;--t2:#a2a2a8;--t3:#85858c;--li:#ffffff17;--pri:#f4f2ec;--prit:#000;--ho:#ffffff12;--bo:0 0 0 1px #ffffff12;--viv:#5cd693}
+.app svg{flex:none;display:block}.se{font-family:S,Georgia,serif;font-weight:400;letter-spacing:-.015em}.app small{font-size:13px}.app .t2{color:var(--t2)}.mo_{font:500 11.5px M,ui-monospace,monospace;letter-spacing:0;color:var(--t2)}.app .mo_{font-size:11.5px}
+.app .pri{background:var(--pri);color:var(--prit);height:44px;border-radius:22px;padding:0 20px 0 16px;font-size:15px;font-weight:600;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.app .esf{width:40px;height:40px;border-radius:50%;background:var(--c);display:grid;place-items:center;position:relative;box-shadow:var(--bo)}
+.app .esf.cl{background:#ffffffe0;color:#17181a;box-shadow:0 1px 3px #0003;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.app .avi{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2.5px var(--fa,var(--c))}
+.app .mo_,.app .fe,.app .en,.app .gru,.app .quien,.app .pie3,.app .gra,.app .fila b{white-space:nowrap}.app .viv{display:inline-flex;align-items:center;gap:7px;height:28px;border-radius:14px;padding:0 12px 0 10px;font-size:13px;font-weight:500;white-space:nowrap;background:#0000003d;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pun_{width:7px;height:7px;border-radius:50%;background:#5df0b0;box-shadow:0 0 0 3px #5df0b04d;flex:none;animation:lati 2.4s ease-in-out 3}@keyframes lati{50%{box-shadow:0 0 0 5px #5df0b01f}}
+.app .sec{display:flex;gap:12px;white-space:nowrap;justify-content:space-between;align-items:baseline;font-weight:600;font-size:17px;letter-spacing:-.02em}.app .sec span{font-size:13px;font-weight:500;letter-spacing:0;color:var(--t2)}
+
+/* todo lo que se toca cede un poco */
+.app button{transition:scale .35s var(--mue),background .2s,color .2s,opacity .2s}.app .esf:active,.app .pri:active{scale:.95}.app button.fr:active,.app .ren:active,.mnu button:active{background:var(--ho)}
+/* signo */
+.sig{display:block;overflow:visible}.sig .co{transition:stroke-width .5s var(--reb)}.sig .oj{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(0);transition:transform .4s var(--reb)}.sig.vi .co{stroke-width:0!important}.sig.vi .oj{transform:none;transition-delay:.3s;animation:gui 3.9s 1.4s infinite}@keyframes gui{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}.sig.tr{animation:lat .7s ease-in-out infinite alternate}@keyframes lat{to{transform:scale(1.07) rotate(5deg)}}
+/* menús */
+.mnu{position:absolute;z-index:40;background:#fffffff0;backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-radius:24px;padding:6px;width:236px;box-shadow:0 0 0 1px #0000000d,0 18px 44px -14px #0004,0 2px 6px #0000000d;letter-spacing:-.01em}.app.n .mnu{background:#242428f0;box-shadow:0 0 0 1px #ffffff17,0 18px 44px -12px #000a}.mnu button{display:flex;gap:12px;align-items:center;width:100%;height:44px;border-radius:18px;padding:0 12px;font-weight:500}.mnu span{flex:1;white-space:nowrap}.mnu hr{border:0;border-top:1px solid var(--li);margin:5px 12px}.mnu .mal,.mnu .mal svg{color:#c0372b}.n .mnu .mal,.n .mnu .mal svg{color:#ff9385}.mnu small{white-space:nowrap;color:var(--t2);font-weight:500;font-variant-numeric:tabular-nums}.mnu svg{color:var(--t2)}.mnu .esc{background:var(--ho)}.mnu .esc svg:last-child{color:var(--t)}
+.mnu.pc{width:256px;border-radius:12px;padding:5px;font-size:14px}.mnu.pc button{height:32px;border-radius:7px;padding:0 9px;gap:10px;font-weight:400}.mnu.pc hr{margin:5px 0}.mnu button:focus-visible,.mnu .fo{background:var(--ho)}.mnu .ca1{display:flex;gap:10px;align-items:center;padding:6px 8px 10px}.mnu .ca1 i{width:30px;height:30px;border-radius:8px;background:center/190%}.mnu .ca1 b{display:block;font-weight:600;line-height:1.2}.mnu .ca1 span span{display:block;font-size:12px;color:var(--t2);margin-top:1px}
+@media(hover:hover){.mnu button:hover{background:var(--ho)}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+
+.sig .tj{transition:transform .55s var(--reb),opacity .3s}.sig .tj[style]{transform:translateX(var(--d))}.sig .ent{opacity:0;transition:opacity .3s .12s}.sig.vi .tj[style]{transform:none}.sig.vi .ent{opacity:1}.sig.vi .tj:not([style]){opacity:0;transition-delay:.18s}

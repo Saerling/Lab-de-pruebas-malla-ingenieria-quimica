@@ -1910,6 +1910,48 @@ html:root:root:root .modal-overlay.hoja .modal-header::before { content: ''; dis
 .cr-u { display: none; } #libre-body .lib-sin[hidden] { display: none; } #libre-body .lib-espera { letter-spacing: .12em; } #libre-body .lib-cup { text-align: center; white-space: nowrap; color: var(--text-dim); } #libre-body .lib-cup b { font-weight: 600; } #libre-body .lib-cup .hay { color: var(--live, var(--success)); } #libre-body .lib-cup .cero { color: var(--alert, var(--danger)); }
 html .fb-types.fb-types { display: flex !important; flex-wrap: wrap; } html .fb-types.fb-types label { flex: 1 1 auto; } html .fb-types.fb-types span { width: auto; padding: 0 14px !important; min-height: 44px; }
 </style>
+<style id="muestra">
+/* v23 · Lo que se abre y lo que avisa, como en la muestra pulida: pantallas completas que nacen de lo que tocaste, preguntas en un menú y avisos en una píldora con Deshacer */
+#ad-pil { position: fixed; z-index: 2100; left: 50%; bottom: 24px; transform: translateX(-50%); min-height: 44px; max-width: calc(100vw - 28px); padding: 0 17px 0 12px; border-radius: 22px; display: flex; align-items: center; gap: 9px; font: 600 .90625rem/1.25 var(--ui, sans-serif); color: var(--text); background: var(--mate, var(--surface)); box-shadow: 0 0 0 1px var(--mate-line, var(--border)), 0 14px 34px -12px rgba(0,0,0,.42); }
+#ad-pil .ad-signo { width: 23px; height: 23px; flex: none; color: var(--ac, var(--primary)); } #ad-pil span { padding: 10px 0; } #ad-pil button { border: 0; background: none; color: var(--ac, var(--primary)); font: inherit; min-height: 44px; padding: 0 0 0 6px; cursor: pointer; } #ad-pil.haz .ad-signo { animation: pil-haz .7s ease-in-out infinite alternate; } @keyframes pil-haz { to { transform: rotate(60deg); } }
+@media (max-width: 760px) { #ad-pil { bottom: calc(86px + var(--abajo, 0px)); } html.ad-sigue #ad-pil { bottom: calc(138px + var(--abajo, 0px)); } html.ad-sigue[data-tab="horario"] #ad-pil { bottom: calc(86px + var(--abajo, 0px)); } }
+html:has(.modal-overlay.pag.active) #ad-pil { bottom: calc(84px + var(--abajo, 0px)) !important; }
+.materia-menu .mm-cab { padding: 8px 12px 9px; max-width: 262px; } .materia-menu .mm-cab small { display: block; font: 500 .8125rem/1.3 var(--ui, sans-serif); color: var(--text-dim); } .materia-menu .mm-cab b { display: block; margin-top: 2px; font: 400 1.375rem/1.1 var(--serif, serif); letter-spacing: -.01em; color: var(--text); }
+html .materia-menu .mm-item.mal { color: var(--danger); } @keyframes sacude { 30% { transform: translateX(-4px); } 65% { transform: translateX(4px); } } .sacude { animation: sacude .32s ease-out !important; }
+.sem-pop { animation: sem-pop .62s var(--resorte, cubic-bezier(.3,1.25,.4,1)) .2s backwards; transform-origin: 0 50%; } @keyframes sem-pop { from { transform: scale(1.12); } }
+/* pantallas completas (celular y app) */
+.pag-cab { display: none; }
+html:root:root:root .modal-overlay.pag { --pa: var(--sat, env(safe-area-inset-top, 0px)); --pb: var(--sab, env(safe-area-inset-bottom, 0px)); padding: 0 !important; align-items: stretch !important; justify-content: center !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: var(--bg) radial-gradient(circle, var(--pu, transparent) 1.1px, transparent 1.4px) 0 0/15px 15px !important; clip-path: var(--nace, inset(42% 8% 42% 8% round 26px)); opacity: 0; transition: clip-path .44s cubic-bezier(.22,1,.36,1), opacity .13s linear .3s, display .46s allow-discrete, overlay .46s allow-discrete !important; animation: none !important; }
+html:root:root:root .modal-overlay.pag.active { clip-path: inset(0 0 0 0 round 0px); opacity: 1; transition: clip-path .72s cubic-bezier(.22,1,.3,1), opacity .07s linear, display .72s allow-discrete, overlay .72s allow-discrete !important; }
+@starting-style { html:root:root:root .modal-overlay.pag.active { clip-path: var(--nace, inset(42% 8% 42% 8% round 26px)); opacity: 0; } }
+html:root:root:root .modal-overlay.pag > :is(.modal-content, .nv-card) { width: 100% !important; max-width: 640px !important; min-height: 0 !important; height: 100% !important; max-height: none !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; transform: none !important; opacity: 1 !important; animation: none !important; transition: none !important; }
+html:root:root:root .modal-overlay.pag > .modal-content { display: block; overflow: hidden auto; overscroll-behavior: contain; padding: 0 16px calc(104px + var(--pb)) !important; } html:root:root:root .modal-overlay.pag > .modal-content::before { content: none !important; }
+html:root .pag .pag-cab { display: flex; position: sticky; top: 0; z-index: 5; flex: none; align-items: center; height: calc(56px + var(--pa)); margin: 0 -16px; padding: var(--pa) 16px 0; background: linear-gradient(var(--bg) 82%, transparent); } html:root .pag .nv-card > .pag-cab { margin: 0; }
+.pag-cab button { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--surface); box-shadow: var(--bo, inset 0 0 0 1px var(--border)); color: var(--text); display: grid; place-items: center; cursor: pointer; } .pag-cab svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .pag-cab span { flex: 1; text-align: center; margin-right: 44px; font: 600 .9375rem/1.2 var(--ui, sans-serif); color: var(--text); opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .3s cubic-bezier(.22,1,.36,1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 8px; } .pag.ba .pag-cab span { opacity: 1; transform: none; }
+html:root:root:root .pag .close-btn { display: none !important; }
+html:root:root:root .pag .modal-header { position: static; display: block; margin: 0 !important; padding: 0 !important; border: 0; background: none !important; touch-action: auto; } html:root:root:root .pag .modal-header::before { content: none !important; } html:root:root:root .pag :is(.modal-header h2, .fb-body h2) { font: 400 2.5rem/1.05 var(--serif, serif) !important; letter-spacing: -.016em !important; margin: 8px 4px 8px !important; color: var(--text) !important; } html:root .pag h2 em { font-style: italic; color: var(--ac, var(--primary)); } .pag h2 .ei { display: none; }
+html:root:root:root .pag .nv-card { display: flex; flex-direction: column; } html:root .pag .fb-body { flex: 1; min-height: 0; padding: 0 16px calc(110px + var(--pb)); overflow: hidden auto; } html:root .pag .nv-foot { background: linear-gradient(transparent, var(--bg) 26%); border: 0; margin-top: -26px; padding: 30px 16px calc(16px + var(--pb)); position: relative; } html:root .pag .nv-foot small { display: none; } html:root .pag .nv-prog { top: auto; }
+html:root:root:root .pag.active :is(#fb-send, #rv-send, #qr-guardar) { position: fixed; z-index: 6; left: max(16px, calc(50vw - 304px)); right: max(16px, calc(50vw - 304px)); bottom: calc(16px + var(--pb)); width: auto; min-height: 52px; margin: 0; border-radius: 26px !important; background: var(--text); color: var(--bg); font: 600 1rem/1 var(--ui, sans-serif); box-shadow: 0 -20px 26px 8px var(--bg); } html:root .pag .fb-actions { display: block; margin: 10px 4px 0; }
+html:root .pag :is(.coffee-text, .fb-sub) { text-align: start; font-size: 1rem; line-height: 1.45; color: var(--text-dim); margin: 0 4px 16px; } html:root .pag .qr-box { background: #fff; border-radius: 26px; padding: 18px; max-width: 340px; margin: 14px auto; } html:root .pag .qr-box img { display: block; width: 100%; height: auto; }
+.pag.active :is(.modal-content, .fb-body, .nv-list, .nv-hero, #resenas-body, #cmp-body) > * { animation: pag-in .62s cubic-bezier(.22,1,.3,1) backwards; } @keyframes pag-in { from { opacity: 0; transform: translateY(22px); } } .pag.active .pag-cab { animation: none !important; } .pag.active .pag-cab button { animation: pag-bot .46s cubic-bezier(.3,1.25,.4,1) .26s backwards; } @keyframes pag-bot { from { opacity: 0; transform: scale(.6); } }
+.pag.active :is(.modal-content, .fb-body, .nv-list, .nv-hero, #resenas-body, #cmp-body) > :nth-child(1) { animation-delay: .15s; } .pag.active :is(.modal-content, .fb-body, .nv-list, .nv-hero, #resenas-body, #cmp-body) > :nth-child(2) { animation-delay: .19s; } .pag.active :is(.modal-content, .fb-body, .nv-list, .nv-hero, #resenas-body, #cmp-body) > :nth-child(3) { animation-delay: .23s; } .pag.active :is(.modal-content, .fb-body, .nv-list, .nv-hero, #resenas-body, #cmp-body) > :nth-child(4) { animation-delay: .27s; } .pag.active :is(.modal-content, .fb-body, .nv-list, .nv-hero, #resenas-body, #cmp-body) > :nth-child(n+5) { animation-delay: .31s; }
+html:root:root:root .pag.active :is(#fb-send, #rv-send, #qr-guardar) { animation: pag-in .56s cubic-bezier(.22,1,.3,1) .24s backwards; }
+/* cupos: qué es, el nombre y el resumen; cada grupo es su tarjeta */
+.cup-eti { display: block; font: 500 .75rem/1.3 var(--mn, var(--mono, monospace)); letter-spacing: .04em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; } .cup-sub { display: flex; align-items: center; gap: 8px; margin: 0 2px 12px; font-size: .90625rem; line-height: 1.35; color: var(--text-dim); } .cup-sub > span { flex: 1; } .cup-rec { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--chip, var(--surface-2)); color: var(--text); display: grid; place-items: center; cursor: pointer; } .cup-rec svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .9s cubic-bezier(.22,1,.36,1); } .cup-rec:active svg, .cup-rec.gira svg { transform: rotate(360deg); }
+html:root:root #cupos-modal .cupos-box { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; margin: 0; }
+html:root:root .grupo-item .g-prof { align-items: center; } html:root:root .grupo-item .g-profs { flex: 1; display: grid; gap: 4px; min-width: 0; } html:root:root .grupo-item .rv-chip { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0 !important; border: 0 !important; background: none !important; text-align: start; color: var(--text) !important; font: 550 .90625rem/1.25 var(--ui, sans-serif) !important; } html:root:root .grupo-item .rv-chip > :last-child:not(:first-child) { margin-left: auto; color: var(--text-dim); font: 400 .84375rem/1.2 var(--ui, sans-serif); white-space: nowrap; }
+/* reseñas: estrellas y llamas */
+html:root:root .rv-pick button { width: 44px; height: 44px; min-width: 0; padding: 0 !important; border: 0 !important; background: none !important; font-size: 0 !important; color: var(--text-dim) !important; box-shadow: none !important; } html:root:root .rv-pick button::before { content: ''; display: block; width: 27px; height: 27px; margin: auto; background: currentColor; opacity: .42; -webkit-mask: var(--rvi) center/contain no-repeat; mask: var(--rvi) center/contain no-repeat; transition: transform .42s cubic-bezier(.3,1.25,.4,1), opacity .2s; } html:root:root .rv-pick button:is(.on, :has(~ .on)) { color: var(--late, #e0a040) !important; } html:root:root .rv-pick button:is(.on, :has(~ .on))::before { opacity: 1; } html:root:root .rv-pick button.on::before { transform: scale(1.14); }
+.rv-pick { --rvi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.600 2.900 5.900 6.500.900-4.700 4.600 1.100 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.400l6.500-.900z'/%3E%3C/svg%3E"); } #rv-dif { --rvi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.300 2.500c.500 3.400 5.700 5.900 5.700 11.300a6 6 0 0 1-12 0c0-2.400 1.100-3.700 2.400-5 .300 1.700 1 2.600 1.900 3 .200-3.300.300-6.300 2-9.300z'/%3E%3C/svg%3E"); }
+html:root:root .rv-pick { display: flex; align-items: center; } html:root:root .rv-pick > span { flex: 1; }
+/* comparar planes: una tarjeta por plan con su semana en pequeño */
+.cmp3 { display: grid; gap: 10px; } .cmp-t { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 15px 16px 16px; } .cmp-t h4 { margin: 0; flex: 1; font: 400 1.75rem/1.1 var(--serif, serif); letter-spacing: -.012em; color: var(--text); } .cmp-t h4 i { color: var(--ac, var(--primary)); } .cmp-c { display: flex; align-items: center; gap: 8px; } .cmp-c > span { font: 500 .75rem/1 var(--mn, monospace); text-transform: uppercase; letter-spacing: .03em; color: var(--text-dim); } .cmp-c > .mej { color: var(--ac, var(--primary)); }
+.cmp-m { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; height: 74px; margin: 12px 0 10px; } .cmp-m > span { position: relative; border-radius: 7px; background: var(--chip, var(--surface-2)); overflow: hidden; } .cmp-m i { position: absolute; left: 0; right: 0; border-radius: 4px; background: var(--verde, var(--primary)); } .cmp-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .cmp-4 b { display: block; font: 400 1.75rem/1.1 var(--serif, serif); color: var(--text); } .cmp-4 span { display: block; font-size: .8125rem; font-weight: 550; } .cmp-4 small { color: var(--text-dim); font-size: .75rem; } .cmp-4 .mal b { color: var(--danger); } .cmp-t p { margin: 10px 0 0; font-size: .875rem; color: var(--text-dim); } .cmp-t > button { width: 100%; min-height: 46px; margin-top: 13px; border: 0; border-radius: 23px; background: var(--chip, var(--surface-2)); color: var(--text); font: 600 .9375rem/1 var(--ui, sans-serif); cursor: pointer; } .cmp-t > button.on { background: var(--text); color: var(--bg); } .cmp-su { margin: 0 4px 14px; color: var(--text-dim); font-size: 1rem; line-height: 1.45; }
+#grado-modal #grado-card { background: none; border: 0; box-shadow: none; padding: 0; } .grado-fila { display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; cursor: pointer; border: 0; background: none; color: inherit; font: inherit; padding: 0; min-height: 48px; } .grado-fila b { display: block; font-weight: 600; font-size: 1rem; } .grado-fila small { display: block; color: var(--text-dim); font-size: .875rem; margin-top: 2px; } .grado-fila > span { flex: 1; } .grado-fila svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--text-dim); }
+@media (min-width: 1024px) { html:root:root .al-lado .nv-card { --sheet: var(--surface); position: fixed; right: 14px; top: calc(var(--cab, 64px) + 6px); bottom: 14px; left: auto; width: var(--lado) !important; max-width: none !important; max-height: none !important; margin: 0; border: 1px solid var(--border); border-radius: 26px !important; background: var(--sheet) !important; box-shadow: var(--bo), 0 20px 44px -24px rgba(0,0,0,.28); overflow: hidden; pointer-events: auto; transform: none; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { html:root:root:root .modal-overlay.pag, html:root:root:root .modal-overlay.pag * { transition: none !important; animation: none !important; } #ad-pil.haz .ad-signo, .sacude, .sem-pop { animation: none !important; } }
+@media print { #ad-pil { display: none; } }
+</style>
 <style id="anden-web">
 /* ===== «Andén» para la web (v18, diseño del 23 dic): lo de la app Mallas y la filosofía de diseño, encima de la página de siempre =====
    Noche pura y Día crema con luz verde en lo encendido, Geist con títulos en Instrument Serif y etiquetas en Geist Mono, píldoras para lo que se toca y tarjetas para lo que se lee.
@@ -2239,8 +2281,6 @@ html:root { --luz: url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdAS
 /* el signo: seis lados cortados; al cerrarse abre los ojos */
 .ad-signo { display: block; overflow: visible; } .ad-signo path { fill: currentColor; stroke: currentColor; stroke-width: .05; stroke-linejoin: round; transition: stroke-width .5s var(--resorte); } .ad-signo .ojo { fill: #000; transform: scaleY(0); transform-box: fill-box; transform-origin: center; transition: transform .3s var(--resorte); }
 :is(.ad-habla .ad-logo, .ad-habla .ad-barra) .ad-signo path, .ad-signo.cierra path { stroke-width: .3; } :is(.ad-habla .ad-logo, .ad-habla .ad-barra) .ojo, .ad-signo.cierra .ojo { transform: none; transition-delay: .18s; }
-#ad-dice { position: absolute; left: calc(clamp(16px, 2.5vw, 32px) + 52px); top: 50%; transform: translateY(-50%); display: none; flex-direction: column; font: 400 1.125rem/1.1 var(--serif); color: var(--text); min-width: 0; } #ad-dice b { font: 400 1.5rem/1 var(--serif); } #ad-dice span { color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw; }
-.ad-habla #ad-dice { display: flex; animation: adVelo .25s ease both; } .ad-habla :is(header > .prog-chip, header > .dt-switch, header h1 .nof-pill) { visibility: hidden; } html.ad-habla header > h1 { color: transparent; }
 html.ad-color .materia.approved .m-name::before { outline: 1px solid color-mix(in srgb, var(--ok-on) 60%, transparent); }
 .ad-barra .ad-signo { width: 26px; height: 26px; flex: none; } html.ad-habla .ad-barra { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 0 72px 0 16px; } .ad-barra > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* portada, solo al abrir */
@@ -2270,10 +2310,10 @@ html .hor-planes { height: 48px; padding: 4px; } html:root:root .hor-plan { heig
 html:root:root .lk-end, html:root:root .links-svg .lk-end, html:root:root .dash { animation: none !important; }
 html .mt-veil-n, html.mt-in::after { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
 /* movimiento: nada se queda dando vueltas y todo se apaga con «quitar animaciones» */
-@media (prefers-reduced-motion: reduce) { .ad-signo path, .ad-signo .ojo, .ad-habla #ad-dice { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ad-signo path, .ad-signo .ojo { transition: none !important; animation: none !important; } }
 @media (pointer: coarse) { html .malla-toolbar .btn-reset, html .hor-btn, html .ad-paso .ad-btn, html .btn-add-mat, html .libre-toolbar button { min-height: 48px; } html .close-btn { width: 48px; height: 48px; } html .dots-btn { width: 44px; height: 48px; } html .hor-planes { height: 56px; } html:root:root .hor-plan { height: 48px; } }
 @media (max-width: 760px) {
-  html header { position: relative !important; } #ad-dice { left: 68px; top: 12px; transform: none; }
+  html header { position: relative !important; }
   html header > h1 { font-size: 1.625rem !important; flex: none !important; } html header { gap: 8px 12px !important; padding-top: 12px !important; } html header > h1 .nof-pill { display: none; } html header > .prog-chip { order: 2; max-width: calc(100vw - 190px); }
   .ad-ceja .ad-clase.on { width: 100%; justify-content: space-between; }
   html .kpi-row { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 10px; } html .kpi b { font-size: 1.875rem; } .ad-corto { display: inline; } .ad-largo { display: none; } html .kpi small { font: 400 .75rem/1.25 var(--ui); max-width: 21vw; } html .kpi > span { font-size: .8125rem; white-space: nowrap; max-width: 21vw; overflow: hidden; text-overflow: ellipsis; } html .kpi .fx-ring { display: none; }
@@ -2801,10 +2841,11 @@ html .calc-container > .semestre-block { padding: 14px 18px; } html .calc-contai
 <div class="modal-overlay" id="coffee-modal" onclick="if(event.target===this)closeCoffeeModal()">
     <div class="modal-content" style="max-width: 340px;">
         <div class="modal-header">
-            <h2>☕ Invítame un café</h2>
+            <h2>☕ Invítame un <em>café</em></h2>
             <button class="close-btn" onclick="closeCoffeeModal()">&times;</button>
         </div>
         <div class="qr-box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAHgAQAAAABVr4M4AAAM3ElEQVR42u2dsXIjOZKGPxCMAD3QOxO8J9g3UHFiH+jcM9isqta8yDzIzoC9T7DmWgea54HOBRhbqv8MFCVKonp61Bdx0yLLYYtNsKCsxI8//8yEjHj/NeM2+Db4Nvg2GECKAM0QJA1snXqp+A5sbpQ2XgOt4uBHl6AptNIAYKUrtbaRlHG72dHM/Yz9g1m7fwxOx/DTInQHY9WBy/eHVau48Gaxw0vqnt+5vJzR+sLdlm9Me3E97rkr2NwMoYPBS8ko4kcn5UbJ5Abw0apX2nrZZBQHHwn3J/ccf2dmT89hXl/iBwSD5R+wtskNQQVlwChKvaR8B600hJEApoQRJCkOvjuz9g16//hg7TqYe5UwHtbGPBgz9/dKD0vYz9hLD35nFRfIrK/dYHNmsEALHlZf2Ovk2IdmwWe+TOv4y4LZcX00XcXV1TTYaoABXCL/Bh2NMk4AwWRBqwS7zKY0BZygUbwwbVNf8ou30weztowxk4EHINjMAtgdQ39Y/XxoXdKS45JjMwOfYMfBGNO9deehvqwvbYE3HlavIUjC9wVolExpbDZKNqPUKkpSMhJs3WmIrnGvehw85HOnelyS49NWfv7OOes1mTMzZqAtzeAjbLyUALxK3QI7F22+c6m9bXSvMC/+vm+PsPFRUgHfl9Bniu8Lyri0AZsmKydoABdtNvog1i7vAIPRprbyL0mjS9OrrLrJXzsvm5FMbgqmNIMfYTLY/K0v/ul8Tga6G/Qyg78fVviIH9kbMzs0Mmuz+sx+c2gWcJg9rAD8w2L/ryX4f/kIf5fm53denphBV2EoTbbV82kuZx81xvh233apzQ20kq2eHPEdWElp46W0dbFCb0YJF21u9OGh942Yfg5mSPBfEGEL0Ln4uEsmCix//Z/qgLMFLFmsyBMblVSCFK36HAYobGmcRhelCBuw6ghSX4IkJ0nD9DBeCg7mnMRdwUZX6uqtvGGx6ogwg/m5UvOc0p7i5+HR0Y1UaCWbjaTcSCOAUTJS8Z2LdvrEH5728mOAAWy8BkwOA0apzViNNIPvXGpzMwQpSh2Y3JQwOFlFp/vX7vnsWr8516uGXiltphDY6sRtewm/U9p4wZZgMy5V/3ePws/1st7Z19D562JaZWrJSNWdFYtXaQYa6T4jjS7ix0lmk6JV59KVKusVMLfgNHpZVf6ktHW6V+dSmxnYOuGjZDKEkWaAM2YwwvCKb3fPwWD3yNAet7Rrgd78ytq4CFsnq9FKmUlZx6UtQKtkJKU2N6eog/DknotzknIh1E6vZ9hdc5qtzQyhmtElI9lkJKteNdbbEmw2JUgCnOy3QO/62gSHbxtsSjAhAscVUNgezMAnY45LmcYEDaHXLw/LTz7JrKW+7I7hry8iusco+X3T/oFzdM35Dy/lnfGl71WimxultlRGt/XxCUk2UOU130sm1xDEavzjtOIDqRXDWfbRQFfONpVnX/75ImVuqwKcBq8SRhqr0Z1iDAAXB98X2ty4Sit6Xat0ibQroQObcEnaTfTAKA5AkKJNwBP0topQf3h553gd6Pncfm8vwDdYb01QGCVlXGpzo7QFm5sSuqmeBJjqSbZQM8w3Zf09g2VWHNagRTBBhxUwx0j4z26nvAMtsLk9rIx6+AwPS30lR3cV1l4ALPYcZvAzzJFZ/3xYQ2/W8/rf/QKZ9eKc7s/gDnATk5u0oQLwn9xN+6bJ4Gsew6VW0SajxJsp5B8UDJYv3l59Rd4BwCoNmIKtMUij/Jpo4DI+wlniJ3RA2AJsXdoAmAL+9AiqKUtQpviuXDUYII1OndfAljD4zkkZm7ZgFZ2UUWpzOOmS0JbGqleyVw69zyTt+eWdfvb65y/AwVSIOOhg2qBaNXLoCw8hPjRmuTfL+8LmsC7I90fTmma4lal+yzV/JV2ql6z6wkCrZHJT/OhktVM6JYikfpIstlTJ4v5qU8iTbpONZBOEEaw6p4E7Al5D6Hx6qnBQBh9fVDjkS2A/0cCSXgS78aqhl5qo6Esz+IoD0jAlNU2GoIwklzZMuc/cvHLPk00XZzOanW++sz+l4FC+Z/D7lPWJDChVMa2yLj3WrIeRYHOr1OamAM3guyvPY3yPdBl6aag+LSVolKA5h95oK9drCttaOHndtVLdBd9OT/pZZPWko/16hqtTZVqj1CoNvlPaAn6EwY+EzschdE5VXlMslVxfjp/NdVj7ziV8nKMFHLrjyuQGPju5vdVOmfle/73Wvt7Gq8rr7L89BE43MHgWYwxUCmY1OnVQwSAbaaCRekUrldDnpoSTl78HDPL3THv541m7uxBjHFd4EWaHhoM9rEzmuNq6CFrsXd49mHbBcanF/lOIYKTB96/yGNfSLvSUsM9vRhKwWD3icH5BK0pQbsCUMHhp6jEqSNGljT9VChulR+nCX7WyPhI6r+JVAn43Ea2hFuypz8DWJ2kkQGMlyea75xUO87pQf5si8eesd+LD3YuHeI0b3SnNdkohS6mm2SbOsKEZQndKIWdKGGkGf1PW32ttldArDjWPMTW8pS1NJbyZmijy45ThaEtjNd5a4Z5i1d+jUOVZjOESYNPWafBT4aTvFfG7QivV7pdspuQSNFJ31f0YAxfFmW/txzCSVeck9SWMXsWPMHDHlKPLAa8pPadSvf6KK9NqjjiZjK3FqACudmq1NZVcKxyUq9YGPILB/C0etr6x3ovyTgm9RkLnIl7SSKO0mbTeLdjUTEUNNjc2tYrti8JJA+dZqeXp/fHc6uP0ZLqvTzv/SL6d3rHR1T76oFIrg01ubK1Z3UkDzcDWRdXyiPjY882VNmfNALNiAfvZovrPrKaQzfywhp+nla6lFntj1gv65XkKWYTORZtwyaovbKY52HxHTY+azDgdtwEU3koh/9jM4OXGtfqK+nhaoFa7Ultg6iJXstlU6A3RpWf55Mp6zePzDUPN0Vfcnto8f5tgfVdoM+X08cA1l6nWPgCXbDaF6biNaFU9cjpho5taE1Ua/C2F/O4Yo+aGaDODH51GqO0CnOLntnCC3hI6Fweacqk56/LMyp+ZVnxP1iheolKver7zuahWm7NOlWlTorj4EfBSwteqa+kEvW3hWTHKR3XPxds8TAmQuhoEYCSbtk52gglprLJOTbNtCcp3hG8XHNLFHeBqS/maztfd8WH5xWk8mIe/2IPhsJbu9zP2Vr/AboGWOPXq5/6vSj+/vnN8JY7p7djwY1t7dTnikuKpvTCf9DQVr9Lg4ykElgavCXpVm5VfgsF1KetvXPH3gqZTUbDUuST1JXSgWspjnrUXTdC7rdLljVZUD9NjzQ2b58C5nv71Kwl06vneldCfKqLy9lSC7YTfScoMbKnyTi2PcNFmrlm6PI9JsjnXCp4g9LKDz+oj8v3ct4v9w4oSzHJ3/Mucnc13AHeEXr8MfAaFCNtje1wZ7YarZb07qaOROsLpNMXix8egTFN/y1kX8qRU3mKMx2tKm8Xzzf1NMW3wUQnCU893V9uFah4DpynD0TiptiTerP3OiK6EAYYwuurBtUx1OmmuZu2oYV0rFT+6aN/bYb/8GAYj9IpKOCnVZm78dACElM3gRxc3p5MygnIYfC9VZnDu+UvziueJJYtVB6dqqyn1333rtJ/VuP5/Gez/LHJHiiX0OUgDTVfVrkbJSJ2P0uhHJj5cwkALuKin3sGTqD57PNyIyZwGxvNdcvaCE15t4yHTAcpTU31N2DcDd073GZtwEd+dzqArjbLR1R8y99SPMZavnwdYnsiwpmI0gpTwtRhVdTs7i/VsNrULeTpDuLyrC/kHhd5vRJLT4h7y2TvzF79z1YbtbvpwGOG4lFlvgPBpyeJg/u2Xh/BgjJaNTbCb+58WYX6dYDAHzTD/sdYegC/sbV4usNMOZvNS+9VxrcPM/fPfRww4Howpi+F35J0bD7tMK1QLfU0JdjpzQAmwuUJvPdrXV7qmegZX/7of4yn4W16SkR6n2b0RuV9SQ/7k1n6PLL8zxpi11cOSgS3cZ+bg9BDuy/4YpKQFdj+D+9wYM6tdyCturXBP6/lVmepzzzqHXkmZ4+qz25nlF6eHJYUt2Fy7wc1q6ofZAfDJR5s/ouDwkhms3uRhAzY3J0XBTavRq/PxmcxTsAVqi7dRmkLg4fEjNm/JJgMms8GUYM5WdhhcPakOrjqFXM9AtIn6lwLY+iiNtcIh3OeGME5FftNhv/UY0Jvg8F3WNkrKTQGvIYxO0q4KwKmtbbNBUvH9dMT1Bda7fkH63lhv8ce39vQV6Wu8Spcps9MAhPGwnoOT9mYBx/X88LdF+GQMoTUrwO+6w3pxePDR7X8r4ar7Mb6RVnRw4ZB2aKgNb10tq/T9VB5xnyH0OUxn9cRS63quV7o0t78Kdxt8G3wb/N2D/xfTL8tztBKVCgAAAABJRU5ErkJggg==" alt="Código QR para invitarme un café"></div>
+        <button type="button" class="nv-cta" id="qr-guardar">Guardar el QR</button>
         <p class="coffee-text">Si esta página te ayudó, escanea el QR para apoyar el proyecto. ¡Gracias! 💚</p>
     </div>
 </div>
@@ -2837,14 +2878,14 @@ html .calc-container > .semestre-block { padding: 14px 18px; } html .calc-contai
 <div class="modal-overlay" id="cupos-modal" data-hoja onclick="if(event.target===this)closeCuposModal()">
     <div class="modal-content" style="max-width: 460px; max-height: 85vh; overflow-y: auto;">
         <div class="modal-header">
-            <h2 id="cupos-modal-title">Materia</h2>
+            <div><span class="cup-eti">Cupos del SIA · No oficial</span><h2 id="cupos-modal-title">Materia</h2></div>
             <button class="close-btn" onclick="closeCuposModal()">&times;</button>
         </div>
         <div id="cupos-modal-body"></div>
     </div>
 </div>
 
-<div class="modal-overlay" id="libre-pick-modal" data-hoja onclick="if(event.target===this)libPickCerrar()">
+<div class="modal-overlay" id="libre-pick-modal" onclick="if(event.target===this)libPickCerrar()">
     <div class="modal-content" style="max-width: 440px; max-height: 85vh; overflow-y: auto;">
         <div class="modal-header">
             <h2 id="libpick-title">Libre elección</h2>
@@ -2855,7 +2896,7 @@ html .calc-container > .semestre-block { padding: 14px 18px; } html .calc-contai
     </div>
 </div>
 
-<div class="modal-overlay" id="resenas-modal" data-hoja onclick="if(event.target===this&&!Array.from(this.querySelectorAll('textarea')).some(t=>t.value.trim()))closeResenas()">
+<div class="modal-overlay" id="resenas-modal" onclick="if(event.target===this&&!Array.from(this.querySelectorAll('textarea')).some(t=>t.value.trim()))closeResenas()">
     <div class="modal-content" style="max-width: 460px; max-height: 88vh; overflow-y: auto;">
         <div class="modal-header">
             <h2 id="resenas-title">Reseñas</h2>
@@ -2864,6 +2905,12 @@ html .calc-container > .semestre-block { padding: 14px 18px; } html .calc-contai
         <div id="resenas-body"></div>
     </div>
 </div>
+
+<!-- Comparar planes y modalidades de grado: cada una en su pantalla -->
+<div class="modal-overlay" id="cmp-modal" onclick="if(event.target===this)cerrarVentana(this.id)"><div class="modal-content" style="max-width: 460px;">
+    <div class="modal-header"><h2>Comparar <em>planes</em></h2><button class="close-btn" onclick="cerrarVentana('cmp-modal')" aria-label="Cerrar">&times;</button></div><div id="cmp-body"></div></div></div>
+<div class="modal-overlay" id="grado-modal" onclick="if(event.target===this)cerrarVentana(this.id)"><div class="modal-content" style="max-width: 560px;">
+    <div class="modal-header"><h2>Modalidades de <em>grado</em></h2><button class="close-btn" onclick="cerrarVentana('grado-modal')" aria-label="Cerrar">&times;</button></div><div id="grado-body"></div></div></div>
 
 <!-- NOVEDADES v4.2 (se muestra una vez al entrar; se reabre desde el botón del encabezado) -->
 <div class="modal-overlay" id="nv-modal" onclick="if(event.target===this)closeNovedades()">
@@ -2917,7 +2964,7 @@ html .calc-container > .semestre-block { padding: 14px 18px; } html .calc-contai
     <div class="nv-card" role="dialog" aria-modal="true" aria-labelledby="fb-title">
         <button class="close-btn nv-close" onclick="closeFeedback()" aria-label="Cerrar">&times;</button>
         <div class="fb-body" id="fb-form-wrap">
-            <h2 id="fb-title">💬 Dime tu opinión</h2>
+            <h2 id="fb-title">💬 Dime tu <em>opinión</em></h2>
             <p class="fb-sub">Comentarios, sugerencias o quejas. Tu mensaje me llega solo a mí y nadie más puede verlo.</p>
             <div class="fb-types" role="radiogroup" aria-label="Tipo de mensaje">
                 <label><input type="radio" name="fb-tipo" value="Comentario" checked><span>💬 Comentario</span></label>
@@ -3385,14 +3432,7 @@ function switchTab(tab) {
         const r = res.resumen || {};
         body.innerHTML = `
             <div class="cupos-box">
-                <h3>📊 Cupos del Catálogo SIA
-                    <span style="font-size:0.7rem; font-weight:400; color:var(--text-dim);">
-                        ${siaEsc(a.codigo || '')}${a.creditos ? ' · ' + siaEsc(a.creditos) + ' créd.' : ''}
-                    </span>
-                </h3>
-                <div style="font-size:0.78rem; color:var(--text-dim); margin-bottom:10px;">
-                    ${siaEsc(r.gruposConCupo)} de ${siaEsc(r.grupos)} grupos con cupo · ${siaEsc(r.cuposDisponibles)} cupos libres · 🔄 consultado ${siaTimeAgo(ts)}
-                </div>
+                <div class="cup-sub"><span>${siaEsc(a.codigo || '')}${a.creditos ? ', ' + siaEsc(a.creditos) + ' créditos' : ''}. ${siaEsc(r.gruposConCupo)} de ${siaEsc(r.grupos)} grupos con cupo, ${siaEsc(r.cuposDisponibles)} cupos libres. Consultado ${siaTimeAgo(ts)}</span><button type="button" class="cup-rec" onclick="siaRefrescar(this)" aria-label="Actualizar cupos" title="Actualizar cupos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.200-5.100M19 4.500v4h-4"/></svg></button></div>
                 ${siaModalCtx.libre ? `<div class="lib-slots" id="lib-slots">${libreSlotsHtml()}</div>` : ''}
                 ${groupsHtml}
                 <div class="rv-ext">💬 Toca el nombre de un profesor para ver o dejar reseñas anónimas.<br>
@@ -3413,6 +3453,12 @@ function switchTab(tab) {
         }
     }
 
+    // Vuelve a preguntarle al SIA por la materia que se está viendo
+    function siaRefrescar(btn) {
+        if (btn) btn.classList.add('gira');
+        const c = siaModalCtx; if (!c) return; delete siaCache[(c.libre ? 'libre:' + c.libre + '|' : '') + c.codigo];
+        openCuposModal(c.codigo, { libre: c.libre, nombre: c.nombre });
+    }
     async function openCuposModal(courseId, opts = {}) {
         // Si venimos del modal de la Malla, lo cerramos para no encimar ventanas
         document.getElementById('status-modal').classList.remove('active');
@@ -3972,25 +4018,15 @@ function missingReqs(id) {
 }
 const canApprove = id => missingReqs(id).length === 0;
 
-let _noToastT;
 function showNoToast(id) {
     closeMateriaMenu();
     const falta = missingReqs(id);
-    const lista = falta.slice(0, 3).map(siaEsc).join(' · ') + (falta.length > 3 ? ` · +${falta.length - 3}` : '');
-    const old = document.getElementById('no-toast'); if (old) old.remove();
-    clearTimeout(_noToastT);
-    const t = document.createElement('div');
-    t.id = 'no-toast'; t.className = 'no-toast';
-    t.innerHTML = `<div class="no-hand">☝️</div><div class="no-title">Aún no es el momento</div>${lista ? `<div class="no-sub">Te falta: ${lista}</div>` : ''}`;
-    document.body.appendChild(t);
-    _noToastT = setTimeout(() => t.remove(), 2600);
-    const card = document.querySelector(`.materia[data-id="${id}"]`);
-    if (card) { card.classList.remove('nope'); void card.offsetWidth; card.classList.add('nope'); setTimeout(() => card.classList.remove('nope'), 500); }
+    faltaPil(id, falta.length ? 'Te falta ' + falta.slice(0, 2).join(' y ') + (falta.length > 2 ? ` y ${falta.length - 2} más` : '') : 'Aún no es el momento');
 }
 
 // Clic en la tarjeta: alterna Aprobada <-> Pendiente
 function handleCardClick(card, id, progStatus, state) {
-    if (getCalcNota(id) !== -1) { openStatusModal(id); return; }   // lo controla la Calculadora
+    if (getCalcNota(id) !== -1) { faltaPil(id, 'Su estado sale de tu nota, ' + String(getCalcNota(id)).replace('.', ',')); return; }   // lo controla la Calculadora
     quickSet(id, state === 'approved' ? 'pending' : 'approved');
 }
 
@@ -4109,11 +4145,10 @@ window.addEventListener('scroll', closeMateriaMenu, true);
     }
 
     function resetMalla() {
-        if(confirm("¿Borrar marcas manuales de la Malla?")) {
-            visualState = {};
-            lsSet('malla_iq_visual_v7', JSON.stringify(visualState));
-            renderMalla();
-        }
+        preguntar('¿Reiniciar la malla?', 'Borra las marcas que pusiste', 'Sí, reiniciar', () => {
+            const v = visualState, pon = x => { visualState = x; lsSet('malla_iq_visual_v7', JSON.stringify(visualState)); renderMalla(); };
+            pon({}); mallasPil('Quedan las de tus notas', () => pon(v), 'Reiniciando');
+        });
     }
 
     // ==========================================
@@ -4203,8 +4238,8 @@ window.addEventListener('scroll', closeMateriaMenu, true);
 
     function addSemestre() { semestres.push({ id: Date.now(), materias: [] }); saveAndRenderCalc(); }
     function addMateria(semId) { const sem = semestres.find(s => s.id === semId); sem.materias.push({ materiaId: '', nombre: '', nota: '', creds: '' }); saveAndRenderCalc(); }
-    function deleteMateria(semId, matIdx) { const sem = semestres.find(s => s.id === semId); sem.materias.splice(matIdx, 1); saveAndRenderCalc(); }
-    function deleteSemestre(semId) { if(confirm("¿Eliminar este semestre y todas sus notas?")) { semestres = semestres.filter(s => s.id !== semId); saveAndRenderCalc(); } }
+    function deleteMateria(semId, matIdx) { const sem = semestres.find(s => s.id === semId); const x = sem.materias[matIdx]; conNotas(((x && x.nombre) || 'Fila') + ' quitada', 'Quitando', () => { semestres.find(q => q.id === semId).materias.splice(matIdx, 1); saveAndRenderCalc(); }); }
+    function deleteSemestre(semId) { const n = semestres.findIndex(q => q.id === semId) + 1; preguntar(`¿Quitar el semestre ${n}?`, 'Se borran sus notas', 'Sí, quitar', () => conNotas('Semestre quitado', 'Quitando', () => { semestres = semestres.filter(s => s.id !== semId); saveAndRenderCalc(); })); }
 
     function handleMateriaChange(semId, matIdx, selectEl) {
         const val = selectEl.value;
@@ -4478,11 +4513,14 @@ function horToggle(code, forceOpen) {
 
 function horQuitarMateria(code) {
     const enHor = horario.some(h => h.codigo === code);
-    if (enHor && !confirm('Esta materia está en tu horario. ¿Quitarla también del horario?')) return;
-    horListaSel = horListaSel.filter(e => e.codigo !== code); horListaSave();
-    if (enHor) { horario = horario.filter(h => h.codigo !== code); horSave(); }
-    if (horOpen === code) horOpen = null;
-    horRenderOpciones(); renderHorario();
+    const quita = () => conHorario('Ya no está en tu horario', 'Quitando', () => {
+        horListaSel = horListaSel.filter(e => e.codigo !== code); horListaSave();
+        if (enHor) { horario = horario.filter(h => h.codigo !== code); horSave(); }
+        if (horOpen === code) horOpen = null;
+        horRenderOpciones(); renderHorario();
+    });
+    const e = horListaSel.find(x => x.codigo === code) || horario.find(x => x.codigo === code) || {};
+    if (enHor) preguntar(`¿Quitarla del plan ${horPlan}?`, e.nombre || 'Materia', 'Sí, quitar', quita); else quita();
 }
 
 function horToggleGrupo(code, i) {
@@ -4589,16 +4627,8 @@ function horCrucesInfo(g) {
 }
 
 function showCruceToast(g, cr) {
-    const old = document.getElementById('no-toast'); if (old) old.remove();
-    clearTimeout(_noToastT);
-    const t = document.createElement('div');
-    t.id = 'no-toast'; t.className = 'no-toast cross-toast';
-    t.innerHTML = `<div class="no-face">😕</div>
-        <div class="no-title">No puedes hacer eso</div>
-        <div class="no-sub"><b>${siaEsc(g.nombre)}</b> (${siaEsc(g.grupo)}) se cruza con una materia que ya agregaste:</div>
-        ${cr.map(c => `<div class="cross-item">📚 <b>${siaEsc(c.nombre)}</b> · ${siaEsc(c.grupo)}<small>${siaEsc(c.cuando)}</small></div>`).join('')}`;
-    document.body.appendChild(t);
-    _noToastT = setTimeout(() => t.remove(), 3600);
+    const c = cr[0], b = document.activeElement && document.activeElement.closest('.hor-addbtn, .hor-grupo, button'); if (b) { b.classList.remove('sacude'); void b.offsetWidth; b.classList.add('sacude'); }
+    mallasPil(`Se cruza con ${c.nombre}${c.cuando ? ', ' + c.cuando : ''}${cr.length > 1 ? ` y ${cr.length - 1} más` : ''}`);
 }
 
 function horPoner(g) {
@@ -4611,17 +4641,17 @@ function horPoner(g) {
     return true;
 }
 function horAgregar(i) { const g = horOpciones[i]; if (!g) return; horPoner(g); horRenderOpciones(); renderHorario(); }
-function horQuitar(key) { horario = horario.filter(h => h.key !== key); horSave(); horRenderOpciones(); renderHorario(); }
+function horQuitar(key) { conHorario('Ya no está en tu horario', 'Quitando', () => { horario = horario.filter(h => h.key !== key); horSave(); horRenderOpciones(); renderHorario(); }); }
 function horLimpiar() {
-    if (horario.length && confirm(`¿Vaciar el plan ${horPlan} del horario?`)) { horario = []; horSave(); horRenderOpciones(); renderHorario(); }
+    if (horario.length) preguntar(`¿Vaciar el plan ${horPlan}?`, 'Quita todas sus materias', 'Sí, vaciar', () => conHorario(`Plan ${horPlan} vacío`, 'Vaciando', () => { horario = []; horSave(); horRenderOpciones(); renderHorario(); }));
 }
 
 // Botón "Agregar al horario" dentro del modal de cupos (sirve para malla, agrupaciones y libre elección)
 function horAgregarModal(i) {
     const g = horModalList[i];
     if (!g) return;
-    if (horario.some(h => h.key === g.key)) { horario = horario.filter(h => h.key !== g.key); horSave(); }
-    else horPoner(g);
+    if (horario.some(h => h.key === g.key)) conHorario('Ya no está en tu horario', 'Quitando', () => { horario = horario.filter(h => h.key !== g.key); horSave(); });
+    else if (!horCrucesInfo(g).length) conHorario(`En el plan ${horPlan}`, 'Agregando', () => horPoner(g)); else horPoner(g);
     horModalRefrescar();
 }
 function horModalRefrescar() {
@@ -4694,30 +4724,30 @@ function horResumenPlan(p) {
     try { l = JSON.parse(localStorage.getItem(p === 'A' ? HOR_KEY : `${HOR_KEY}_${p}`)) || []; } catch (e) { l = []; }
     let cruces = 0;
     for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) if (horChoca(l[i], l[j])) cruces++;
-    return { p, l, n: l.length, cred: l.reduce((s, h) => s + horCreditos(h), 0), cruces, llenos: l.filter(h => h.cupos === 0).length, cods: new Set(l.map(h => h.codigo)) };
+    let huecos = 0; const dias = new Set(l.flatMap(h => h.slots.map(x => x.d)));
+    dias.forEach(d => { let fin = null; l.flatMap(h => h.slots.filter(x => x.d === d)).sort((a, b) => a.s - b.s).forEach(x => { if (fin !== null && x.s > fin) huecos += x.s - fin; fin = Math.max(fin || 0, x.e); }); });
+    return { p, l, huecos: Math.round(huecos / 30) / 2, dias: dias.size, n: l.length, cred: l.reduce((s, h) => s + horCreditos(h), 0), cruces, llenos: l.filter(h => h.cupos === 0).length, cods: new Set(l.map(h => h.codigo)) };
 }
-let horCompOn = false;
-function horToggleComparar() { horCompOn = !horCompOn; renderHorario(); if (window.gtag) gtag('event', 'hor_comparar'); }
+function horToggleComparar() { document.getElementById('cmp-modal').classList.add('active'); document.getElementById('cmp-body').innerHTML = horCompararHTML(HOR_PLANES.map(horResumenPlan)); if (window.gtag) gtag('event', 'hor_comparar'); }
 function horCompararHTML(res) {
-    const usados = res.filter(r => r.n);
-    if (usados.length < 2) return '<div class="hor-msg">Arma al menos dos planes para compararlos.</div>';
-    const todas = new Set(usados.flatMap(r => [...r.cods]));
-    const enTodos = [...todas].filter(c => usados.every(r => r.cods.has(c)));
+    const usados = res.filter(r => r.n), varios = usados.length > 1;
+    const enTodos = varios ? [...usados[0].cods].filter(c => usados.every(r => r.cods.has(c))) : [];
     const nom = c => { for (const r of usados) { const h = r.l.find(x => x.codigo === c); if (h) return h.nombre; } return c; };
-    const mejor = usados.slice().sort((a, b) => a.cruces - b.cruces || a.llenos - b.llenos || b.cred - a.cred)[0];
-    const fila = r => {
-        const solo = [...r.cods].filter(c => !enTodos.includes(c));
-        return `<tr class="${r.p === horPlan ? 'on' : ''}">
-            <td><button class="hor-plan ${r.p === horPlan ? 'on' : ''}" onclick="horCambiarPlan('${r.p}')">Plan ${r.p}</button>${r === mejor ? ' <span class="hor-best" title="Menos cruces y grupos llenos">★ mejor</span>' : ''}</td>
-            <td>${r.n}</td><td>${r.cred}</td>
-            <td class="${r.cruces ? 'bad' : 'ok'}">${r.cruces ? '⚠️ ' + r.cruces : '✓ 0'}</td>
-            <td class="${r.llenos ? 'bad' : ''}">${r.llenos}</td>
-            <td class="hor-solo">${solo.length ? solo.map(c => siaEsc(nom(c))).join(', ') : '—'}</td></tr>`;
+    const mejor = varios ? usados.slice().sort((a, b) => a.cruces - b.cruces || a.llenos - b.llenos || b.cred - a.cred)[0] : null;
+    const sem = r => `<div class="cmp-m" aria-hidden="true">${HOR_DIAS.slice(0, 6).map(([d]) => `<span>${r.l.flatMap(h => h.slots.filter(x => x.d === d).map(x => `<i style="top:${Math.max(0, (x.s / 60 - 7) / 14 * 100).toFixed(1)}%;height:${((x.e - x.s) / 60 / 14 * 100).toFixed(1)}%"></i>`)).join('')}</span>`).join('')}</div>`;
+    const cifra = (n, t, d, mal) => `<div class="${mal ? 'mal' : ''}"><b>${String(n).replace('.', ',')}</b><span>${t}</span><small>${d}</small></div>`;
+    const tarj = r => {
+        const solo = [...r.cods].filter(c => !enTodos.includes(c)), on = r.p === horPlan;
+        return `<div class="cmp-t"><div class="cmp-c"><h4>Plan <i>${r.p}</i></h4>${r === mejor ? '<span class="mej" title="Menos cruces y grupos llenos">★ Mejor</span>' : ''}${on ? '<span>El que ves</span>' : ''}</div>
+            ${r.n ? `${sem(r)}<div class="cmp-4">${cifra(r.n, 'Materias', r.cred + ' créditos')}${cifra(r.cruces, 'Cruces', r.dias + (r.dias === 1 ? ' día' : ' días'), r.cruces)}${cifra(r.llenos, 'Llenos', 'grupos', r.llenos)}${cifra(r.huecos, 'Huecos', 'horas')}</div>
+            ${varios ? `<p>Solo en este plan: ${solo.length ? solo.map(c => siaEsc(nom(c))).join(', ') : 'ninguna'}</p>` : ''}` : '<p>Vacío. Agrega materias para compararlo.</p>'}
+            <button type="button" class="${on ? 'on' : ''}" onclick="horUsarPlan('${r.p}')">${on ? 'Usando este' : 'Usar el plan ' + r.p}</button></div>`;
     };
-    return `<div class="hor-comp-wrap"><table class="hor-comp">
-        <thead><tr><th>Plan</th><th>Materias</th><th>Créd.</th><th>Cruces</th><th>Llenos</th><th>Solo en este plan</th></tr></thead>
-        <tbody>${usados.map(fila).join('')}</tbody></table>
-        <div class="hor-msg">${enTodos.length ? 'En todos los planes: ' + enTodos.map(c => siaEsc(nom(c))).join(', ') : 'No hay materias en común entre los planes.'}</div></div>`;
+    return `<p class="cmp-su">${varios ? (enTodos.length ? 'En todos: ' + enTodos.map(c => siaEsc(nom(c))).join(', ') + '.' : 'No hay materias en común entre los planes.') : 'Arma un segundo plan para compararlos.'}</p><div class="cmp3">${res.map(tarj).join('')}</div>`;
+}
+function horUsarPlan(p) {
+    if (p !== horPlan) horCambiarPlan(p);
+    document.getElementById('cmp-body').innerHTML = horCompararHTML(HOR_PLANES.map(horResumenPlan)); mallasPil(`Estás en el plan ${p}`);
 }
 
 function renderHorario() {
@@ -4728,9 +4758,9 @@ function renderHorario() {
     const horRes = HOR_PLANES.map(horResumenPlan);
     document.getElementById('hor-planes').innerHTML = horRes.map(r =>
         `<button class="hor-plan ${r.p === horPlan ? 'on' : ''}" onclick="horCambiarPlan('${r.p}')" title="${r.n} materias · ${r.cred} créditos${r.cruces ? ' · ' + r.cruces + ' cruce(s)' : ''}">Plan ${r.p}${r.n ? ` <span class="hor-pn">${r.n}</span>` : ''}${r.cruces ? ' <span class="hor-pw">⚠️</span>' : ''}</button>`).join('')
-        + `<button class="hor-plan ${horCompOn ? 'on' : ''}" onclick="horToggleComparar()" title="Compara tus planes A, B y C">⚖️ Comparar</button>`;
+        + `<button class="hor-plan" onclick="horToggleComparar()" title="Compara tus planes A, B y C">⚖️ Comparar</button>`;
     const compEl = document.getElementById('hor-comparar');
-    if (compEl) compEl.innerHTML = horCompOn ? horCompararHTML(horRes) : '';
+    if (compEl) compEl.innerHTML = '';
     document.getElementById('hor-print-title').textContent = `Horario semanal · Plan ${horPlan}`;
     const cred = horario.reduce((s, h) => s + horCreditos(h), 0);
     document.getElementById('hor-resumen').textContent = `${horario.length} materia${horario.length === 1 ? '' : 's'} · ${cred} créditos`;
@@ -5519,10 +5549,12 @@ infoLinksRender();
     }
 
     async function rvReportar(id, btn) {
-        if (!confirm('¿Reportar esta reseña como inapropiada?')) return;
+        preguntar('¿Reportar esta reseña?', 'La revisamos si es inapropiada', 'Sí, reportar', () => rvReportarYa(id, btn));
+    }
+    async function rvReportarYa(id, btn) {
         try {
             await fetch(`${RV_API}/${id}/reportar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: rvToken() }) });
-            btn.textContent = 'Reportada ✓'; btn.disabled = true;
+            btn.textContent = 'Reportada ✓'; btn.disabled = true; mallasPil('Gracias, la revisamos');
         } catch (e) { btn.textContent = 'Error, reintenta'; }
     }
 </script>
@@ -6534,7 +6566,7 @@ infoLinksRender();
     let sw = null;
     document.addEventListener('touchstart', e => {
         if (!on('swipe') || innerWidth > 600) return;
-        const c = e.target.closest && e.target.closest('.modal-overlay.active:not(.hoja) .modal-content'); if (!c) return;
+        const c = e.target.closest && e.target.closest('.modal-overlay.active:not(.hoja):not(.pag) .modal-content'); if (!c) return;
         const top = e.touches[0].clientY - c.getBoundingClientRect().top;
         if (c.scrollTop > 0 && top > 48) return;
         sw = { c, y0: e.touches[0].clientY, dy: 0 };
@@ -6985,6 +7017,7 @@ infoLinksRender();
 
     window.openGrado = function () {
         if (typeof closeMateriaMenu === 'function') closeMateriaMenu();
+        if (!document.documentElement.hasAttribute('data-app')) { pintar(); abrirGrado(); return; }
         switchTab('info');
         setTimeout(function () { var c = document.getElementById('grado-card'); if (!c) return; c.scrollIntoView({ behavior: 'smooth', block: 'start' }); c.classList.remove('gr-flash'); void c.offsetWidth; c.classList.add('gr-flash'); }, 80);
     };
@@ -7060,8 +7093,7 @@ infoLinksRender();
             var b = document.getElementById('dt-pasar'); if (b) b.textContent = '✓ ' + n + ' materias marcadas';
         } else if (id === 'dt-cambiar') { openLanding(true); }
         else if (id === 'dt-salir') {
-            if (!confirm('¿Salir de doble titulación? Tu avance en ambas carreras se conserva.')) return;
-            PROG.setDoble(null); document.documentElement.classList.remove('doble'); card.hidden = true;
+            preguntar('¿Salir de doble titulación?', 'Tu avance en ambas carreras se conserva', 'Sí, salir', function () { PROG.setDoble(null); document.documentElement.classList.remove('doble'); card.hidden = true; });
         }
     });
     var sw0 = window.switchTab;
@@ -7162,6 +7194,84 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
 .nv-item.log { opacity: .72; }
 .nv-item.log .nv-t { font-size: .92em; }
 </style>
+<script id="muestra-js">
+/* v23 · Píldora con Deshacer, preguntas en un menú y pantallas que nacen de lo que tocaste (página y app) */
+(function () {
+  var D = document, H = D.documentElement, A = window.MallasApp, APP = H.hasAttribute('data-app'), mq = matchMedia('(max-width: 760px)'), $ = function (i) { return D.getElementById(i); };
+  var nativa = function () { return A && typeof A.aviso === 'function' && H.classList.contains('con-nativo'); };
+  var des = null, tm = 0, resp = null;
+  // Dice qué pasa y en qué quedó. d: cómo se deshace; haz: lo que se lee mientras tanto
+  window.mallasPil = function (t, d, haz) {
+    des = d || null; t = String(t);
+    if (nativa()) { A.aviso(JSON.stringify({ t: t, s: '', d: !!d, h: haz || '' })); return; }
+    var v = $('ad-pil'); if (v) v.remove(); clearTimeout(tm);
+    var p = D.createElement('div'), s = D.createElement('span'); p.id = 'ad-pil'; p.setAttribute('role', 'status'); p.innerHTML = window.adSigno ? adSigno(true) : ''; p.appendChild(s); D.body.appendChild(p);
+    var an = function (e, k, ms, c) { if (e.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) return e.animate(k, { duration: ms, easing: c || 'cubic-bezier(.3,1.25,.4,1)', fill: 'backwards' }); };
+    var listo = function () {
+      if (!p.isConnected) return; p.classList.remove('haz'); s.textContent = t; var g = p.querySelector('.ad-signo'); if (g) g.classList.add('cierra');
+      if (haz) an(s, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 260);
+      if (d) { var b = D.createElement('button'); b.type = 'button'; b.textContent = 'Deshacer'; b.onclick = function (e) { e.stopPropagation(); mallasDeshacer(); }; p.appendChild(b); }
+      var va = function () { tm = setTimeout(function () { if (p.matches(':hover, :focus-within')) { va(); return; } var x = an(p, [{ opacity: 1, transform: 'translateX(-50%)' }, { opacity: 0, transform: 'translate(-50%, 10px)' }], 200, 'ease'); if (x) x.onfinish = function () { p.remove(); }; else p.remove(); }, d ? 5200 : Math.max(2000, 900 + t.length * 45)); }; va();
+    };
+    an(p, [{ opacity: 0, transform: 'translate(-50%, 16px) scale(.9)' }, { opacity: 1, transform: 'translateX(-50%)' }], 320);
+    if (haz) { s.textContent = haz; p.classList.add('haz'); tm = setTimeout(listo, 560); } else listo();
+  };
+  window.mallasDeshacer = function () { var f = des; if (!f) return; des = null; f(); avisaApp(); mallasPil('Otra vez en su sitio'); };
+  var avisaApp = function () { if (window.mallasNativo && mallasNativo.refresca) mallasNativo.refresca(); };
+  /* ---------- Preguntar: un menú pegado a lo que tocaste, con el sí y el no ---------- */
+  var ult = { x: innerWidth / 2, y: innerHeight / 2, t: 0 };
+  var desde = window.mallasDesde = function (x, y, r) { ult = { x: x, y: y, t: Date.now() }; var w = innerWidth, h = innerHeight; r = r || { left: x - 24, top: y - 24, right: x + 24, bottom: y + 24 }; var n = function (v) { return Math.max(0, Math.round(v)) + 'px '; }; H.style.setProperty('--nace', 'inset(' + n(r.top) + n(w - r.right) + n(h - r.bottom) + n(r.left) + 'round ' + Math.round(Math.min(26, (r.bottom - r.top) / 2)) + 'px)'); };
+  addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('button, a, summary, [role=button], [onclick], .materia, .hor-block'); var r = b && b.getBoundingClientRect(); desde(e.clientX, e.clientY, r && r.width && r.width < innerWidth && r.height < innerHeight * .6 ? r : null); }, { capture: true, passive: true });
+  window.preguntar = function (q, sub, si, fn) {
+    if (APP) {
+      if (nativa() && typeof A.pregunta === 'function') { resp = fn; A.pregunta(JSON.stringify({ q: q, s: sub || '', si: si })); return; }
+      if (confirm(q + (sub ? '\n' + sub : ''))) fn(); return;
+    }
+    var v = $('materia-menu'); if (v) v.remove();
+    var f0 = D.activeElement, b = f0 && f0 !== D.body && Date.now() - ult.t > 1200 && f0.getBoundingClientRect(), x = b ? b.left + b.width / 2 : ult.x, y = b ? b.bottom : ult.y, m = D.createElement('div');
+    m.id = 'materia-menu'; m.className = 'materia-menu'; m.setAttribute('role', 'alertdialog'); m.setAttribute('aria-label', q);
+    m.innerHTML = '<div class="mm-cab"><small></small><b></b></div><button type="button" class="mm-item mal"></button><button type="button" class="mm-item"></button>'; m.querySelector('small').textContent = sub || ''; m.querySelector('b').textContent = q; var bs = m.querySelectorAll('button'); bs[0].textContent = si; bs[1].textContent = 'No, dejarlo así';
+    // Después del clic que lo abrió: la página cierra los menús con cualquier clic
+    setTimeout(function () {
+      D.body.appendChild(m); var w = m.offsetWidth, h = m.offsetHeight, l = Math.max(10, Math.min(innerWidth - w - 10, x - w / 2)), ar = y + 14 + h > innerHeight - 10; m.style.left = l + 'px'; m.style.top = Math.max(10, ar ? y - h - 14 : y + 14) + 'px'; m.style.transformOrigin = (x - l) + 'px ' + (ar ? '100%' : '0');
+      m.style.zIndex = 2200; var fin = function (s) { m.remove(); if (f0 && f0.isConnected && f0.focus) f0.focus({ preventScroll: true }); if (s) fn(); };
+      m.onclick = function (e) { e.stopPropagation(); var z = e.target.closest('button'); if (z) fin(z === bs[0]); };
+      m.onkeydown = function (e) { if (e.key === 'Escape') { e.stopPropagation(); fin(false); } else if (/^(Tab|Arrow(Up|Down))$/.test(e.key)) { e.preventDefault(); (D.activeElement === bs[1] ? bs[0] : bs[1]).focus(); } }; bs[1].focus({ preventScroll: true });
+    }, 0);
+  };
+  window.mallasResp = function (si) { var f = resp; resp = null; if (si && f) { f(); avisaApp(); } };
+  /* ---------- Acciones con vuelta atrás ---------- */
+  var copia = function (x) { return JSON.parse(JSON.stringify(x)); };
+  window.conHorario = function (t, haz, fn) {                      // guarda el plan y la lista, hace el cambio y deja deshacerlo
+    var p = horPlan, h = copia(horario), l = copia(horListaSel); fn();
+    mallasPil(t, function () { if (horPlan !== p) horCambiarPlan(p); horario = h; horListaSel = l; horSave(); horListaSave(); horRenderOpciones(); renderHorario(); if (window.horModalRefrescar) horModalRefrescar(); }, haz);
+  };
+  window.conNotas = function (t, haz, fn) { var s = copia(semestres); fn(); mallasPil(t, function () { semestres = s; saveAndRenderCalc(); }, haz); };
+  window.faltaPil = function (id, t) {
+    var c = D.querySelector('.materia[data-id="' + id + '"]'); if (c) { c.classList.remove('sacude'); void c.offsetWidth; c.classList.add('sacude'); setTimeout(function () { c.classList.remove('sacude'); }, 400); } mallasPil(t);
+  };
+  // Cuántas quedan listas para inscribir gracias a esta
+  window.cuantasAbre = function (id) { try { return data.reduce(function (n, s) { return n + (s.mat || s.materias || []).filter(function (m) { return allReqs(m).some(function (r) { return r.split('|').indexOf(id) >= 0; }) && getCombinedState(m.id) !== 'approved' && canApprove(m.id); }).length; }, 0); } catch (e) { return 0; } };
+  /* ---------- Pantallas completas ---------- */
+  var PAG = ['coffee-modal', 'nv-modal', 'fb-modal', 'resenas-modal', 'libre-pick-modal', 'cmp-modal', 'grado-modal'];
+  PAG.forEach(function (id) {
+    var m = $(id); if (!m) return; var c = m.querySelector('.modal-content, .nv-card'), cab = D.createElement('div'); cab.className = 'pag-cab';
+    cab.innerHTML = '<button type="button" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span aria-hidden="true"></span>'; c.insertBefore(cab, c.firstChild);
+    cab.firstChild.onclick = function () { var x = [].filter.call(m.querySelectorAll('.close-btn'), Boolean)[0]; if (x) x.click(); else m.classList.remove('active'); };
+    m.addEventListener('scroll', function (e) { m.classList.toggle('ba', e.target.scrollTop > 46); }, { capture: true, passive: true });
+    new MutationObserver(function () { var on = m.classList.contains('active'); if (on && !m._pag) { var h = m.querySelector('h2'); cab.lastChild.textContent = h ? h.textContent.replace(/^\W+/, '') : ''; m.classList.remove('ba'); [c].concat([].slice.call(c.children)).forEach(function (x) { x.scrollTop = 0; }); } m._pag = on; }).observe(m, { attributes: true, attributeFilter: ['class'] });
+  });
+  var pon = function () { var on = APP || mq.matches; PAG.forEach(function (id) { var m = $(id); if (m) m.classList.toggle('pag', on); }); };
+  pon(); mq.addEventListener ? mq.addEventListener('change', pon) : mq.addListener(pon);
+  addEventListener('keydown', function (e) { if (e.key !== 'Escape' || $('materia-menu')) return; var m = D.querySelector('.modal-overlay.pag.active'); if (m) { e.stopPropagation(); m.querySelector('.pag-cab button').click(); } }, true);
+  /* el QR también se puede guardar */
+  var qr = $('qr-guardar'); if (qr) qr.onclick = function () { var i = D.querySelector('#coffee-modal .qr-box img'); if (!i) return; if (nativa() && typeof A.imagen === 'function') { A.imagen('mallas-cafe.png', i.src.split(',')[1]); return; } var a = D.createElement('a'); a.href = i.src; a.download = 'mallas-cafe.png'; a.click(); mallasPil('QR guardado', null, 'Guardando'); };
+  /* Modalidades de grado tiene su propia pantalla (en la app la dibuja la app) */
+  if (!APP) { var g = $('grado-card'), gb = $('grado-body'); if (g && gb) { var f = D.createElement('section'); f.className = 'info-card'; f.id = 'grado-fila'; f.innerHTML = '<button type="button" class="grado-fila"><span><b>Modalidades de grado</b><small>Qué puedes hacer y cuánto te falta</small></span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>'; g.parentNode.insertBefore(f, g); gb.appendChild(g); f.firstChild.onclick = function () { abrirGrado(); }; } }
+  window.abrirGrado = function () { $('grado-modal').classList.add('active'); };
+  window.cerrarVentana = function (id) { $(id).classList.remove('active'); };
+})();
+</script>
 <script id="hojas-js">
 (function () {
   var D = document, H = D.documentElement, mq = matchMedia('(max-width: 760px)'), hs = [].slice.call(D.querySelectorAll('.modal-overlay[data-hoja]'));
@@ -7250,6 +7360,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   // El signo de Mallas: un lado del hexágono, seis veces. En reposo está cortado; cuando pasa algo se cierra, abre los ojos y lo dice
   var HX = 'M.144,-.950 .548,-.950 .826,-.470 -.133,-.470zM.895,-.350 1.097,-.000 .820,.480 .341,-.350zM.751,.600 .548,.950 -.006,.950 .473,.120zM-.144,.950 -.548,.950 -.826,.470 .133,.470zM-.895,.350 -1.097,.000 -.820,-.480 -.341,.350zM-.751,-.600 -.548,-.950 .006,-.950 -.473,-.120z', HEX = '1.125,0.000 0.563,0.974 -0.562,0.974 -1.125,0.000 -0.563,-0.974 0.563,-0.974', nS = 0;
   function signo(ojos) { nS++; return '<svg class="ad-signo" viewBox="-1.05 -1.05 2.1 2.1" aria-hidden="true"><defs><clipPath id="ad-h' + nS + '"><polygon points="' + HEX + '"/></clipPath>' + (ojos ? '<mask id="ad-o' + nS + '"><rect x="-1.2" y="-1.2" width="2.4" height="2.4" fill="#fff"/><rect class="ojo" x="-.355" y="-.25" width=".15" height=".42" rx=".075"/><rect class="ojo" x=".205" y="-.25" width=".15" height=".42" rx=".075"/></mask>' : '') + '</defs><g clip-path="url(#ad-h' + nS + ')"' + (ojos ? ' mask="url(#ad-o' + nS + ')"' : '') + '><path d="' + HX + '"/></g></svg>'; }
+  window.adSigno = signo;
   var LOGO = '<span class="ad-logo">' + signo(true) + '</span>';
   var est = document.createElement('style'); est.textContent = ':root{--i-ok:' + masc('ok').replace('1.9', '2.6') + ';--i-okb:' + masc('ok').replace('1.9', '2.8').replace('%23000', '%23fff') + ';--i-baja:' + masc('baja').replace('1.9', '2.4') + ';--i-basura:' + masc('basura') + ';--i-x:' + masc('cerrar').replace('1.9', '2') + '}'; document.head.appendChild(est);
 
@@ -7277,11 +7388,9 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   /* ---------- Arriba: marca, pestañas cortas y tres esferas ---------- */
   var hd = document.querySelector('header'), h1 = hd.querySelector('h1');
   h1.insertAdjacentHTML('afterbegin', LOGO);
-  // Lo que dice el signo («Aprobada», la materia): al lado de la marca o, si ya bajaste, en la barra de arriba. Se va solo
-  h1.insertAdjacentHTML('afterend', '<div id="ad-dice" role="status"></div>'); var diceT = 0;
+  // Lo que dice el signo sale en la píldora de abajo
   function dice(que, quien) {
-    $('ad-dice').innerHTML = '<b>' + que + '</b><span>' + siaEsc(quien) + '</span>'; H.classList.add('ad-habla'); if (barra) barra.innerHTML = signo(true) + '<span>' + que + ', ' + siaEsc(quien) + '</span>';
-    clearTimeout(diceT); diceT = setTimeout(function () { H.classList.remove('ad-habla'); marcarPestana(); }, 2400);
+    mallasPil(que + (quien ? ', ' + quien : ''));
   }
   // Las cifras, con nombres cortos (en computador van al lado del título y en celular entre los botones y la leyenda: ver ubicar)
   (function () { var k = $('kpi-row'); if (!k) return; ['Aprobadas', 'Disponibles', 'Disciplinares', 'PAPA'].forEach(function (n, i) { var s = k.children[i] && k.children[i].querySelector('span'); if (s) s.textContent = n; }); k.children[1].querySelector('small').textContent = 'para inscribir'; k.children[3].querySelector('small').textContent = 'tus notas'; })();
@@ -7386,7 +7495,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
     else mapi.innerHTML = h;
   }
   mapi.addEventListener('click', function (e) {
-    var b = e.target.closest('button'), c = b && document.querySelector('#grid .semestre-col[data-sem="' + b.dataset.s + '"]'), g = $('grid'); if (!c) return; vibra('elegir');
+    var b = e.target.closest('button'), c = b && document.querySelector('#grid .semestre-col[data-sem="' + b.dataset.s + '"]'), g = $('grid'); if (!c) return; vibra('elegir'); var ti = c.querySelector('.sem-title, .semestre-title, h3, h4') || c.firstElementChild; ti.classList.remove('sem-pop'); void ti.offsetWidth; ti.classList.add('sem-pop');
     var suave = quieto() ? 'auto' : 'smooth', r = c.getBoundingClientRect(), G = g.getBoundingClientRect(); g.scrollBy({ left: r.left - G.left - 16, behavior: suave });
     if (celular() || G.top > innerHeight * .7) scrollBy({ top: G.top - (celular() ? 88 : 130), behavior: suave });
     if (!quieto() && c.animate) c.animate([{ opacity: 1 }, { opacity: .45, offset: .35 }, { opacity: 1 }], { duration: 700, delay: 260, easing: 'ease' });
@@ -7469,8 +7578,8 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   window.quickSet = function (id, nuevo) {
     var antes = getCombinedState(id) === 'approved', despues = nuevo === 'approved';
     if (despues && !canApprove(id)) vibra('error');
-    else { if (antes !== despues) tinta = { id: id, ap: despues, x: toque && toque.id === id ? toque.x : 50, y: toque && toque.id === id ? toque.y : 50 }; vibra(despues ? 'guardar' : 'elegir'); if (despues && !antes) { var md = getMatInfo(id); if (md) dice('Aprobada', md.n); } }
-    var r = rapido0.apply(this, arguments); toque = null; tinta = null; return r;
+    else { if (antes !== despues) tinta = { id: id, ap: despues, x: toque && toque.id === id ? toque.x : 50, y: toque && toque.id === id ? toque.y : 50 }; vibra(despues ? 'guardar' : 'elegir'); }
+    var r = rapido0.apply(this, arguments); if (despues ? canApprove(id) : antes || nuevo === 'failed') { var nA = despues ? cuantasAbre(id) : 0; dice(despues ? 'Aprobada' : nuevo === 'failed' ? 'Reprobada' : 'Pendiente', nA ? 'abre ' + nA : ''); } toque = null; tinta = null; return r;
   };
   var ESTADOS = { ap: 'Aprobada', mal: 'Reprobada', lista: 'Ya puedes inscribirla', parcial: 'Te falta un requisito', no: 'Todavía bloqueada' };
   function estado(id) {
@@ -7482,7 +7591,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   /* ---------- Ventanas de siempre: crecen desde donde tocaste; si lo de adentro es largo, en celular llenan la pantalla ---------- */
   var ult = null; addEventListener('pointerdown', function (e) { ult = { x: e.clientX, y: e.clientY, t: Date.now() }; }, { capture: true, passive: true });
   function nacer(m) {
-    var c = m.querySelector('.modal-content'); if (!c) return; m.classList.remove('larga');
+    var c = m.querySelector('.modal-content, .nv-card'); if (!c) return; m.classList.remove('larga'); if (m.classList.contains('pag')) return;
     var mide = function () { if (celular() && !m.classList.contains('hoja') && c.scrollHeight > innerHeight * .7) m.classList.add('larga'); }; mide();
     if (window.ResizeObserver) { m._ro = m._ro || new ResizeObserver(function () { if (m.classList.contains('active')) mide(); }); [].forEach.call(c.children, function (x) { m._ro.observe(x); }); }
     if (alLado(m)) { cerrarOtros(m); if (!quieto() && c.animate) mover(c, [DELADO, { transform: 'none', opacity: 1 }], 480, SUAVE); return; }
@@ -7494,7 +7603,7 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   document.querySelectorAll('.modal-overlay').forEach(function (m) { new MutationObserver(function () { var on = m.classList.contains('active'); if (on && !m._on) nacer(m); if (on !== !!m._on && LADOS.indexOf(m.id) >= 0) acomodarLado(); m._on = on; }).observe(m, { attributes: true, attributeFilter: ['class'] }); });
 
   /* ---------- En computador, lo que abres va al lado: la página se angosta y sigue viva ---------- */
-  var ancha = matchMedia('(min-width: 1024px)'), LADOS = ['status-modal', 'fx-modal', 'cupos-modal', 'libre-pick-modal', 'resenas-modal'], DELADO = { transform: 'translateX(40px)', opacity: 0 }, K_LADO = 'mallas_lado', ladoT = 0;
+  var ancha = matchMedia('(min-width: 1024px)'), LADOS = ['status-modal', 'fx-modal', 'cupos-modal', 'libre-pick-modal', 'resenas-modal', 'cmp-modal', 'grado-modal', 'coffee-modal', 'nv-modal', 'fb-modal'], DELADO = { transform: 'translateX(40px)', opacity: 0 }, K_LADO = 'mallas_lado', ladoT = 0;
   function alLado(v) { return ancha.matches && (v.classList.contains('ad-velo') || LADOS.indexOf(v.id) >= 0); }
   function marcarLado() { LADOS.map($).concat([].slice.call(document.querySelectorAll('.ad-velo'))).forEach(function (v) { if (v) v.classList.toggle('al-lado', alLado(v)); }); abiertos.forEach(function (v) { v.setAttribute('aria-modal', String(!alLado(v))); }); document.body.style.overflow = abiertos.some(function (v) { return !alLado(v); }) ? 'hidden' : ''; acomodarLado(); }
   function quitarVentana(m) { var x = m.querySelector('.close-btn'); if (x) x.click(); else m.classList.remove('active'); }
@@ -7829,7 +7938,12 @@ header { margin-bottom: 30px !important; row-gap: 12px !important; column-gap: 1
   (function () { var v = $('horario-view'), p = v.querySelectorAll('.hor-panel'); p[0].classList.add('hor-buscar'); v.querySelector('.ad-hero').after(v.querySelector('.hor-tools')); v.append(p[0]); })();
 
   /* ---------- Arranque ---------- */
-  var sw0 = window.switchTab; window.switchTab = function (t) { entrar(); if (H.dataset.tab !== t) quitaFiltro(); if (ancha.matches && H.dataset.tab !== t) cerrarOtros({}); var r = sw0.apply(this, arguments); H.dataset.tab = t; acomodar(); if (t === 'agrupaciones') pintarPrograma(); marcarPestana(); clase(); return r; };
+  // Cada pieza de la pestaña entra por turno, desde el lado hacia el que va la píldora (en computador, desde abajo)
+  function entraPestana(de, a) {
+    var v = $(a + '-view'), o = ['malla', 'calc', 'agrupaciones', 'libre', 'horario', 'info'], x = o.indexOf(a) > o.indexOf(de) ? 24 : -24; if (!v || quieto() || !v.animate) return; v.style.animation = 'none';
+    [].filter.call(v.children, function (e) { return e.offsetHeight && getComputedStyle(e).position !== 'fixed'; }).slice(0, 9).forEach(function (e, i) { e.animate([{ opacity: 0, transform: celular() ? 'translateX(' + x + 'px)' : 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: i * 32, easing: SUAVE, fill: 'backwards' }); });
+  }
+  var sw0 = window.switchTab; window.switchTab = function (t) { entrar(); var de = H.dataset.tab; if (H.dataset.tab !== t) quitaFiltro(); if (ancha.matches && H.dataset.tab !== t) cerrarOtros({}); var r = sw0.apply(this, arguments); H.dataset.tab = t; acomodar(); if (t === 'agrupaciones') pintarPrograma(); marcarPestana(); clase(); if (de && de !== t) entraPestana(de, t); return r; };
   H.dataset.tab = (document.querySelector('.tab-btn.active') || { id: 'tab-malla' }).id.slice(4); acomodar(); marcarLado(); rotular(); pintarPrograma(); addEventListener('resize', acomodar);
   document.title = document.title; marcarPestana(); pintarBarra(); renderMalla(); clase(); iconos(document.body);
   if (leer(K_AUTO) === '1') { var q0 = mq.matches ? 'light' : 'dark'; if (q0 !== H.getAttribute('data-modo')) applyTheme(q0); }

@@ -19,6 +19,7 @@ jobs:
         run: |
           node pruebas/capturas.mjs salida/despues && R=0 || R=1
           node pruebas/elegir.mjs salida/despues || R=1
+          node pruebas/ventanas.mjs salida/despues || R=1
           if git log -1 --format=%B | grep -q '\[antes\]'; then git fetch -q --depth 1 origin a43203b && git show a43203b:index.html > antes.html && node pruebas/capturas.mjs salida/antes antes.html > /dev/null; fi
           exit $R
       - name: Guardar en la rama «capturas»
