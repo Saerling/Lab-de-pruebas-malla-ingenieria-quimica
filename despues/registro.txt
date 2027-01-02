@@ -1,0 +1,302 @@
+ok    cel-noche: la portada sale al abrir
+ok    cel-dia: la portada sale al abrir
+ok    pc-noche: la portada sale al abrir
+ok    pc-dia: la portada sale al abrir
+ok    cel-dia: la portada sigue ahí si no eliges carrera
+ok    pc-dia: la portada sigue ahí si no eliges carrera
+ok    cel-noche: la portada sigue ahí si no eliges carrera
+ok    pc-noche: la portada sigue ahí si no eliges carrera
+ok    cel-noche: un arrastre corto no quita la portada
+ok    cel-dia: un arrastre corto no quita la portada
+ok    pc-noche: deslizando empieza la malla
+ok    pc-noche: al entrar, todo vuelve a responder al teclado
+ok    pc-dia: deslizando empieza la malla
+ok    pc-dia: al entrar, todo vuelve a responder al teclado
+ok    pc-noche: la portada no se repite al recargar
+ok    cel-noche: deslizando empieza la malla
+ok    cel-noche: al entrar, todo vuelve a responder al teclado
+ok    pc-noche: la primera visita abre el recorrido y no las novedades
+ok    cel-noche: la primera visita abre el recorrido y no las novedades
+ok    cel-dia: deslizando empieza la malla
+ok    cel-dia: al entrar, todo vuelve a responder al teclado
+ok    pc-dia: la primera visita abre el recorrido y no las novedades
+ok    cel-dia: la primera visita abre el recorrido y no las novedades
+ok    pc-dia: la portada no se repite al recargar
+ok    pc-noche: el aro del recorrido rodea la materia (8,8,8,8)
+ok    cel-noche: el aro del recorrido rodea la materia (8,8,8,8)
+ok    pc-dia: el aro del recorrido rodea la materia (8,8,8,8)
+ok    cel-dia: el aro del recorrido rodea la materia (8,8,8,8)
+ok    cel-noche: la portada no se repite al recargar
+ok    cel-dia: la portada no se repite al recargar
+ok    pc-noche: Nord cambia el fondo
+ok    pc-dia: mantener presionado abre la tarjeta
+ok    pc-dia: mantener presionado no cambia la materia
+ok    cel-noche: mantener presionado abre la tarjeta
+ok    cel-noche: mantener presionado no cambia la materia
+ok    pc-dia: Nord cambia el fondo
+ok    pc-noche: mantener presionado abre la tarjeta
+ok    pc-noche: mantener presionado no cambia la materia
+ok    cel-dia: mantener presionado abre la tarjeta
+ok    cel-dia: mantener presionado no cambia la materia
+ok    cel-noche: las conexiones son una hoja pegada abajo
+ok    cel-dia: las conexiones son una hoja pegada abajo
+ok    pc-dia: el mapa trae los 10 semestres y las 12 aprobadas
+ok    cel-noche: Nord cambia el fondo
+ok    cel-dia: Nord cambia el fondo
+ok    cel-noche: el mapa trae los 10 semestres y las 12 aprobadas
+ok    pc-noche: el mapa trae los 10 semestres y las 12 aprobadas
+ok    cel-dia: el mapa trae los 10 semestres y las 12 aprobadas
+ok    pc-noche: tocar otra materia en la tarjeta la abre
+ok    pc-dia: tocar un semestre lleva a él
+ok    cel-noche: tocar un semestre lleva a él
+ok    pc-dia: tocar otra materia en la tarjeta la abre
+ok    pc-noche: tocar un semestre lleva a él
+ok    cel-dia: tocar un semestre lleva a él
+ok    pc-noche: aprobar desde la tarjeta
+ok    pc-dia: la leyenda filtra por estado
+ok    pc-dia: aprobar desde la tarjeta
+ok    pc-dia: otro toque quita el filtro
+ok    cel-noche: la leyenda filtra por estado
+ok    cel-dia: tocar otra materia en la tarjeta la abre
+ok    cel-noche: tocar otra materia en la tarjeta la abre
+ok    pc-noche: la leyenda filtra por estado
+ok    pc-noche: el recorrido termina
+ok    pc-dia: el recorrido termina
+ok    cel-dia: la leyenda filtra por estado
+ok    cel-noche: otro toque quita el filtro
+ok    cel-dia: el recorrido termina
+ok    pc-noche: otro toque quita el filtro
+ok    cel-dia: otro toque quita el filtro
+ok    cel-noche: el recorrido termina
+ok    pc-dia: «···» trae reiniciar, conexiones y recorrido
+ok    cel-dia: aprobar desde la tarjeta
+ok    cel-noche: «···» trae reiniciar, conexiones y recorrido
+ok    cel-noche: aprobar desde la tarjeta
+ok    pc-noche: «···» trae reiniciar, conexiones y recorrido
+ok    cel-dia: «···» trae reiniciar, conexiones y recorrido
+ok    pc-noche: el recorrido no se repite
+ok    pc-dia: el recorrido no se repite
+ok    cel-dia: el recorrido no se repite
+ok    cel-noche: el recorrido no se repite
+ok    pc-noche: Automático sigue al sistema (dark, light)
+ok    pc-dia: Automático sigue al sistema (dark, light)
+ok    pc-noche: en semestre muestra la próxima clase
+ok    pc-noche: doble titulación cabe en el ancho (0)
+ok    pc-dia: en semestre muestra la próxima clase
+ok    pc-dia: doble titulación cabe en el ancho (0)
+ok    cel-dia: en semestre muestra la próxima clase
+ok    cel-dia: doble titulación cabe en el ancho (0)
+ok    cel-noche: en semestre muestra la próxima clase
+ok    cel-noche: doble titulación cabe en el ancho (0)
+ok    cel-dia: Automático sigue al sistema (dark, light)
+ok    cel-noche: Automático sigue al sistema (dark, light)
+ok    pc-dia: Programa dice cuánto llevas y marca lo aprobado
+ok    pc-noche: Programa dice cuánto llevas y marca lo aprobado
+ok    pc-dia: la lista de Libre trae la columna de cupos
+ok    pc-noche: la lista de Libre trae la columna de cupos
+ok    cel-noche: Programa dice cuánto llevas y marca lo aprobado
+ok    pc-dia: cupos en su ventana {"on":true,"hoja":false,"pie":14,"ancho":0.275,"y":68}
+ok    pc-dia: los cupos van al lado sin tapar {"tapa":-14,"pie":14,"alto":818}
+ok    cel-noche: la lista de Libre trae la columna de cupos
+ok    pc-noche: cupos en su ventana {"on":true,"hoja":false,"pie":14,"ancho":0.275,"y":68}
+ok    pc-noche: los cupos van al lado sin tapar {"tapa":-14,"pie":14,"alto":818}
+ok    pc-dia: al cambiar de pestaña se cierra lo de al lado
+ok    cel-dia: Programa dice cuánto llevas y marca lo aprobado
+ok    pc-noche: al cambiar de pestaña se cierra lo de al lado
+ok    cel-noche: cupos pegados abajo, de borde a borde {"on":true,"hoja":true,"pie":0,"ancho":1,"y":28}
+ok    cel-dia: la lista de Libre trae la columna de cupos
+ok    pc-dia: el borde se arrastra
+ok    pc-noche: el borde se arrastra
+ok    pc-dia: doble clic lo devuelve
+ok    cel-noche: un tirón corto no cierra los cupos
+ok    cel-dia: cupos pegados abajo, de borde a borde {"on":true,"hoja":true,"pie":0,"ancho":1,"y":28}
+ok    pc-noche: doble clic lo devuelve
+ok    cel-noche: la hoja se desplaza por dentro
+ok    pc-dia: con los cupos al lado la malla sigue viva
+ok    pc-noche: con los cupos al lado la malla sigue viva
+ok    pc-dia: Escape cierra lo de al lado
+ok    cel-dia: un tirón corto no cierra los cupos
+ok    pc-noche: Escape cierra lo de al lado
+ok    cel-dia: la hoja se desplaza por dentro
+ok    cel-noche: bajando la hoja se cierra
+ok    cel-noche: buscar lleva a la materia y no apaga la malla
+ok    cel-dia: buscar lleva a la materia y no apaga la malla
+ok    pc-noche: buscar lleva a la materia y no apaga la malla
+ok    pc-dia: buscar lleva a la materia y no apaga la malla
+ok    cel-dia: bajando la hoja se cierra
+ok    cel-noche: el resalte de la búsqueda se quita solo
+ok    cel-dia: el resalte de la búsqueda se quita solo
+ok    pc-noche: el resalte de la búsqueda se quita solo
+ok    pc-dia: el resalte de la búsqueda se quita solo
+ok    pc-dia: Ajustes se cierra con Escape
+ok    pc-noche: Ajustes se cierra con Escape
+ok    cel-noche: Escape cierra primero la paleta
+ok    cel-dia: Escape cierra primero la paleta
+ok    pc-noche: Escape cierra primero la paleta
+ok    pc-dia: Escape cierra primero la paleta
+ok    cel-noche: reabrir Ajustes enseguida funciona
+ok    cel-dia: reabrir Ajustes enseguida funciona
+ok    pc-noche: reabrir Ajustes enseguida funciona
+ok    cel-noche: Ajustes se cierra con Escape
+ok    pc-dia: reabrir Ajustes enseguida funciona
+ok    pc-dia: tocar aprueba
+ok    pc-noche: tocar aprueba
+ok    cel-noche: aprobada se lee con todos los colores 
+ok    cel-noche: Personalizar manda (tamaño, fuente y CSS propio) {"a":18.75,"f":"\"JetBrains Mono\", ui-monospace, Consolas, monospace","b":"5px","g":"#123456"}
+ok    pc-noche: aprobada se lee con todos los colores 
+ok    cel-dia: aprobada se lee con todos los colores 
+ok    cel-dia: Ajustes se cierra con Escape
+ok    pc-noche: Personalizar manda (tamaño, fuente y CSS propio) {"a":18.125,"f":"\"JetBrains Mono\", ui-monospace, Consolas, monospace","b":"5px","g":"#123456"}
+ok    cel-dia: Personalizar manda (tamaño, fuente y CSS propio) {"a":18.75,"f":"\"JetBrains Mono\", ui-monospace, Consolas, monospace","b":"5px","g":"#123456"}
+ok    pc-dia: aprobada se lee con todos los colores 
+ok    pc-dia: tocar otra vez desmarca
+ok    cel-noche: al imprimir salen las clases y no el buscador (true,true)
+ok    pc-dia: el avance guardado sigue igual 
+ok    pc-dia: Personalizar manda (tamaño, fuente y CSS propio) {"a":18.125,"f":"\"JetBrains Mono\", ui-monospace, Consolas, monospace","b":"5px","g":"#123456"}
+ok    pc-noche: al imprimir salen las clases y no el buscador (true,true)
+ok    cel-noche: el horario impreso se lee (0 textos claros)
+ok    cel-dia: al imprimir salen las clases y no el buscador (true,true)
+ok    pc-dia: al imprimir salen las clases y no el buscador (true,true)
+ok    pc-noche: tocar otra vez desmarca
+ok    pc-noche: el avance guardado sigue igual 
+ok    pc-noche: el horario impreso se lee (0 textos claros)
+ok    cel-dia: el horario impreso se lee (0 textos claros)
+ok    pc-dia: el horario impreso se lee (0 textos claros)
+ok    cel-noche: tocar aprueba
+ok    cel-dia: tocar aprueba
+ok    cel-noche: tocar otra vez desmarca
+ok    cel-noche: el avance guardado sigue igual 
+ok    cel-dia: tocar otra vez desmarca
+ok    cel-dia: el avance guardado sigue igual 
+FALLA cel-noche: toda la letra se lee sobre el papel día/Blanco y negro/malla/.ad-mono 2.22 «Sábado 2 de enero · no o» · día/Blanco y negro/malla/EM 2.22 «de 180» · día/Blanco y negro/malla/.ad-sub 2.22 «Llevas el 22,2 % de tu c» · día/Blanco y negro/malla/B 3.52 «140» · noche/Luz verde/malla/.ad-mono 3.58 «Sábado 2 de enero · no o» · noche/Luz verde/malla/.ad-sub 3.58 «Llevas el 22,2 % de tu c» · noche/Esmeralda/malla/.dots-btn 4.42 «⋮» · noche/Esmeralda/malla/.m-name 4.42 «Principios de Química✅» · noche/Esmeralda/malla/.m-cred 4.42 «3 créditos»
+FALLA pc-noche: toda la letra se lee sobre el papel día/Blanco y negro/malla/EM 2.22 «de 180» · día/Blanco y negro/malla/.ad-sub 2.22 «Llevas el 22,2 % de tu c» · día/Blanco y negro/malla/SMALL 2.22 «de 57» · día/Blanco y negro/malla/SPAN 3.52 «PAPA» · día/Blanco y negro/malla/B 3.52 «140» · día/Azul/malla/.sem-cr 4.03 «19 cr.» · día/Azul/malla/.btn-reset 4.04 «🔗 Líneas entre materias» · día/Azul/malla/.m-cred 4.07 «4 créditos Reprobada» · día/Azul/malla/SMALL 4.07 «Reprobada» · día/Azul/malla/.m-name 4.09 «Fluidos» · día/Azul/malla/.dots-btn 4.17 «⋮»
+ok    cel-noche: el CSS propio por tema manda (#123456)
+ok    pc-noche: el CSS propio por tema manda (#123456)
+FALLA cel-dia: toda la letra se lee sobre el papel día/Blanco y negro/malla/.ad-mono 2.57 «Sábado 2 de enero · no o» · día/Blanco y negro/malla/EM 2.57 «de 180» · día/Blanco y negro/malla/.ad-sub 2.57 «Llevas el 22,2 % de tu c» · noche/Luz verde/malla/.dots-btn 2.93 «⋮» · noche/Luz verde/malla/.m-name 2.93 «Principios de Química✅» · noche/Luz verde/malla/.m-cred 2.93 «3 créditos» · noche/Luz verde/malla/SMALL 3.25 «Reprobada» · noche/Luz verde/malla/.sem-cr 3.3 «16 cr.» · noche/Luz verde/malla/.leyenda-item 3.63 «Bloqueada» · noche/Luz verde/malla/.hint 3.63 «Toca para aprobar. Manté» · noche/Luz verde/malla/.cat-tag 3.63 «Fundamentación» · noche/Azul/malla/.dots-btn 4.17 «⋮» · noche/Azul/malla/.m-name 4.17 «Principios de Química✅» · noche/Azul/malla/.m-cred 4.17 «3 créditos» · día/Azul/malla/.btn-reset 4.22 «🔗 Líneas entre materias» · día/Azul/malla/.sem-cr 4.22 «16 cr.» · día/Azul/malla/.m-cred 4.24 «4 créditos Reprobada» · día/Azul/malla/SMALL 4.24 «Reprobada» · día/Azul/malla/.m-name 4.29 «Fluidos» · día/Azul/malla/.dots-btn 4.31 «⋮»
+ok    cel-dia: el CSS propio por tema manda (#123456)
+FALLA pc-dia: toda la letra se lee sobre el papel día/Blanco y negro/malla/.sem-cr 2.45 «19 cr.» · día/Blanco y negro/malla/.m-name 2.45 «Trabajo de Grado» · día/Blanco y negro/malla/.dots-btn 2.49 «⋮» · día/Blanco y negro/malla/SMALL 2.53 «Reprobada» · día/Blanco y negro/malla/.m-cred 2.53 «4 créditos Reprobada» · día/Blanco y negro/malla/.leyenda-item 2.59 «Bloqueada» · día/Blanco y negro/malla/.hint 2.59 «Clic en una materia para» · día/Blanco y negro/malla/.cat-tag 2.59 «Fundamentación» · día/Blanco y negro/malla/.btn-reset 3.09 «🔗 Líneas entre materias» · día/Blanco y negro/malla/.ad-sub 3.28 «Llevas el 22,2 % de tu c»
+ok    pc-dia: el CSS propio por tema manda (#123456)
+ok    cel-noche: Escape cierra la búsqueda aunque el foco no esté en el campo
+ok    pc-noche: Escape cierra la búsqueda aunque el foco no esté en el campo
+ok    cel-dia: Escape cierra la búsqueda aunque el foco no esté en el campo
+ok    pc-dia: Escape cierra la búsqueda aunque el foco no esté en el campo
+ok    cel-noche: ir a una materia cierra Ajustes
+ok    pc-noche: ir a una materia cierra Ajustes
+ok    cel-dia: ir a una materia cierra Ajustes
+ok    pc-dia: ir a una materia cierra Ajustes
+ok    cel-noche: la pulsación larga con el dedo abre la tarjeta
+ok    cel-dia: la pulsación larga con el dedo abre la tarjeta
+ok    cel-noche: el primer toque después sí cuenta
+ok    cel-dia: el primer toque después sí cuenta
+ok    cel-noche: tocar con el dedo desmarca y no apaga la malla
+ok    cel-dia: tocar con el dedo desmarca y no apaga la malla
+ok    pc-noche: cafe se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    cel-dia: cafe llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    cel-noche: cafe llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-dia: cafe se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    pc-noche: cafe se cierra
+ok    cel-dia: cafe se cierra
+ok    pc-dia: cafe se cierra
+ok    cel-noche: cafe se cierra
+ok    pc-noche: novedades se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    cel-dia: novedades llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-dia: novedades se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    cel-noche: novedades llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-noche: novedades se cierra
+ok    cel-dia: novedades se cierra
+ok    pc-dia: novedades se cierra
+ok    cel-noche: novedades se cierra
+ok    pc-noche: comentarios se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    cel-dia: comentarios llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-dia: comentarios se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    cel-noche: comentarios llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-noche: comentarios se cierra
+ok    cel-dia: comentarios se cierra
+ok    pc-dia: comentarios se cierra
+ok    cel-noche: comentarios se cierra
+ok    pc-noche: Escape cierra comentarios
+ok    cel-dia: Escape cierra comentarios
+ok    pc-dia: Escape cierra comentarios
+ok    cel-noche: Escape cierra comentarios
+ok    pc-noche: comparar se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    cel-dia: comparar llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-dia: comparar se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    pc-noche: comparar se cierra
+ok    cel-noche: comparar llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    cel-dia: comparar se cierra
+ok    pc-dia: comparar se cierra
+ok    cel-noche: comparar se cierra
+ok    pc-noche: grado se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    cel-dia: grado llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-dia: grado se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    pc-noche: grado se cierra
+ok    cel-noche: grado llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-dia: grado se cierra
+ok    cel-dia: grado se cierra
+ok    cel-noche: grado se cierra
+ok    pc-noche: Escape cierra grado
+ok    pc-dia: Escape cierra grado
+ok    cel-dia: Escape cierra grado
+ok    cel-noche: Escape cierra grado
+ok    pc-noche: resenas se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    pc-dia: resenas se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    cel-dia: resenas llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-noche: resenas se cierra
+ok    cel-noche: resenas llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-dia: resenas se cierra
+ok    cel-dia: resenas se cierra
+ok    cel-noche: resenas se cierra
+ok    pc-noche: librepick se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    pc-dia: librepick se abre al lado {"on":true,"pag":false,"x":1030,"w":396,"h":818,"lado":true,"clip":"none","op":"1"}
+ok    cel-dia: librepick llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-noche: librepick se cierra
+ok    cel-noche: librepick llena la pantalla {"on":true,"pag":true,"x":0,"w":390,"h":844,"lado":false,"clip":"inset(0px)","op":"1"}
+ok    pc-dia: librepick se cierra
+ok    cel-dia: librepick se cierra
+ok    cel-noche: librepick se cierra
+ok    pc-noche: pregunta en un menú
+ok    pc-dia: pregunta en un menú
+ok    pc-noche: se vacía y avisa: Plan A vacíoDeshacer
+ok    pc-noche: Deshacer devuelve el horario
+ok    pc-dia: se vacía y avisa: Plan A vacíoDeshacer
+ok    pc-dia: Deshacer devuelve el horario
+ok    pc-noche: Escape no vacía nada
+ok    pc-dia: Escape no vacía nada
+ok    pc-noche: quita el semestre
+ok    pc-dia: quita el semestre
+ok    pc-noche: Deshacer devuelve el semestre
+FALLA cel-dia-vaciar: locator.click: Timeout 5000ms exceeded.
+ok    pc-dia: Deshacer devuelve el semestre
+FALLA cel-noche-vaciar: locator.click: Timeout 5000ms exceeded.
+ok    pc-noche: quitar una fila avisa: Cálculo Diferencial quitadaDeshacer
+ok    pc-noche: Deshacer devuelve la fila
+ok    pc-dia: quitar una fila avisa: Cálculo Diferencial quitadaDeshacer
+ok    pc-dia: Deshacer devuelve la fila
+ok    cel-dia: quita el semestre
+ok    pc-noche: aprobar avisa: Aprobada
+ok    cel-noche: quita el semestre
+ok    pc-dia: aprobar avisa: Aprobada
+ok    cel-noche: Deshacer devuelve el semestre
+ok    pc-noche: la bloqueada se sacude y dice qué falta: Te falta Fund. de Mecánica
+ok    cel-dia: Deshacer devuelve el semestre
+ok    pc-dia: la bloqueada se sacude y dice qué falta: Te falta Fund. de Mecánica
+ok    pc-noche: la que tiene nota lo dice: Su estado sale de tu nota, 4,1
+ok    pc-dia: la que tiene nota lo dice: Su estado sale de tu nota, 4,1
+ok    cel-noche: quitar una fila avisa: Cálculo Diferencial quitadaDeshacer
+ok    cel-dia: quitar una fila avisa: Cálculo Diferencial quitadaDeshacer
+ok    cel-noche: Deshacer devuelve la fila
+ok    cel-dia: Deshacer devuelve la fila
+ok    pc-noche: reinicia la malla
+ok    pc-dia: reinicia la malla
+ok    pc-noche: Deshacer devuelve las marcas
+ok    pc-dia: Deshacer devuelve las marcas
+ok    cel-noche: aprobar avisa: Aprobada
+ok    cel-dia: aprobar avisa: Aprobada
+ok    cel-noche: la bloqueada se sacude y dice qué falta: Te falta Fund. de Mecánica
+ok    cel-dia: la bloqueada se sacude y dice qué falta: Te falta Fund. de Mecánica
+ok    cel-noche: la que tiene nota lo dice: Su estado sale de tu nota, 4,1
+ok    cel-dia: la que tiene nota lo dice: Su estado sale de tu nota, 4,1
+ok    cel-noche: reinicia la malla
+ok    cel-dia: reinicia la malla
+ok    cel-dia: Deshacer devuelve las marcas
+ok    cel-noche: Deshacer devuelve las marcas

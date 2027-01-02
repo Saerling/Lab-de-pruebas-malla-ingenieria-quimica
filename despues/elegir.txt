@@ -1,0 +1,110 @@
+ok    pc-noche: el nombre abre la hoja con las nueve
+ok    pc-noche: su lugar y su ancho (75,560,0)
+ok    cel-dia: el nombre abre la hoja con las nueve
+ok    cel-dia: su lugar y su ancho (0,390,0)
+ok    pc-dia: el nombre abre la hoja con las nueve
+ok    pc-dia: su lugar y su ancho (75,560,0)
+ok    cel-noche: el nombre abre la hoja con las nueve
+ok    cel-noche: su lugar y su ancho (0,390,0)
+ok    pc-noche: Escape la cierra
+ok    pc-noche: el foco vuelve al nombre
+ok    cel-dia: Escape la cierra
+ok    cel-dia: el foco vuelve al nombre
+ok    pc-dia: Escape la cierra
+ok    pc-dia: el foco vuelve al nombre
+ok    cel-noche: Escape la cierra
+ok    cel-noche: el foco vuelve al nombre
+ok    pc-noche: tocar fuera la cierra
+ok    cel-dia: tocar fuera la cierra
+ok    pc-dia: tocar fuera la cierra
+ok    cel-noche: tocar fuera la cierra
+ok    pc-noche: cambia a Industrial
+ok    pc-noche: la malla queda en su sitio
+ok    pc-dia: cambia a Industrial
+ok    pc-dia: la malla queda en su sitio
+ok    cel-dia: cambia a Industrial
+ok    cel-dia: la malla queda en su sitio
+ok    cel-noche: cambia a Industrial
+ok    cel-noche: la malla queda en su sitio
+ok    pc-noche: la misma solo cierra
+ok    pc-dia: la misma solo cierra
+ok    cel-dia: la misma solo cierra
+ok    pc-noche: dice cuántas materias comparten
+ok    cel-noche: la misma solo cierra
+ok    pc-dia: dice cuántas materias comparten
+ok    pc-noche: cuenta lo aprobado en la segunda
+ok    pc-noche: Tab no se sale de la hoja
+ok    pc-noche: sale Tu camino con sus cifras
+ok    cel-dia: dice cuántas materias comparten
+ok    pc-noche: un paso se abre
+ok    cel-noche: dice cuántas materias comparten
+ok    pc-dia: cuenta lo aprobado en la segunda
+ok    pc-dia: Tab no se sale de la hoja
+ok    pc-dia: sale Tu camino con sus cifras
+ok    pc-noche: Cambiar vuelve a la lista
+ok    cel-dia: cuenta lo aprobado en la segunda
+ok    cel-dia: sale Tu camino con sus cifras
+ok    pc-dia: un paso se abre
+ok    cel-noche: cuenta lo aprobado en la segunda
+ok    cel-noche: sale Tu camino con sus cifras
+ok    pc-dia: Cambiar vuelve a la lista
+ok    cel-dia: un paso se abre
+ok    cel-noche: un paso se abre
+ok    cel-dia: Cambiar vuelve a la lista
+ok    cel-noche: Cambiar vuelve a la lista
+ok    pc-noche: entra con las dos (industrial+sistemas)
+ok    pc-dia: entra con las dos (industrial+sistemas)
+ok    pc-noche: con doble abre en Tu camino
+ok    cel-dia: entra con las dos (industrial+sistemas)
+ok    pc-dia: con doble abre en Tu camino
+ok    cel-noche: entra con las dos (industrial+sistemas)
+ok    cel-dia: con doble abre en Tu camino
+ok    cel-noche: con doble abre en Tu camino
+ok    pc-noche: vuelve a una sola
+ok    pc-dia: vuelve a una sola
+ok    pc-noche: la lupa abre y el cursor queda en el campo
+ok    pc-noche: el campo nace de la lupa y todo cabe (true,true,true,true,true)
+ok    cel-dia: vuelve a una sola
+ok    cel-noche: vuelve a una sola
+ok    pc-noche: halla por código
+ok    pc-dia: la lupa abre y el cursor queda en el campo
+ok    pc-dia: el campo nace de la lupa y todo cabe (true,true,true,true,true)
+ok    pc-noche: la equis primero borra
+ok    pc-dia: halla por código
+ok    pc-dia: la equis primero borra
+ok    pc-noche: y luego cierra
+ok    pc-noche: la lupa vuelve a su sitio
+ok    cel-dia: la lupa abre y el cursor queda en el campo
+ok    cel-dia: el campo nace de la lupa y todo cabe (true,true,true,true,true)
+ok    cel-noche: la lupa abre y el cursor queda en el campo
+ok    cel-noche: el campo nace de la lupa y todo cabe (true,true,true,true,true)
+ok    cel-dia: halla por código
+ok    pc-dia: y luego cierra
+ok    pc-dia: la lupa vuelve a su sitio
+ok    cel-dia: la equis primero borra
+ok    cel-noche: halla por código
+ok    cel-noche: la equis primero borra
+ok    pc-noche: Escape la cierra
+ok    cel-dia: y luego cierra
+ok    cel-dia: la lupa vuelve a su sitio
+ok    cel-noche: y luego cierra
+ok    cel-noche: la lupa vuelve a su sitio
+ok    pc-dia: Escape la cierra
+ok    pc-noche: Ctrl K la abre
+ok    pc-dia: Ctrl K la abre
+ok    pc-noche: Ctrl K la cierra
+ok    pc-dia: Ctrl K la cierra
+ok    cel-dia: girar no saca el campo (12,378)
+ok    pc-noche: Enter va a la pestaña
+ok    cel-noche: girar no saca el campo (12,378)
+ok    cel-dia: Escape la cierra
+ok    pc-dia: Enter va a la pestaña
+ok    cel-noche: Escape la cierra
+ok    pc-noche: de la búsqueda a la hoja
+ok    cel-dia: Enter va a la pestaña
+ok    cel-noche: Enter va a la pestaña
+ok    pc-dia: de la búsqueda a la hoja
+ok    cel-dia: de la búsqueda a la hoja
+ok    cel-noche: de la búsqueda a la hoja
+ok    cel-dia: con el teclado, el campo queda encima (12,24)
+ok    cel-noche: con el teclado, el campo queda encima (12,24)

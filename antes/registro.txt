@@ -1,0 +1,12 @@
+ok    pc-noche: tocar aprueba
+ok    pc-dia: tocar aprueba
+ok    pc-noche: tocar otra vez desmarca
+ok    pc-noche: el avance guardado sigue igual 
+ok    pc-dia: tocar otra vez desmarca
+ok    pc-dia: el avance guardado sigue igual 
+ok    cel-dia: tocar aprueba
+ok    cel-noche: tocar aprueba
+ok    cel-dia: tocar otra vez desmarca
+ok    cel-dia: el avance guardado sigue igual 
+ok    cel-noche: tocar otra vez desmarca
+ok    cel-noche: el avance guardado sigue igual 
